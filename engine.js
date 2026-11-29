@@ -5,7 +5,7 @@
 export const START_CASH = 10000, HOUSE = 'house', PUBLIC = 'public', CREATOR = 'creator'; // PUBLIC = simulated outside investors; CREATOR = the creator's own retained stake
 export const TRADE_FEE = 0.005;                      // 0.5% of each trade; the taker pays, both sides pay in the opening auction
 export const LISTING_FEE = 0.05;                     // 5% of the money raised in the IPO (the exchange's underwriting fee)
-export const PAYOUT = 0.5, PAYOUT_MIN = 0.5;         // each creator's charter sets the share of profit paid out, 50% to 100%; the form starts at 50%
+export const PAYOUT = 0.5, PAYOUT_MIN = 0.25;        // each creator's charter sets the share of profit paid out, 25% to 100%; the form starts at 50%
 export const GROWTH = 0.05, PE_MIN = 3, PE_MAX = 18; // model P/E = 1 / (risk rate - growth), kept between 3x and 18x
 export const PAY_RAISE = 0.1;                         // creator pay may rise at most 10% a year above the CX-1, so it can't swallow the profit
 export const MM_STEPS = [0.004, 0.008, 0.012, 0.016, 0.02]; // market maker price levels, distance from the last trade
