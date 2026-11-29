@@ -3,7 +3,7 @@
 // server.js and every exchange action runs through engine.js, one at a time. Everything is kept in this browser's
 // localStorage; nothing is sent anywhere. Copied into the demo by tools/build-demo.mjs.
 (() => {
-  const KEY = 'cx-demo-v1', BASE = new URL('.', document.currentScript.src);
+  const KEY = 'cx-demo-v2', BASE = new URL('.', document.currentScript.src);
   const realFetch = window.fetch.bind(window), RealES = window.EventSource;
   let E, db, version = 1, resetting = false;
   const streams = new Set();
@@ -184,7 +184,7 @@
         firsts: { trade: mine.some(e => e.kind === 'buy' || e.kind === 'sell'), bid: mine.some(e => e.kind === 'ipo') || all.some(s => (s.iois || []).some(b => b.uid === u.id)), payout: mine.some(e => e.kind === 'payout') } } : null,
       stocks: all.map(s => publicStock(s, me, u && u.owner)),
       leaders: [...people, ...bots].sort((a, b) => b.worth - a.worth),
-      earned: u && u.owner ? { trading: E.r2(all.reduce((a, s) => a + s.fees, 0)), listing: E.r2(all.reduce((a, s) => a + (s.simIPO ? 0 : s.listingFees), 0)), users: Object.keys(db.users).length } : null, // as server.js
+      totals: u && u.owner ? { trades: all.reduce((a, s) => a + (s.realTrades || 0), 0), volume: E.r2(all.reduce((a, s) => a + (s.realVolume || 0), 0)), users: Object.keys(db.users).length } : null, // as server.js
     };
   }
 
@@ -239,7 +239,7 @@
       const all = Object.values(db.stocks), real = all.filter(s => s.creatorId), roles = {};
       for (const w of db.waitlist) roles[w.role] = (roles[w.role] || 0) + 1;
       return { accounts: Object.keys(db.users).length, active7: new Set(db.ledger.filter(e => e.t > Date.now() - 7 * E.DAY).map(e => e.uid)).size,
-        trades: all.reduce((a, s) => a + (s.realTrades || 0), 0), volume: E.r2(all.reduce((a, s) => a + (s.realVolume || 0), 0)), fees: E.r2(all.reduce((a, s) => a + s.fees + (s.simIPO ? 0 : s.listingFees), 0)),
+        trades: all.reduce((a, s) => a + (s.realTrades || 0), 0), volume: E.r2(all.reduce((a, s) => a + (s.realVolume || 0), 0)),
         applications: real.length, listed: real.filter(s => ['open', 'preopen'].includes(s.status)).length, waitlist: { total: db.waitlist.length, ...roles }, research: { creators: 0, revenue: 0, asOf: null } };
     },
 
@@ -553,7 +553,7 @@
   /* ---------- start: load this browser's market, or make the example one ---------- */
   const started = (async () => {
     E = await import(new URL('engine.js', BASE));
-    try { db = load(localStorage.getItem(KEY)); } catch { db = null; }
+    try { localStorage.removeItem('cx-demo-v1'); db = load(localStorage.getItem(KEY)); } catch { db = null; } // v1 was saved with the old fees: start fresh
     if (!db) {
       const m = (await import(new URL('demo-seed.js', BASE))).makeMarket();
       db = { v: 1, stocks: m.stocks, execs: m.execs, users: {}, uid: null, ledger: [], alerts: [], waitlist: [] };

@@ -3,8 +3,6 @@
 
 // Each creator is the company: shares are a claim on the creator business's profit and what it owns.
 export const START_CASH = 10000, HOUSE = 'house', PUBLIC = 'public', CREATOR = 'creator'; // PUBLIC = simulated outside investors; CREATOR = the creator's own retained stake
-export const TRADE_FEE = 0.005;                      // 0.5% of each trade; the taker pays, both sides pay in the opening auction
-export const LISTING_FEE = 0.05;                     // 5% of the money raised in the IPO (the exchange's underwriting fee)
 export const PAYOUT = 0.5, PAYOUT_MIN = 0.25;        // each creator's charter sets the share of profit paid out, 25% to 100%; the form starts at 50%
 export const GROWTH = 0.05, PE_MIN = 3, PE_MAX = 18; // model P/E = 1 / (risk rate - growth), kept between 3x and 18x
 export const PAY_RAISE = 0.1;                         // creator pay may rise at most 10% a year above the CX-1, so it can't swallow the profit
@@ -103,7 +101,7 @@ export function newListing(f, creatorId, now) {
   const s = { ticker: f.ticker, name: f.name, handle: f.handle, platform: f.platform, niche: f.niche || '', creatorId,
     months: f.months, sources: f.sources, costs: f.costs, verified: [], shares: f.shares, float: f.float, cash: 0, carry: 0, payout: payoutOf(f), // the charter: fixed from filing on
     idCode: f.idCode || null, idVerified: !creatorId, // example listings have no creator account to check
-    status: 'review', applied: now, halt: null, raised: 0, volume: 0, fees: 0, listingFees: 0,
+    status: 'review', applied: now, halt: null, raised: 0, volume: 0,
     iois: [], quarters: [], orders: [], events: [], holders: {}, flows: {}, basis: {}, divs: {} };
   log(s, 'filing', 'CX-1 listing application filed', now);
   return s;
@@ -187,7 +185,7 @@ export function priceIPO(s, now) {
   }
   Object.keys(requested).filter(uid => !alloc[uid]).forEach(uid => note(s, { uid, kind: 'ipo', qty: 0, requested: requested[uid], price: P, amount: 0, t: now }));
   const gross = r2(sold * P), kept = s.shares - supply;
-  s.listingFees = r2(gross * LISTING_FEE); s.raised = r2(gross - s.listingFees);
+  s.raised = gross; // CX takes no cut of the money raised
   s.holders[CREATOR] = kept; s.cash = s.raised; // the creator keeps the rest; the money raised goes into the business
   Object.assign(s, { ipoPrice: P, last: P, offered: supply, float: sold, shares: kept + sold, subscribed: r2(demand / supply), allocations: alloc, requested, iois: [], status: 'preopen', priced: now });
   log(s, 'priced', `IPO priced at ${money(P)} (range ${money(lo)}–${money(hi)}), ${(demand / supply).toFixed(1)}× subscribed. ${sold.toLocaleString('en-US')} shares sold for ${money(gross)}.`, now);
@@ -212,7 +210,7 @@ export function openTrading(s, now) {
     const sells = s.orders.filter(o => o.side === 'sell' && o.price <= x.p).sort((a, b) => a.price - b.price || a.t - b.t);
     for (let left = x.vol, i = 0, j = 0; left > 0;) {
       const b = buys[i], a = sells[j], q = Math.min(b.qty, a.qty, left);
-      fill(s, b.uid, a.uid, q, x.p, now, [b.uid, a.uid], [b.id, a.id]);
+      fill(s, b.uid, a.uid, q, x.p, now, [b.id, a.id]);
       b.qty -= q; a.qty -= q; left -= q;
       if (!b.qty) i++;
       if (!a.qty) j++;
@@ -267,18 +265,16 @@ export function buybackPrice(s, now) {
   const d = Math.floor(now / DAY), recent = (s.daily || []).filter(x => x[0] > d - BUYBACK_DAYS), q = recent.reduce((a, x) => a + x[1], 0);
   return r2((q ? recent.reduce((a, x) => a + x[2], 0) / q : s.last) * (1 + BUYBACK_PREMIUM));
 }
-// `payers` are the sides charged the trading fee; `oids` the buy and sell order ids, so each fill shows under its order.
-export function fill(s, buyer, seller, q, p, now, payers, oids = []) {
-  const cash = r2(q * p), fee = r2(cash * TRADE_FEE), h = s.holders[seller], soldBasis = r2(s.basis[seller] * q / h);
+// `oids` are the buy and sell order ids, so each fill shows under its order. No trading fee: CX takes no cut of trades.
+export function fill(s, buyer, seller, q, p, now, oids = []) {
+  const cash = r2(q * p), h = s.holders[seller], soldBasis = r2(s.basis[seller] * q / h);
   add(s.flows, buyer, -cash); add(s.basis, buyer, cash); add(s.holders, buyer, q);
   add(s.flows, seller, cash);
   s.basis[seller] = r2(s.basis[seller] - soldBasis);
   s.holders[seller] = h - q;
   if (!s.holders[seller]) { delete s.holders[seller]; delete s.basis[seller]; }
-  for (const u of payers) { add(s.flows, u, -fee); s.fees = r2(s.fees + fee); if (u === buyer) add(s.basis, buyer, fee); }
-  const bf = payers.includes(buyer) ? fee : 0, sf = payers.includes(seller) ? fee : 0;
-  note(s, { uid: buyer, kind: 'buy', oid: oids[0], qty: q, price: p, amount: -r2(cash + bf), fee: bf, t: now });
-  note(s, { uid: seller, kind: 'sell', oid: oids[1], qty: q, price: p, amount: r2(cash - sf), fee: sf, realized: r2(cash - soldBasis - sf), t: now });
+  note(s, { uid: buyer, kind: 'buy', oid: oids[0], qty: q, price: p, amount: -cash, t: now });
+  note(s, { uid: seller, kind: 'sell', oid: oids[1], qty: q, price: p, amount: cash, realized: r2(cash - soldBasis), t: now });
   s.last = p; s.volume += q; tally(s, now, q, cash);
   if (![buyer, seller].every(u => u === HOUSE || u === PUBLIC)) { s.realVolume = r2((s.realVolume || 0) + cash); s.realTrades = (s.realTrades || 0) + 1; } // traction counts people, not the simulation
   s.seq = (s.seq || 0) + 1;
@@ -312,7 +308,7 @@ export function placeOrder(s, o) {
     const q = Math.min(o.qty, r.qty);
     if (!q) break;
     const [buyer, seller] = o.side === 'buy' ? [o.uid, r.uid] : [r.uid, o.uid];
-    fill(s, buyer, seller, q, r.price, o.t, [o.uid], o.side === 'buy' ? [o.id, r.id] : [r.id, o.id]);
+    fill(s, buyer, seller, q, r.price, o.t, o.side === 'buy' ? [o.id, r.id] : [r.id, o.id]);
     r.qty -= q; o.qty -= q; filled += q; cost += q * r.price;
   }
   s.orders = s.orders.filter(r => r.qty > 0);
@@ -438,8 +434,8 @@ export function checkOrder(stocks, s, o) {
   if (!Number.isInteger(o.qty) || o.qty < 1) throw new Error('Enter a whole number of shares.');
   if (!(o.price >= 0.01)) throw new Error('Enter a price of at least $0.01.');
   const a = account(stocks.filter(x => x.ticker !== s.ticker).concat([s]), o.uid);
-  const need = o.qty * o.price * (1 + TRADE_FEE);
-  if (o.side === 'buy' && need > a.free + 0.005) throw new Error(`That order needs ${money(need)} with the fee, but you have ${money(a.free)} free.`);
+  const need = o.qty * o.price;
+  if (o.side === 'buy' && need > a.free + 0.005) throw new Error(`That order needs ${money(need)}, but you have ${money(a.free)} free.`);
   if (o.side === 'sell') {
     const free = (s.holders[o.uid] || 0) - qty(s.orders.filter(x => x.uid === o.uid && x.side === 'sell'));
     if (o.qty > free) throw new Error(`You have ${free} share${free === 1 ? '' : 's'} free to sell.`);
