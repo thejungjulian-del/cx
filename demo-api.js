@@ -1,7 +1,7 @@
 // CX demo: server.js, in the browser. The public demo has no server, so this plain script (loaded in <head>, before
 // any page script) answers the pages' fetch('/api/...') and EventSource('/api/stream') itself. The routes follow
 // server.js and every exchange action runs through engine.js, one at a time. Everything is kept in this browser's
-// localStorage; nothing is sent anywhere. Copied into the demo by tools/build-demo.mjs.
+// localStorage; nothing is sent anywhere, except waitlist sign-ups, which also go to CX HQ. Copied into the demo by tools/build-demo.mjs.
 (() => {
   const KEY = 'cx-demo-v2', BASE = new URL('.', document.currentScript.src);
   const realFetch = window.fetch.bind(window), RealES = window.EventSource;
@@ -224,7 +224,7 @@
     'POST /api/research/add': ({ u }) => owner(u),
     'POST /api/value': () => fail(503, NO_SERVER),
 
-    'POST /api/waitlist': ({ body }) => { // kept in this browser only
+    'POST /api/waitlist': async ({ body }) => { // kept in this browser, and sent to CX HQ (hq.creatorexchange.trade), where the CX team sees it
       const email = String(body.email || '').trim().toLowerCase();
       if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail(400, 'Enter a valid email address.');
       if (!db.waitlist.some(w => w.email === email)) {
@@ -232,6 +232,11 @@
           name: String(body.name || '').trim().slice(0, 60), handle: String(body.handle || '').trim().slice(0, 120), note: String(body.note || '').trim().slice(0, 500), t: Date.now() });
         changed();
       }
+      // HQ checks it again; only its "no" (a bad email, too many sign-ups) reaches the visitor. If HQ can't be reached, the local copy stands.
+      const r = await realFetch('https://hq.creatorexchange.trade/public/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout?.(8000) }).catch(() => null);
+      if (r && r.status === 429) fail(429, 'Too many sign-ups from your network. Try again in an hour.');
+      if (r && r.status === 400) fail(400, 'Enter a valid email address.');
+      if (!r || !r.ok) fail(503, "Couldn't reach CX right now. Please try again in a minute.");
       return { ok: true };
     },
     'GET /api/waitlist': ({ u }) => { owner(u); return { rows: db.waitlist }; }, // what was typed on this browser's home page

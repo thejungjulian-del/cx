@@ -600,11 +600,12 @@ html.intro-lock{overflow:hidden}
       </div>
       <div class="fld" id="w-handle-f"><label for="w-handle">Your main channel</label><input id="w-handle" maxlength="120" placeholder="youtube.com/@you"></div>
       <div class="fld"><label for="w-note">Anything we should know? (optional)</label><textarea id="w-note" rows="3" maxlength="500"></textarea></div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="w-website">Leave this empty</label><input id="w-website" tabindex="-1" autocomplete="off"></div><!-- honeypot: only bots fill it -->
       <p class="err" id="w-err" hidden></p>
       <button class="btn" id="w-go" type="submit">Join the waitlist</button>
-      <p class="hint">In this demo, what you type stays in your browser. Nothing is sent.</p>
+      <p class="hint">We'll only email you about CX. No spam, and you can ask us to delete your email anytime. See <a href="legal.html#privacy">privacy</a>.</p>
     </form>
-    <div class="ok" id="wdone" hidden><svg class="tick" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><path d="M11 18.5l4.6 4.6L25.5 13" pathLength="1"/></svg><b>Saved in this demo.</b> <span class="muted">It stays in your browser and nothing was sent. To get on the real list, email <a href="mailto:thejungjulian@gmail.com?subject=CX%20waitlist">thejungjulian@gmail.com</a>. Meanwhile, you can <a href="markets.html">try CX Markets</a> with play money.</span></div>
+    <div class="ok" id="wdone" hidden><svg class="tick" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><path d="M11 18.5l4.6 4.6L25.5 13" pathLength="1"/></svg><b>You're on the list.</b> <span class="muted">We'll reach out before anything opens. In the meantime you can <a href="markets.html">try CX Markets</a> with play money.</span></div>
   </div>
 </div></section>
 
@@ -752,7 +753,7 @@ $('#wform').addEventListener('submit', async e => {
   e.preventDefault();
   if ($('#w-go').disabled) return;
   if (!emailCheck()) { $('#w-email').focus(); return; }
-  const body = { role: document.querySelector('input[name=role]:checked').value, name: $('#w-name').value, email: $('#w-email').value, handle: $('#w-handle').value, note: $('#w-note').value };
+  const body = { role: document.querySelector('input[name=role]:checked').value, name: $('#w-name').value, email: $('#w-email').value, handle: $('#w-handle').value, note: $('#w-note').value, website: $('#w-website').value };
   if (body.role !== 'creator') body.handle = '';
   $('#w-err').hidden = true; $('#w-go').disabled = true; $('#w-go').textContent = 'Joining…';
   try { await api('/api/waitlist', body); $('#wform').hidden = true; $('#wdone').hidden = false; $('#wdone').setAttribute('tabindex', '-1'); $('#wdone').focus(); }
