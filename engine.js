@@ -391,8 +391,12 @@ export function closeCompany(s, reason, now) {
 // The charter's buyback right: the creator buys every share held by others at buybackPrice, and holders must sell.
 // The business's cash pays first, the creator's own account the rest. The creator then owns every share and trading ends for good.
 // `creatorId` is the creator's account; example listings have none, so their simulated creator (CREATOR) pays.
-export function buyBack(s, creatorId, reason, now) {
+// Blackout: once a quarter is over (its CX-Q is due) and until that report is filed, the creator knows numbers fans don't,
+// so only the forced buyback can run then.
+export const BLACKOUT = 'Blackout: you can’t buy back until this quarter’s report is filed, because you know numbers fans don’t have yet.';
+export function buyBack(s, creatorId, reason, now, forced = false) {
   if (s.status !== 'open') throw new Error('Only trading listings can be bought back.');
+  if (!forced && filingStatus(s, now).overdue) throw new Error(BLACKOUT);
   const price = buybackPrice(s, now);
   let paid = 0, bought = 0;
   for (const [uid, h] of Object.entries(s.holders)) {
@@ -414,7 +418,7 @@ export function buyBack(s, creatorId, reason, now) {
 export function buyBackIfMissed(s, now) {
   const f = filingStatus(s, now);
   if (!f || !f.missed) return false;
-  buyBack(s, s.creatorId, 'missed two quarterly reports', now);
+  buyBack(s, s.creatorId, 'missed two quarterly reports', now, true);
   return true;
 }
 

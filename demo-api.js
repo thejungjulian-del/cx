@@ -509,7 +509,7 @@
       signedIn(u);
       return act(tickerOf(body.ticker), s => {
         if (s.creatorId ? s.creatorId !== u.id : !u.owner) fail(403, 'Only the creator can file events for this listing.');
-        E.fileEvent(s, text(body.text, 200, 'the event'), Date.now());
+        E.fileEvent(s, text(body.text, 140, 'the announcement'), Date.now());
       });
     },
     'GET /api/evidence': ({ u, url }) => {

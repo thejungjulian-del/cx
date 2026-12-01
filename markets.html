@@ -572,8 +572,8 @@ body{-webkit-font-smoothing:antialiased}
             </form>
             <div class="ticket">
               <form id="event" class="ticket" hidden>
-                <div class="fld"><label for="e-text">Event filing (CX-E): news shareholders should know</label><textarea id="e-text" maxlength="200" placeholder="Signed a 12-month deal with a new sponsor"></textarea></div>
-                <button class="ghost" type="submit">File event</button>
+                <div class="fld"><label for="e-text">Announcement (CX-E): one line every shareholder sees at the same moment</label><input id="e-text" maxlength="140" placeholder="Signed a 6-month sponsor deal"></div>
+                <button class="ghost" type="submit">Post announcement</button>
               </form>
               <form id="close" class="ticket" hidden>
                 <div class="fld"><label for="c-reason">Close the company: why (the charter's exit rule)</label><input id="c-reason" maxlength="120" placeholder="Stopping the channel"></div>
@@ -672,6 +672,8 @@ body{-webkit-font-smoothing:antialiased}
       </div>
       <div class="scwrap"><table class="grid"><thead><tr id="sc-head"></tr></thead><tbody id="sc-rows"></tbody></table></div>
       <p class="hint" id="sc-count" style="margin-top:8px"></p>
+      <h2>Upcoming reports</h2>
+      <div class="scwrap"><table class="grid"><tbody id="sc-next"></tbody></table></div>
     </section>
 
     <section class="page" id="v-fin" hidden>
@@ -958,6 +960,7 @@ const TZ = (new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatTo
 const clock = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' ' + TZ;
 const NM = '<span title="Not meaningful: no profit over the last four quarters">N/M</span>'; // P/E of a loss
 const day = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const inDays = t => { const n = Math.ceil((t - Date.now()) / DAY); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; };
 const label = k => SOURCES.find(x => x[0] === k)[1];
 const PROFILE = { YouTube: h => 'https://www.youtube.com/@' + h, TikTok: h => 'https://www.tiktok.com/@' + h, Twitch: h => 'https://www.twitch.tv/' + h, Instagram: h => 'https://www.instagram.com/' + h };
 
@@ -1304,6 +1307,7 @@ function renderDetails() {
   const s = bySym(sel);
   if (!s) { $('#details').innerHTML = '<p class="hint">No listings are trading yet. Open IPOs to bid on the first one.</p>'; return; }
   const mv = modelValue(s), rr = riskRate(s), mix = revenueMix(s), pe = peOf(s), rev = annualRevenue(s), prof = annualProfit(s);
+  const news = s.events.filter(e => e.kind === 'event').sort((a, b) => b.t - a.t)[0]; // the creator's latest announcement (CX-E)
   const kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   $('#details').innerHTML = `<h2><span>${esc(s.ticker)} · ${esc(s.niche || s.platform)}</span><span>${s.creatorId ? 'Listed by creator' : 'Example'}</span></h2>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px"><b style="font-size:15px">${esc(s.name)}</b><span class="muted">${esc(earnsOn(s))}</span></div>
@@ -1312,7 +1316,8 @@ function renderDetails() {
       ${kv('Cash', big(s.cash || 0))}${kv('Creator %', pct(stakeOf(s), false))}${kv('Float', num(s.float))}${kv('Shares', num(s.shares))}
       ${kv('Model value', money(mv))}${kv('vs model', mv ? pct(s.last / mv - 1) : '—')}${kv('Model P/E', peModel(s).toFixed(1) + '×')}${kv('Risk rate', pct(rr.total, false))}
       ${kv('Sponsors', pct(mix.sponsors, false))}${kv('Verified', pct(1 - mix.unverified, false))}${kv('IPO price', money(s.ipoPrice))}${kv('Holders', num(s.holderCount))}</dl>
-    ${s.filing ? `<p class="hint" style="margin-top:8px">Next CX-Q due ${day(s.filing.due)}${s.filing.overdue ? ` · <span class="${s.filing.delinquent ? 'down' : 'warn'}">${s.filing.delinquent ? 'late filer' : 'overdue'}</span>` : ''}</p>` : ''}
+    ${s.filing ? `<p class="hint" style="margin-top:8px">Next earnings report (CX-Q) due ${day(s.filing.due)}${s.filing.overdue ? ` · <span class="${s.filing.delinquent ? 'down' : 'warn'}">${s.filing.delinquent ? 'late filer' : 'overdue'}</span>` : `, ${inDays(s.filing.due)}`}</p>` : ''}
+    ${news ? `<p class="hint" id="d-news">Announcement, ${day(news.t)} ${hhmm(news.t)}: ${esc(news.text)}</p>` : ''}
     ${s.quietUntil && Date.now() < s.quietUntil ? `<p class="hint">Quiet period until ${day(s.quietUntil)}: the creator may not promote this stock.</p>` : ''}
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="ghost" data-fin="${esc(s.ticker)}">Financials</button><button type="button" class="ghost" data-share="${esc(s.ticker)}">Copy link to ${esc(s.ticker)}</button></div>`;
 }
@@ -1659,7 +1664,10 @@ function renderTools(s) {
   const canFile = s.status === 'open' && reporter(s);
   $('#report').hidden = !canFile; $('#event').hidden = !canFile; $('#close').hidden = !canFile; $('#buyback').hidden = !canFile;
   if (canFile) $('#c-sum').textContent = `Every share, the creator's included, gets ${money(Math.max(0, s.cash || 0) / s.shares)} from the business's ${big(Math.max(0, s.cash || 0))} in cash. Then trading ends and the shares are cancelled.`;
-  if (canFile) $('#bb-sum').textContent = `The charter's buyback right: buy every share others hold at the ${E.BUYBACK_DAYS}-day average trade price plus ${E.BUYBACK_PREMIUM * 100}%, ${money(E.buybackPrice(s, Date.now()))} a share right now. The business's cash pays first, the creator the rest. Holders must sell, and trading ends for good.`;
+  const blackout = canFile && s.filing.overdue; // engine.js buyBack refuses it too
+  $('#buyback button').disabled = blackout;
+  if (blackout) $('#bb-sum').textContent = E.BLACKOUT;
+  else if (canFile) $('#bb-sum').textContent = `The charter's buyback right: buy every share others hold at the ${E.BUYBACK_DAYS}-day average trade price plus ${E.BUYBACK_PREMIUM * 100}%, ${money(E.buybackPrice(s, Date.now()))} a share right now. The business's cash pays first, the creator the rest. Holders must sell, and trading ends for good.`;
   $('#r-title').textContent = `Q${s.quarters.length + 1} earnings (CX-Q): this quarter's revenue and costs${s.creatorId ? '' : ' (example creator, filed by the exchange)'}`;
   $('#halt').hidden = !(owner && s.status === 'open');
   $('#h-field').hidden = !!s.halt; $('#h-go').textContent = s.halt ? 'Resume trading' : 'Halt trading'; $('#h-go').className = s.halt ? 'ghost ok' : 'ghost bad';
@@ -1822,6 +1830,9 @@ function renderScreener() {
   $('#sc-rows').innerHTML = rows.map(s => `<tr data-act="open" data-t="${esc(s.ticker)}" tabindex="0">${SC.map(([k, , , cell]) => `<td class="${k === 'ticker' || k === 'niche' ? '' : 'n'}">${cell(s)}</td>`).join('')}</tr>`).join('')
     || `<tr><td colspan="${SC.length}" class="empty">No creators match. <button type="button" class="linkish" data-sc-reset>Clear the filters</button></td></tr>`;
   $('#sc-count').textContent = `Showing ${rows.length} of ${listed().length} listed creators. Example creators and their numbers are simulated.`;
+  $('#sc-next').innerHTML = listed().filter(s => s.filing).sort((a, b) => a.filing.due - b.filing.due).slice(0, 5)
+    .map(s => `<tr data-act="open" data-t="${esc(s.ticker)}" tabindex="0"><td><span class="sym">${esc(s.ticker)}</span> <span class="muted">${esc(s.name)}</span></td><td>${day(s.filing.due)}</td><td class="${s.filing.overdue ? 'warn' : 'muted'}">${s.filing.overdue ? 'Overdue' : inDays(s.filing.due)}</td></tr>`).join('')
+    || '<tr><td class="empty">No reports due.</td></tr>';
 }
 $('#sc-filters').addEventListener('input', e => {
   const k = { 'sc-q': 'q', 'sc-niche': 'niche', 'sc-plat': 'plat', 'sc-pe': 'pe', 'sc-yld': 'yld', 'sc-profit': 'profit', 'sc-under': 'under' }[e.target.id];
