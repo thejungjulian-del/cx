@@ -6,22 +6,21 @@ const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(s
 const gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(2 * Math.PI * rnd());
 const r2 = E.r2, DAY = E.DAY, H4 = DAY / 6, now = Date.now();
 const src = (sponsors, youtube, tiktok, instagram, twitch, merch, other) => ({ sponsors, youtube, tiktok, instagram, twitch, merch, other });
-const cost = (production, pay, other) => ({ production, pay, other });
 const drift = [1.04, 0.93, 1.12, 1.07, 0.97, 1.15], spon = [1.3, 0.6, 1.1, 0.85, 1.4, 0.9];
 const notes = ['Renewed two long-term sponsors and grew the merch line.', 'Slower sponsor quarter; ad revenue held steady.', 'A new TikTok series brought new viewers to the main channel.', 'Best quarter so far. A product drop sold out.'];
 const list = [
-  // ticker, name, handle, platform, niche, 12-month revenue, 12-month costs, months, shares in the company, share sold in the IPO, quarters filed, days listed, share of demand bid at the top, first-day pop, charter payout
-  ['MARA', 'Mara Okafor', 'marabuilds', 'YouTube', 'DIY builds', src(760000, 640000, 90000, 60000, 0, 220000, 30000), cost(520000, 300000, 160000), 48, 200000, 0.25, 2, 190, 0.9, 0.12, 0.6],
-  ['THEO', 'Theo Lindqvist', 'theoplays', 'Twitch', 'Variety streams', src(260000, 120000, 30000, 0, 420000, 50000, 20000), cost(180000, 260000, 110000), 36, 100000, 0.3, 0, 24, 0.5, 0.04, 0.5],
-  ['JUNI', 'Juniper Hale', 'juniperfits', 'TikTok', 'Fashion', src(270000, 0, 45000, 35000, 0, 60000, 10000), cost(90000, 120000, 60000), 20, 50000, 0.2, 1, 100, 0.95, 0.27, 1],
-  ['COOK', 'Dev & Sam', 'twocookskitchen', 'YouTube', 'Cooking', src(780000, 1250000, 120000, 80000, 0, 300000, 70000), cost(820000, 420000, 300000), 60, 250000, 0.2, 4, 370, 0.7, 0.09, 0.75],
-  ['KENJ', 'Kenji Arora', 'kenjicodes', 'YouTube', 'Coding tutorials', src(150000, 210000, 0, 0, 40000, 0, 250000), cost(110000, 220000, 70000), 30, 60000, 0.25, 0, 24, 0.4, -0.03, 0.5],
-  ['ROSA', 'Rosa Delgado', 'rosaruns', 'Instagram', 'Running', src(215000, 10000, 25000, 30000, 0, 25000, 5000), cost(70000, 110000, 40000), 18, 30000, 0.3, 3, 280, 0.6, 0.06, 1],
+  // ticker, name, handle, platform, niche, 12-month income, months, units sold, share of income the units pay, quarters filed, days listed, share of demand bid at the top, first-day pop
+  ['MARA', 'Mara Okafor', 'marabuilds', 'YouTube', 'DIY builds', src(760000, 640000, 90000, 60000, 0, 220000, 30000), 48, 20000, 0.04, 2, 190, 0.9, 0.12],
+  ['THEO', 'Theo Lindqvist', 'theoplays', 'Twitch', 'Variety streams', src(260000, 120000, 30000, 0, 420000, 50000, 20000), 36, 15000, 0.06, 0, 24, 0.5, 0.04],
+  ['JUNI', 'Juniper Hale', 'juniperfits', 'TikTok', 'Fashion', src(270000, 0, 45000, 35000, 0, 60000, 10000), 20, 8000, 0.08, 1, 100, 0.95, 0.27],
+  ['COOK', 'Dev & Sam', 'twocookskitchen', 'YouTube', 'Cooking', src(780000, 1250000, 120000, 80000, 0, 300000, 70000), 60, 25000, 0.03, 4, 370, 0.7, 0.09],
+  ['KENJ', 'Kenji Arora', 'kenjicodes', 'YouTube', 'Coding tutorials', src(150000, 210000, 0, 0, 40000, 0, 250000), 30, 10000, 0.05, 0, 24, 0.4, -0.03],
+  ['ROSA', 'Rosa Delgado', 'rosaruns', 'Instagram', 'Running', src(215000, 10000, 25000, 30000, 0, 25000, 5000), 18, 6000, 0.1, 3, 280, 0.6, 0.06],
 ];
 const out = {}, xs = {};
-for (const [ticker, name, handle, platform, niche, sources, costs, months, shares, sold, nq, days, heat, pop, payout] of list) {
-  const t0 = now - days * DAY, float = Math.round(shares * sold);
-  const s = E.newListing({ ticker, name, handle, platform, niche, sources, costs, months, shares, float, payout }, null, t0 - 14 * DAY);
+for (const [ticker, name, handle, platform, niche, sources, months, float, payout, nq, days, heat, pop] of list) {
+  const t0 = now - days * DAY;
+  const s = E.newListing({ ticker, name, handle, platform, niche, sources, months, shares: float, payout }, null, t0 - 14 * DAY);
   E.PLATFORMS.filter(k => sources[k] > 0).forEach(k => E.verifySource(s, -1, k, t0 - 9 * DAY));
   E.approve(s, t0 - 7 * DAY, 5);
   const [lo, hi] = s.range, mid = r2((lo + hi) / 2);
@@ -34,13 +33,12 @@ for (const [ticker, name, handle, platform, niche, sources, costs, months, share
   E.openTrading(s, t0);
   for (let i = 0; i < nq; i++) {
     const q = Object.fromEntries(Object.entries(sources).map(([k, v]) => [k, Math.round(v / 4 * drift[i] * (k === 'sponsors' ? spon[i] : 1))]));
-    const c = Object.fromEntries(Object.entries(costs).map(([k, v]) => [k, Math.round(v / 4 * (1 + (drift[i] - 1) / 2))])); // costs move half as much as revenue
-    E.reportQuarter(s, q, c, E.PLATFORMS.filter(k => q[k] > 0), notes[i % notes.length], t0 + (i + 1) * 91 * DAY);
+    E.reportQuarter(s, q, E.PLATFORMS.filter(k => q[k] > 0), notes[i % notes.length], t0 + (i + 1) * 91 * DAY);
   }
   if (ticker === 'JUNI') E.fileEvent(s, 'Signed a 6-month deal with a sneaker brand, starting next quarter.', now - 30 * DAY);
   if (ticker === 'ROSA') E.fileEvent(s, 'Taking 4 weeks off posting to recover from an injury.', now - 12 * DAY);
-  // simulated trading since the IPO: a random walk pulled toward the model value in force at each moment
-  const mvAt = t => { const qs = s.quarters.filter(q => q.t <= t); return E.modelValue({ ...s, quarters: qs, cash: qs.reduce((c, q) => c + q.profit - q.paid, s.raised) }); };
+  // simulated trading since the raise: a random walk pulled toward the model value in force at each moment
+  const mvAt = t => E.modelValue({ ...s, quarters: s.quarters.filter(q => q.t <= t) });
   // a trade every ~4 hours at first and every ~hour in the last 30 days, so recent candles have real highs and lows
   let p = r2(s.ipoPrice * (1 + pop)), vol = 0;
   const hist = [];
@@ -52,17 +50,17 @@ for (const [ticker, name, handle, platform, niche, sources, costs, months, share
   Object.assign(s, { last: hist[hist.length - 1][1], volume: vol, openPrice: hist[0][1], sim: true, simIPO: true });
   xs[ticker] = hist.map(([t, p, q]) => ({ id: s.seq = (s.seq || 0) + 1, t, p, q, b: E.PUBLIC, s: E.PUBLIC })); // simulated trades between simulated investors
   for (const q of s.quarters) q.px = hist.filter(h => h[0] <= q.t).pop()[1]; // the price when each report was filed
-  s.events = s.events.map(e => e.kind === 'opened' ? { ...e, text: `Trading opened at ${E.money(s.openPrice)}, ${pop >= 0 ? '+' : ''}${(s.openPrice / s.ipoPrice * 100 - 100).toFixed(1)}% vs the IPO price.` } : e);
+  s.events = s.events.map(e => e.kind === 'opened' ? { ...e, text: `Trading opened at ${E.money(s.openPrice)}, ${pop >= 0 ? '+' : ''}${(s.openPrice / s.ipoPrice * 100 - 100).toFixed(1)}% vs the raise price.` } : e);
   E.quoteHouse(s, now);
   out[ticker] = s;
 }
-const luna = E.newListing({ ticker: 'LUNA', name: 'Luna Park', handle: 'lunaparkasmr', platform: 'YouTube', niche: 'ASMR', sources: src(90000, 150000, 20000, 0, 0, 15000, 0), costs: cost(40000, 100000, 35000), months: 26, shares: 25000, float: 7500, payout: 0.5 }, null, now - 6 * DAY);
+const luna = E.newListing({ ticker: 'LUNA', name: 'Luna Park', handle: 'lunaparkasmr', platform: 'YouTube', niche: 'ASMR', sources: src(90000, 150000, 20000, 0, 0, 15000, 0), months: 26, shares: 5000, payout: 0.05 }, null, now - 6 * DAY);
 E.verifySource(luna, -1, 'youtube', now - 4 * DAY); E.verifySource(luna, -1, 'tiktok', now - 4 * DAY);
 E.approve(luna, now - 3 * DAY, 5);
-luna.iois = [{ id: 'p1', uid: E.PUBLIC, qty: 2600, price: luna.range[1], t: now - 2 * DAY }, { id: 'p2', uid: E.PUBLIC, qty: 1900, price: r2((luna.range[0] + luna.range[1]) / 2), t: now - DAY }, { id: 'p3', uid: E.PUBLIC, qty: 750, price: luna.range[0], t: now - DAY / 2 }];
+luna.iois = [{ id: 'p1', uid: E.PUBLIC, qty: 1700, price: luna.range[1], t: now - 2 * DAY }, { id: 'p2', uid: E.PUBLIC, qty: 1300, price: r2((luna.range[0] + luna.range[1]) / 2), t: now - DAY }, { id: 'p3', uid: E.PUBLIC, qty: 500, price: luna.range[0], t: now - DAY / 2 }];
 luna.sim = true;
 out.LUNA = luna;
-out.NOVA = E.newListing({ ticker: 'NOVA', name: 'Nova Reyes', handle: 'novareyesplays', platform: 'Twitch', niche: 'Gaming', sources: src(120000, 40000, 15000, 0, 210000, 30000, 5000), costs: cost(90000, 150000, 55000), months: 22, shares: 40000, float: 10000, payout: 0.6 }, null, now - DAY);
+out.NOVA = E.newListing({ ticker: 'NOVA', name: 'Nova Reyes', handle: 'novareyesplays', platform: 'Twitch', niche: 'Gaming', sources: src(120000, 40000, 15000, 0, 210000, 30000, 5000), months: 22, shares: 4000, payout: 0.04 }, null, now - DAY);
 for (const s of Object.values(out)) { delete s.pending; delete s.fresh; }
 return { stocks: out, execs: xs };
 }

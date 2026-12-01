@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CX: The Creator Exchange</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta name="description" content="CX is building the marketplace where fans can own and trade shares of creators' businesses, through licensed partners. This site is a play-money preview.">
+<meta name="description" content="CX is building the marketplace where fans can own and trade CX Creator Units tied to creators' income, through licensed partners. This site is a play-money preview.">
 <meta property="og:title" content="CX: The Creator Exchange">
-<meta property="og:description" content="CX is building the marketplace where fans can own and trade shares of creators' businesses, through licensed partners. This site is a play-money preview.">
+<meta property="og:description" content="CX is building the marketplace where fans can own and trade CX Creator Units tied to creators' income, through licensed partners. This site is a play-money preview.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap">
@@ -360,8 +360,8 @@ html.intro-lock{overflow:hidden}
 <script>
 // Opening animation, "The Float": a dandelion seed head drawn as a halftone dot grid (ordered dithering). Pollen-like
 // dots gather into a stem and a head that blooms from the centre out; the name decodes; machine-vision boxes read it
-// as a creator, then as a creator of 148 shares; from "Market open" a breeze takes a few seeds at a time at random,
-// each tagged as a share and then a holder as it drifts up into the page, and they grow back. The cursor (or a
+// as a creator, then as a creator of 148 units; from "Market open" a breeze takes a few seeds at a time at random,
+// each tagged as a unit and then a holder as it drifts up into the page, and they grow back. The cursor (or a
 // finger) blows away the ones it brushes. It stays until the visitor moves on: a scroll, a click or tap, or a key. Once per session; ?intro forces it; never shown when the system asks
 // for reduced motion.
 (() => {
@@ -384,7 +384,7 @@ html.intro-lock{overflow:hidden}
   function launch(s, t, vx, vy) {
     const [x, y, ang] = seedAt(s, pose(t)); s.re = t + 2.5 + rnd() * 4.5;
     flyers.push({ x, y, ang, vx, vy, t0: t, id: ++serial, spin: (rnd() - .5) * 3, wob: rnd() * 6.283, tag: flyers.filter(f => f.tag && t - f.t0 < 2.4).length < 3,
-      share: 'share_' + String(rnd() * 9999 | 0).padStart(4, '0'), holder: `→ holder 0.9${rnd() * 10 | 0}` });
+      share: 'unit_' + String(rnd() * 9999 | 0).padStart(4, '0'), holder: `→ holder 0.9${rnd() * 10 | 0}` });
   }
   function step(t) {
     if (t > GUST && t > puff) { puff = t + .15 + rnd() * .7;               // once the market opens, now and then a breeze takes one or a few
@@ -454,13 +454,13 @@ html.intro-lock{overflow:hidden}
   addEventListener('resize', onResize);
   const LEVELS = 9, STY = Array.from({ length: LEVELS }, (_, k) => `rgba(238,240,243,${((k + 1) / LEVELS).toFixed(3)})`), bucket = Array.from({ length: LEVELS }, () => []);
 
-  // An AI reading the flower: one box on the head (taraxacum, then creator, then creator · 148 shares), and small ones that follow single seeds from share to holder.
+  // An AI reading the flower: one box on the head (taraxacum, then creator, then creator · 148 units), and small ones that follow single seeds from unit to holder.
   const boxes = new Map(); let lastDet = -1;
   const put = (k, x, y, w, h, label, dot, t) => { const b = boxes.get(k);
     if (b) { if (b.label !== label) b.born = t; Object.assign(b, { tx: x, ty: y, tw: w, th: h, label, seen: t }); } else boxes.set(k, { x, y, w, h, tx: x, ty: y, tw: w, th: h, label, dot, born: t, seen: t }); };
   function track(t) {
     const P = pose(t), hr = R * P.k * 1.03;
-    put('head', P.cx - hr, P.cy - hr, hr * 2, hr * 2, t < 2.6 ? 'taraxacum 0.97' : t < GUST - .2 ? 'creator 0.98' : 'creator · 148 shares', false, t);
+    put('head', P.cx - hr, P.cy - hr, hr * 2, hr * 2, t < 2.6 ? 'taraxacum 0.97' : t < GUST - .2 ? 'creator 0.98' : 'creator · 148 units', false, t);
     if (t < GUST) return;
     for (const f of flyers) { if (!f.tag || t - f.t0 > 2.4) continue; const [x, y] = flyerAt(f, t); if (x < 12 || x > W - 24 || y < 12 || y > H - 12) continue;
       put('f' + f.id, x - 9, y - 9, 18, 18, t - f.t0 < .55 ? f.share : f.holder, true, t); }
@@ -548,7 +548,7 @@ html.intro-lock{overflow:hidden}
     <h1><span class="w"><span style="--i:0">The</span></span> <span class="w"><span style="--i:1">stock</span></span> <span class="w"><span style="--i:2">market</span></span> <span class="w"><span style="--i:3">for</span></span> <em><span class="w"><span style="--i:4">creators.</span></span></em></h1>
     <div class="rule"></div>
     <div class="row">
-      <p class="lede">CX is building the marketplace where fans can own and trade shares of creators' businesses, through licensed partners. The market on this site is a play-money preview.</p>
+      <p class="lede">CX is building the marketplace where fans can own and trade CX Creator Units tied to creators' income, through licensed partners. The market on this site is a play-money preview.</p>
       <div class="ctas"><a class="btn" href="markets.html">Try CX Markets</a><a class="more" href="#watch" id="watch-btn"><span aria-hidden="true">▶</span> Watch the film</a></div>
     </div>
     <p class="fine">18+ · No real money · Not an offer of securities</p>
@@ -557,7 +557,7 @@ html.intro-lock{overflow:hidden}
 </section>
 
 <section class="film" id="watch" aria-label="CX in 27 seconds"><div class="wrap">
-  <video id="film" src="film.mp4" poster="film.jpg" muted loop playsinline preload="metadata" aria-label="A 27-second film showing how CX works: listing a channel, the IPO, the quick risk check, trading and the dividend report"></video>
+  <video id="film" src="film.mp4" poster="film.jpg" muted loop playsinline preload="metadata" aria-label="A 27-second film showing how CX works: listing a channel, the raise, the quick risk check, trading and the quarterly payout"></video>
   <p class="film-cap"><span>CX in 27 seconds</span><button class="lnk" type="button" id="film-btn" aria-pressed="false">Pause</button></p>
 </div></section>
 
@@ -567,20 +567,20 @@ html.intro-lock{overflow:hidden}
     <div class="idx" id="idx"><span class="label">CXC index</span><b id="idx-v">—</b><span class="ch n" id="idx-ch"></span></div>
     <table class="mk"><caption hidden>Listings on CX Markets</caption><colgroup><col class="c-sym"><col class="c-spark"><col class="c-px"><col class="c-ch"></colgroup><tbody id="tape"><tr><td class="muted">Loading the market…</td></tr></tbody></table>
     <div class="mft"><span id="upd">Loading…</span><button class="lnk" type="button" id="pause" aria-pressed="false">Pause updates</button><span class="chip">Simulated prices</span><a class="r" href="markets.html">Open CX Markets →</a></div>
-    <details class="about"><summary>About the CXC index</summary><p>The CXC index adds up the market value (last trade × shares, the creator's own included) of every listing that's trading and compares it with what the same listings were worth at their IPO prices. It is based at 1,000, so 1,100 means trading listings are worth 10% more together than at their IPOs. Bigger listings move it more. Listings still in their IPO aren't counted, and when a new listing opens it joins at its IPO value. Change shown is since each listing's IPO.</p></details>
+    <details class="about"><summary>About the CXC index</summary><p>The CXC index adds up the market value (last trade × units) of every listing that's trading and compares it with what the same listings were worth at their raise prices. It is based at 1,000, so 1,100 means trading listings are worth 10% more together than at their raises. Bigger listings move it more. Listings still taking bids aren't counted, and when a new listing opens it joins at its raise value. Change shown is since each listing's raise.</p></details>
   </div>
 </div></section>
 
 <section class="plate" id="how"><div class="wrap">
-  <div class="pl"><span class="no">02 <i>/ 04</i></span><h2>How a listing works</h2><p>Every step mirrors a company going public, made simple enough for a creator to do in a week.</p></div>
+  <div class="pl"><span class="no">02 <i>/ 04</i></span><h2>How CX Creator Units work</h2><p>Creators keep their business exactly as it is. They sell fans a small, set share of their income.</p></div>
   <div class="pc">
     <ol class="steps">
-      <li><span class="k">I</span><h3>File</h3><p>The creator files 12+ months of revenue and costs from every source and picks how much of the company to sell, say 10%. CX confirms who they are and checks the numbers against uploaded statements.</p></li>
-      <li><span class="k">II</span><h3>Take bids</h3><p>CX sets a price range from the model value. For a few days anyone can bid for shares inside it. Bids are private.</p></li>
-      <li><span class="k">III</span><h3>Price it</h3><p>The IPO price is the highest price that sells every share, and everyone pays the same price. If less than half the shares get bids, the IPO is withdrawn and no one pays.</p></li>
-      <li><span class="k">IV</span><h3>Trade &amp; get paid</h3><p>Shares trade on an order book, like any stock. Each quarter the creator files earnings, and the share of profit their charter promises (25% to 100%) is paid out as a dividend. The creator can buy every share back at the 90-day average price plus 20%.</p></li>
+      <li><span class="k">I</span><h3>Sign</h3><p>The creator signs one contract that sells a small, set share of their income, say 2% to 10%, for money now. Income means platform payouts, sponsors and merch. The money goes to the creator.</p></li>
+      <li><span class="k">II</span><h3>Raise</h3><p>CX sets up and manages a small entity for each creator. It sells the units to fans on an SEC-registered crowdfunding portal. If the raise misses its goal, everyone gets their money back.</p></li>
+      <li><span class="k">III</span><h3>Get paid</h3><p>The creator's income goes through an outside payment agent. Every quarter fans' share is paid out, everyone sees the numbers at once, and an accountant checks them.</p></li>
+      <li><span class="k">IV</span><h3>Trade</h3><p>After the 12-month legal hold, fans can sell units to other fans, only through a licensed partner's trading system. The creator can buy all the units back at the 90-day average price plus 20%, never below what fans paid.</p></li>
     </ol>
-    <details class="disc ex" id="example"><summary>Worked example: one made-up creator, from IPO to the first dividend</summary><div class="calc" id="calc"></div><p class="callout" id="payout-note"></p></details>
+    <details class="disc ex" id="example"><summary>Worked example: one made-up channel, from the raise to a year of payouts</summary><div class="calc" id="calc"></div><p class="callout" id="payout-note"></p></details>
     <p class="more-info" style="margin-top:18px"><a href="info.html">More information</a> →</p>
   </div>
 </div></section>
@@ -612,21 +612,21 @@ html.intro-lock{overflow:hidden}
 <section class="plate" id="faq"><div class="wrap">
   <div class="pl"><span class="no">04 <i>/ 04</i></span><h2>Questions</h2><p>The rest is in the <a href="legal.html">terms, risks and the path to real money</a>.</p></div>
   <div class="pc qa">
-  <details class="disc" id="faq-real-money"><summary>Is this real money?</summary><p>Not yet. CX is a preview that runs on play money. Selling shares in a creator's business to the public is a securities offering, so real offerings need an SEC exemption (Regulation Crowdfunding or Regulation A) and a registered funding portal or broker-dealer. No real money moves until that's in place.</p></details>
-  <details class="disc" id="faq-real-trading"><summary>How would real trading work?</summary><p>Today it's all play money. With real money, a creator would IPO through a registered crowdfunding portal. After the 12-month legal hold, fans could trade shares with other fans inside the CX app. A licensed partner's trading system would match the trades.</p></details>
-  <details class="disc" id="faq-what-you-own"><summary>What does a shareholder actually own?</summary><p>A slice of the creator's business, treated like a company: its profit, its cash and anything else it owns. Each quarter the share of profit set in the creator's charter (25% to 100%) is paid out to every share, the creator's own included, and the rest stays in the business. If the creator closes the company, its cash is paid out to every share. Shares never expire. Shareholders don't run the creator's business or content. In the real version the creator could raise the payout later, but lowering it would need the shareholders' vote. In this demo it stays fixed.</p></details>
-  <details class="disc" id="faq-creator-gives-up"><summary>What does a creator give up?</summary><p>The part of their company they sell, 10% to 50%. They keep the rest, their channel, their content rights and full creative control. What they pay themselves counts as a cost, so it comes before profit. They can also buy every share back at any time at the 90-day average price plus 20%. Shareholders have to sell. If they miss two quarterly reports in a row, they must buy every share back at that price.</p></details>
-  <details class="disc" id="faq-stay-listed"><summary>Why would a creator stay listed?</summary><p>There's no lock-in: the creator can buy every share back anytime. Instead, CX is building benefits for staying listed. The creator could raise again from the same fans at the market price, and their own stake would have a public price. CX's flat fee would drop the longer they stay. Long-listed creators would be featured in the CX app and get verified numbers from their quarterly reports to show sponsors. They'd pick perks for their shareholders. CX would run the reports and payouts, so staying would be less work than leaving.</p></details>
-  <details class="disc" id="faq-fees"><summary>What are the fees?</summary><p>None in this demo. It all runs on play money. With real money, CX would charge creators a flat software fee for setting up the company and the raise, the shareholder page and the quarterly reports. The amount isn't set yet. CX doesn't take a cut of the money raised or of trades, takes nothing from dividends, and never holds anyone's money. The portal that runs the raise charges its own fee.</p></details>
-  <details class="disc" id="faq-valuation"><summary>How is a creator valued?</summary><p>Like a company: a year of profit times a price-to-earnings ratio, plus the cash in the business. The ratio comes from a risk rate (15% a year, plus up to 10% for sponsor-heavy revenue and up to 10% for revenue that hasn't been verified) and stays between 3× and 18×. Sponsor money is less certain than platform payouts, so it counts for a little less.</p></details>
-  <details class="disc" id="faq-gigastar"><summary>How is this different from GigaStar?</summary><p>GigaStar lets fans invest in a share of a YouTube channel's ad revenue. CX treats the whole creator as a company: every platform plus sponsors and merch, and shares that never expire. For the median YouTube creator in our research, about 70% of estimated revenue comes from outside YouTube ads. CX also gives every creator a public valuation before they list.</p></details>
+  <details class="disc" id="faq-real-money"><summary>Is this real money?</summary><p>Not yet. CX is a preview that runs on play money. Selling CX Creator Units to the public is a securities offering, so real offerings need an SEC exemption (Regulation Crowdfunding or Regulation A) and a registered funding portal or broker-dealer. No real money moves until that's in place.</p></details>
+  <details class="disc" id="faq-real-trading"><summary>How would real trading work?</summary><p>Today it's all play money. With real money, a creator's units would be sold through a registered crowdfunding portal. After the 12-month legal hold, fans could sell units to other fans inside the CX app, only through a licensed partner's trading system. Prices would move with each creator's quarterly income.</p></details>
+  <details class="disc" id="faq-what-you-own"><summary>What does a unit holder actually get?</summary><p>A small, set share of the creator's income, paid every quarter. Income means platform payouts, sponsors and merch. A unit is not a share in the creator. Holders don't own the creator's business or run their content. The income goes through an outside payment agent, and an accountant checks each quarter's numbers. A lawyer finalizes all the terms.</p></details>
+  <details class="disc" id="faq-creator-gives-up"><summary>What does a creator give up?</summary><p>A small, set share of their income, for example 2% to 10%, until they buy the units back. They don't form or change a company. They keep their business, their channel, their content rights and full creative control. They can buy all the units back at the 90-day average price plus 20%, never below what fans paid, and fans have to sell. Two missed quarterly reports force the buyback, and so does quitting. There's no buyback while the creator knows numbers fans don't.</p></details>
+  <details class="disc" id="faq-stay-listed"><summary>Why would a creator stay listed?</summary><p>There's no lock-in: the creator can buy all the units back. Instead, CX is building benefits for staying listed. The creator could raise again from the same fans at the market price, and the units' price would put a public value on their income. CX's flat fee would drop the longer they stay. Long-listed creators would be featured in the CX app and get verified numbers from their quarterly reports to show sponsors. They'd pick perks for unit holders. CX would run the reports and payouts, so staying would be less work than leaving.</p></details>
+  <details class="disc" id="faq-fees"><summary>What are the fees?</summary><p>None in this demo. It all runs on play money. With real money, CX would charge creators a flat software fee for setting up the raise, the holder page and the quarterly reports. The amount isn't set yet. CX doesn't take a cut of the money raised or of trades, takes nothing from fans' payouts, and never holds anyone's money. The portal that runs the raise charges its own fee.</p></details>
+  <details class="disc" id="faq-valuation"><summary>How are units priced in the preview?</summary><p>The preview uses a model. It takes what a unit would pay over a year at the creator's current income and divides it by a model yield. The yield is a risk rate minus 5% for growth. The risk rate is 15% a year, plus up to 10% for sponsor-heavy income and up to 10% for income that hasn't been verified. Sponsor money is less certain than platform payouts, so it counts for a little less. With real money, the price would come from fans trading units, and it would move with each creator's quarterly income.</p></details>
+  <details class="disc" id="faq-gigastar"><summary>How is this different from GigaStar?</summary><p>GigaStar lets fans invest in a share of a YouTube channel's ad revenue. CX Creator Units pay a share of all the creator's income, from every platform plus sponsors and merch. For the median YouTube creator in our research, about 70% of estimated revenue comes from outside YouTube ads. CX also gives every creator a public valuation before they list.</p></details>
   <details class="disc more-q"><summary>Six more questions</summary>
-  <details class="disc" id="faq-revenue-drops"><summary>What if a creator stops posting or their revenue drops?</summary><p>Profit and dividends drop with it. A loss pays nothing, and it has to be made up before dividends start again. That's the main risk, and it's why prices move. Creators have to file a quarterly report; late filers are flagged, and the exchange can halt trading. IPO money goes into the business, not the creator's pocket.</p></details>
+  <details class="disc" id="faq-revenue-drops"><summary>What if a creator stops posting or their revenue drops?</summary><p>Fans' share drops with it. It comes off the top of income, so a bad quarter means a smaller payout, and no income means no payout. That's the main risk, and it's why prices move. Creators have to file a quarterly report. Late filers are flagged, and trading can be halted. Two missed reports force the buyback, and so does quitting.</p></details>
   <details class="disc" id="faq-who"><summary>Who can join?</summary><p>Anyone can browse CX Markets without an account. To trade you open an account, like at any broker: confirm your email, give your legal name and date of birth (you need to be 18 or older), answer a few questions about your finances and pass a short risk check. A creator can only list themselves, or list with the creator's written permission, and proves it with a code in their bio before anything goes live.</p></details>
   <details class="disc" id="faq-numbers"><summary>Where do the numbers come from?</summary><p>Listings on CX Markets use what the creator files, and each revenue source shows whether the exchange could check it against a payout statement. The example listings are simulated.</p></details>
-  <details class="disc" id="faq-late-filing"><summary>What happens if a creator stops filing?</summary><p>A CX-Q report is due 91 days after the last one. After that the listing is marked overdue, and 30 days later it's flagged as a late filer. The exchange can halt trading. No report means no dividend for that quarter. Two missed reports in a row mean the creator must buy every share back at the 90-day average price plus 20%.</p></details>
-  <details class="disc" id="faq-dividends"><summary>How are dividends paid in the preview?</summary><p>When a creator files a CX-Q, the share of the quarter's profit set in their charter (25% to 100%, chosen when they file to list) is split across every share, the creator's included, and lands in each holder's play-money cash straight away. Earlier losses are made up first, and the payout is cut if it would leave the business with less than one quarter's costs in cash. That percentage is a share of profit, not a return on what you paid.</p></details>
-  <details class="disc" id="faq-data"><summary>What data does CX keep?</summary><p>Your email, username and a scrambled (hashed) password, what you give when opening your account (legal name, date of birth, state and your answers about your finances), one sign-in cookie, your settings, and your trades, bids and dividends. No ads, no tracking or analytics scripts, and nothing is sold. You can download or delete your data in Settings on CX Markets. <a href="legal.html#privacy">Read the privacy section</a>.</p></details>
+  <details class="disc" id="faq-late-filing"><summary>What happens if a creator stops filing?</summary><p>A quarterly report is due 91 days after the last one. After that the listing is marked overdue, and 30 days later it's flagged as a late filer. Trading can be halted. Two missed reports in a row force a buyback of all the units at the 90-day average price plus 20%, never below what fans paid.</p></details>
+  <details class="disc" id="faq-payouts"><summary>How are payouts made in the preview?</summary><p>When a creator files a CX-Q, the units' share of that quarter's gross income (2% to 10%, picked when they list) is split across every unit. It lands in each holder's play-money cash straight away, before any costs come out. A quarter with no income pays nothing. That percentage is a share of the creator's income, not a return on what you paid.</p></details>
+  <details class="disc" id="faq-data"><summary>What data does CX keep?</summary><p>Your email, username and a scrambled (hashed) password, what you give when opening your account (legal name, date of birth, state and your answers about your finances), one sign-in cookie, your settings, and your trades, bids and payouts. No ads, no tracking or analytics scripts, and nothing is sold. You can download or delete your data in Settings on CX Markets. <a href="legal.html#privacy">Read the privacy section</a>.</p></details>
   </details>
   </div>
 </div></section>
@@ -643,7 +643,7 @@ html.intro-lock{overflow:hidden}
 </div></footer>
 
 <script type="module">
-import { indexLevel, money, PAYOUT, GROWTH, PE_MIN, PE_MAX, BASE_RISK, SPONSOR_RISK } from './engine.js';
+import { indexLevel, money, GROWTH, YIELD_MIN, YIELD_MAX } from './engine.js';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // $1.2M, $850K, $2M: one decimal at most, no trailing .0, and 999,950 rounds up to $1M rather than $1000K
@@ -662,7 +662,7 @@ async function api(path, body) {
 /* the live board: refreshes every 20 seconds unless paused, and keeps the last good numbers if an update fails */
 let owner = false, lastOk = 0, paused = false, timer = 0;
 const prevPx = new Map(); // last price shown per ticker, so a move can flash
-function spark(pts, up) { // whole history since the IPO, thinned to ~90 points by the server, colored like the change column
+function spark(pts, up) { // whole history since the raise, thinned to ~90 points by the server, colored like the change column
   if (pts.length < 2) return '';
   const lo = Math.min(...pts), hi = Math.max(...pts), w = 120, ht = 28;
   const d = pts.map((p, i) => `${(i / (pts.length - 1) * w).toFixed(1)},${(ht - 2 - (p - lo) / ((hi - lo) || 1) * (ht - 4)).toFixed(1)}`).join(' ');
@@ -672,15 +672,15 @@ function board(st) {
   owner = !!(st.me && st.me.owner);
   const live = st.stocks.filter(s => s.status === 'open'), lvl = indexLevel(st.stocks);
   $('#idx-v').textContent = lvl ? lvl.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—';
-  $('#idx-ch').className = `ch n ${lvl >= 1000 ? 'up' : 'down'}`; $('#idx-ch').textContent = lvl ? pct(lvl / 1000 - 1) + ' since the IPOs' : '';
+  $('#idx-ch').className = `ch n ${lvl >= 1000 ? 'up' : 'down'}`; $('#idx-ch').textContent = lvl ? pct(lvl / 1000 - 1) + ' since the raises' : '';
   const roadshow = st.stocks.filter(s => s.status === 'roadshow');
   $('#tape').innerHTML = live.map(s => { const c = s.last / s.ipoPrice - 1, was = prevPx.get(s.ticker), fl = was == null || was === s.last ? '' : s.last > was ? ' fl-up' : ' fl-dn'; prevPx.set(s.ticker, s.last);
     return `<tr data-href="markets.html?t=${esc(s.ticker)}"><td><a href="markets.html?t=${esc(s.ticker)}"><span class="sym">${esc(s.ticker)}</span> <span class="muted hide-s">${esc(s.name)}</span></a></td><td>${spark(s.spark, c >= 0)}</td><td class="n${fl}" style="text-align:right">${money(s.last)}</td><td class="n ${c >= 0 ? 'up' : 'down'}" style="text-align:right">${pct(c)}</td></tr>`; }).join('')
-    + roadshow.map(s => `<tr data-href="markets.html?t=${esc(s.ticker)}"><td><a href="markets.html?t=${esc(s.ticker)}"><span class="sym">${esc(s.ticker)}</span> <span class="muted hide-s">${esc(s.name)}</span></a></td><td colspan="3" style="text-align:right"><a href="markets.html?t=${esc(s.ticker)}" style="color:var(--link)">IPO taking bids →</a></td></tr>`).join('')
+    + roadshow.map(s => `<tr data-href="markets.html?t=${esc(s.ticker)}"><td><a href="markets.html?t=${esc(s.ticker)}"><span class="sym">${esc(s.ticker)}</span> <span class="muted hide-s">${esc(s.name)}</span></a></td><td colspan="3" style="text-align:right"><a href="markets.html?t=${esc(s.ticker)}" style="color:var(--link)">Raise taking bids →</a></td></tr>`).join('')
     || '<tr><td class="muted">No listings yet.</td></tr>';
   // the hero tape: one real set of prices, then visual copies (hidden from screen readers and Tab) so it loops seamlessly
   const items = (tab = '') => live.map(s => { const c = s.last / s.ipoPrice - 1; return `<a href="markets.html?t=${esc(s.ticker)}"${tab}><b>${esc(s.ticker)}</b><span class="n">${money(s.last)}</span><span class="n ${c >= 0 ? 'up' : 'down'}">${pct(c)}</span></a>`; }).join('')
-    + roadshow.map(s => `<a href="markets.html?t=${esc(s.ticker)}"${tab}><b>${esc(s.ticker)}</b><span>IPO taking bids</span></a>`).join('');
+    + roadshow.map(s => `<a href="markets.html?t=${esc(s.ticker)}"${tab}><b>${esc(s.ticker)}</b><span>Raise taking bids</span></a>`).join('');
   const n = live.length + roadshow.length, reps = Math.max(1, Math.ceil(10 / Math.max(1, n)));
   $('.ticker').hidden = !n;
   $('#ticker').style.setProperty('--dur', Math.max(30, n * reps * 5) + 's');
@@ -710,23 +710,19 @@ tick(); schedule();
 
 document.addEventListener('click', e => { const tr = e.target.closest('tr[data-href]'); if (tr && !e.target.closest('a')) location.href = tr.dataset.href; });
 
-/* worked example: made-up inputs, CX's real rules from engine.js, so it can't drift from the exchange */
+/* worked example: the one example in docs/CX-FACTS.md, made-up numbers */
 {
-  const SH = 100000, SOLD = 10000, IPO = 20, Q = 100, PX = 21, REV = 400000, COST = 300000, SPON = 0.5;
-  const gross = SOLD * IPO, tv = Q * PX, profit = REV - COST, pool = profit * PAYOUT, per = pool / SH;
-  const cash = gross + profit - pool, risk = BASE_RISK + SPONSOR_RISK * SPON, pe = Math.min(PE_MAX, Math.max(PE_MIN, 1 / (risk - GROWTH))), eps4 = profit * 4 / SH, mv = eps4 * pe + cash / SH;
-  const neg = x => '−' + money(x), pc = x => +(x * 100).toFixed(2) + '%', n = x => x.toLocaleString('en-US');
   const col = (k, h, rows, note) => `<div><span class="k">${k}</span><h3>${h}</h3><table><tbody>${rows.map(([a, b, t]) => `<tr${t ? ' class="t"' : ''}><td>${a}</td><td class="n">${b}</td></tr>`).join('')}</tbody></table><p>${note}</p></div>`;
   $('#calc').innerHTML =
-    col('I', 'The IPO', [[`${n(SOLD)} shares × ${money(IPO)}`, money(gross)], ['Into the business', money(gross), 1]],
-      `The creator sells ${pc(SOLD / SH)} of a ${n(SH)}-share company and keeps the rest. The money goes into the business, not the creator's pocket.`)
-    + col('II', 'A trade', [[`Buy ${Q} shares × ${money(PX)}`, money(tv)], ['You pay', money(tv), 1]],
-      'Neither side pays a fee.')
-    + col('III', 'A quarter', [['Revenue', money(REV)], ['Costs, creator pay included', neg(COST)], ['Profit', money(profit)], [`Paid out, ${pc(PAYOUT)}`, money(pool)], [`Per share, all ${n(SH)}`, money(per), 1]],
-      `${Q} shares get ${money(per * Q)}. The rest of the profit stays in the business. A loss pays nothing and has to be made up first.`)
-    + col('IV', 'The model value', [['Profit per share, a year', money(eps4)], [`Risk rate: ${pc(BASE_RISK)} base, +${pc(SPONSOR_RISK * SPON)} for half from sponsors`, pc(risk)], [`P/E: 1 ÷ (risk − ${pc(GROWTH)} growth)`, pe.toFixed(1) + '×'], ['Plus cash per share', money(cash / SH)], ['Model value a share', money(mv), 1]],
-      "CX's estimate of what a share is worth, shown beside the price on every listing. A model, not a price you can trade at.");
-  $('#payout-note').innerHTML = `<b>${pc(PAYOUT)} of profit is a payout ratio, not a ${pc(PAYOUT)} return.</b> Here a share bought at ${money(PX)} would earn ${money(per * 4)} a year if every quarter matched this one: a ${pc(per * 4 / PX)} dividend yield. Profit can fall, and the dividend with it.`;
+    col('I', 'The raise', [['Sells 2% of its income', '$100,000'], ['Portal fee, 7.9%', '−$7,900'], ['The creator keeps', '$92,100', 1]],
+      'The portal that runs the raise charges its own fee. CX takes no cut of the money raised.')
+    + col('II', 'A month', [['Channel income', '$40,000'], ['Fans’ 2%', '$800', 1]],
+      'Fans’ share comes off the top of income, so a bad month means a smaller payout, never a fixed bill.')
+    + col('III', 'A quarter', [['Fans’ 2%, three months', '$2,400', 1]],
+      'Paid out every quarter. Everyone sees the numbers at once, and an accountant checks them.')
+    + col('IV', 'A year', [['Paid to fans', '$9,600'], ['On the $100,000 they paid', '9.6%', 1]],
+      'Before taxes. If income doubles, fans get about $19,200. If it halves, about $4,800.');
+  $('#payout-note').innerHTML = '<b>Example only, not a promised return.</b> Fans’ 2% moves with the channel’s income every quarter, and you can lose money.';
 }
 
 /* film: plays only while on screen, never for reduced motion (a still frame and native controls instead) */

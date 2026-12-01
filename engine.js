@@ -1,18 +1,18 @@
 // CX exchange engine: pure functions over one listing document. The server runs every change through these,
 // one at a time; the browser imports the same file for display math (model value, indicative prices, previews).
 
-// Each creator is the company: shares are a claim on the creator business's profit and what it owns.
-export const START_CASH = 10000, HOUSE = 'house', PUBLIC = 'public', CREATOR = 'creator'; // PUBLIC = simulated outside investors; CREATOR = the creator's own retained stake
-export const PAYOUT = 0.5, PAYOUT_MIN = 0.25;        // each creator's charter sets the share of profit paid out, 25% to 100%; the form starts at 50%
-export const GROWTH = 0.05, PE_MIN = 3, PE_MAX = 18; // model P/E = 1 / (risk rate - growth), kept between 3x and 18x
-export const PAY_RAISE = 0.1;                         // creator pay may rise at most 10% a year above the CX-1, so it can't swallow the profit
+// CX Creator Units: a creator sells a set share of their gross income (every platform, sponsors, merch). Every quarter that
+// share is paid to the unit holders, off the top, before any costs. Units are not shares in the creator or their business.
+export const START_CASH = 10000, HOUSE = 'house', PUBLIC = 'public', CREATOR = 'creator'; // PUBLIC = simulated outside investors; CREATOR = the creator, who holds units only after buying them back
+export const PAYOUT = 0.05, PAYOUT_MIN = 0.02, PAYOUT_MAX = 0.1; // the share of gross income the units pay: 2% to 10%, fixed at filing; the form starts at 5%
+export const GROWTH = 0.05, YIELD_MIN = 1 / 18, YIELD_MAX = 1 / 3; // model yield = risk rate - growth, kept between 5.6% and 33%
 export const MM_STEPS = [0.004, 0.008, 0.012, 0.016, 0.02]; // market maker price levels, distance from the last trade
-export const MM_FUND = 0.1;                          // cash the exchange gives each listing's market maker: 10% of the IPO's value
-export const RULES = { minMonths: 12, minShares: 1000, minFloat: 0.1, maxFloat: 0.5 }; // the IPO sells 10% to 50% of the company
-export const RANGE = 0.10, MAX_OVER_RANGE = 1.2, MIN_SUBSCRIBED = 0.5; // price range ±10%; can price 20% over it; under 50% demand = withdrawn
+export const MM_FUND = 0.1;                          // cash the exchange gives each listing's market maker: 10% of the raise's value
+export const RULES = { minMonths: 12, minUnits: 1000 }; // every unit is sold in the raise
+export const RANGE = 0.10, MAX_OVER_RANGE = 1.2, MIN_SUBSCRIBED = 0.5; // price range ±10%; can price 20% over it; under 50% demand = called off
 export const BAND = 0.25, MAX_OPEN_ORDERS = 20;     // orders must be within 25% of the last trade; open-order cap per person per listing
 export const QUIET_DAYS = 10, FILING_DAYS = 91, GRACE_DAYS = 30, DAY = 864e5;
-export const BUYBACK_PREMIUM = 0.2, BUYBACK_DAYS = 90, MISSED_REPORTS = 2; // the charter's buyback: the 90-day average trade price +20%; forced after 2 missed CX-Qs
+export const BUYBACK_PREMIUM = 0.2, BUYBACK_DAYS = 90, MISSED_REPORTS = 2; // the buyback: the 90-day average trade price +20%, never below the raise price; forced after 2 missed CX-Qs
 export const BASE_RISK = 0.15, SPONSOR_RISK = 0.10, UNVERIFIED_RISK = 0.10; // yearly discount rates
 export const SOURCES = [ // [key, short name, what it covers]
   ['sponsors', 'Sponsors', 'Sponsors & brand deals, any platform'], ['youtube', 'YouTube', 'YouTube ads & memberships'],
@@ -20,12 +20,12 @@ export const SOURCES = [ // [key, short name, what it covers]
   ['twitch', 'Twitch', 'Twitch subs, bits & ads'], ['merch', 'Merch', 'Merch & products'], ['other', 'Other', 'Other: Patreon, courses, licensing'],
 ];
 export const PLATFORMS = ['youtube', 'tiktok', 'instagram', 'twitch']; // paid by the platform, so checkable against payout statements
-export const COSTS = [['production', 'Production & crew', 'Editors, crew, gear, merch costs'], ['pay', 'Creator pay', 'What the creator pays themself'], ['other', 'Other costs', 'Management, tools, studio, taxes']];
 export const r2 = x => Math.round(x * 100) / 100;
 const add = (m, k, v) => { m[k] = r2((m[k] || 0) + v); };
 export const total = src => Object.values(src).reduce((a, v) => a + v, 0);
 export const qty = list => list.reduce((a, b) => a + b.qty, 0);
-export const payoutOf = s => s.payout ?? PAYOUT; // the charter's payout; listings filed before charters use the default
+export const payoutOf = s => s.payout ?? PAYOUT; // the share of gross income the units pay
+export const unitShare = s => payoutOf(s) / (s.offered || s.float); // one unit's slice of gross income (a raise that sells fewer units sells less of it)
 export const money = x => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const log = (s, kind, text, now) => { s.events = [...s.events, { kind, text, t: now }].slice(-60); };
 // account activity for the ledger; the server drains s.pending after each change (simulated accounts are skipped)
@@ -42,9 +42,9 @@ export function cancelOrder(s, uid, id, why, now) {
 export function reduceOrder(s, o, q, now) { noteCancel(s, o, o.qty - q, 'reduced', now); o.q0 = (o.q0 || o.qty) - (o.qty - q); o.qty = q; }
 
 // What the model prices from: the last four quarterly reports, or the application's 12-month figures before any report.
-export function basisFilings(s) { const q = s.quarters.slice(-4); return q.length ? q : [{ sources: s.sources, costs: s.costs, verified: s.verified }]; }
+export function basisFilings(s) { const q = s.quarters.slice(-4); return q.length ? q : [{ sources: s.sources, verified: s.verified }]; }
 const yearly = (s, key) => { const q = s.quarters.slice(-4); return q.length ? q.reduce((a, x) => a + total(x[key]), 0) * 4 / q.length : total(s[key]); };
-export const annualRevenue = s => yearly(s, 'sources'), annualCosts = s => yearly(s, 'costs'), annualProfit = s => annualRevenue(s) - annualCosts(s);
+export const annualRevenue = s => yearly(s, 'sources');
 export function revenueMix(s) {
   let all = 0, sponsors = 0, unverified = 0;
   for (const f of basisFilings(s)) for (const [k, v] of Object.entries(f.sources)) {
@@ -58,24 +58,21 @@ export function riskRate(s) {
   const m = revenueMix(s), sponsors = SPONSOR_RISK * m.sponsors, unverified = UNVERIFIED_RISK * m.unverified;
   return { base: BASE_RISK, sponsors, unverified, total: BASE_RISK + sponsors + unverified };
 }
-export const eps = s => annualProfit(s) / s.shares;  // earnings per share over the last 4 quarters (yearly rate)
-export const peModel = s => Math.min(PE_MAX, Math.max(PE_MIN, 1 / (riskRate(s).total - GROWTH)));
-export const dividendsTTM = s => s.quarters.slice(-4).reduce((a, q) => a + q.per, 0); // per share, last 4 quarters
-export function modelValue(s) { // profit valued at the model P/E (nothing for a loss), plus the business's cash
-  return Math.max(0, eps(s)) * peModel(s) + Math.max(0, s.cash || 0) / s.shares;
-}
-export function indexLevel(stocks) { // market cap of every trading listing vs its IPO market cap, based at 1,000
+export const payoutYear = s => annualRevenue(s) * unitShare(s); // a unit's payout over a year at the current income (last 4 quarters)
+export const payoutsTTM = s => s.quarters.slice(-4).reduce((a, q) => a + q.per, 0); // paid a unit, last 4 quarters
+export const modelYield = s => Math.min(YIELD_MAX, Math.max(YIELD_MIN, riskRate(s).total - GROWTH));
+export const modelValue = s => payoutYear(s) / modelYield(s); // the price at which a year of payouts earns the model yield
+export function indexLevel(stocks) { // market value of every trading listing vs its value at the raise price, based at 1,000
   const live = stocks.filter(s => s.status === 'open');
   const base = live.reduce((a, s) => a + s.ipoPrice * s.shares, 0);
   return base ? 1000 * live.reduce((a, s) => a + s.last * s.shares, 0) / base : null;
 }
 export function listingProblems(f) {
   const p = [];
-  if (!(f.months >= RULES.minMonths)) p.push(`Needs at least ${RULES.minMonths} months of revenue history.`);
-  if (!(payoutOf(f) >= PAYOUT_MIN && payoutOf(f) <= 1)) p.push(`The charter must pay out between ${PAYOUT_MIN * 100}% and 100% of profit.`);
-  if (!(total(f.sources) > 0)) p.push('Needs revenue in the last 12 months.');
-  if (!(Number.isInteger(f.shares) && f.shares >= RULES.minShares)) p.push(`The company needs at least ${RULES.minShares.toLocaleString('en-US')} shares.`);
-  if (!(Number.isInteger(f.float) && f.float >= f.shares * RULES.minFloat && f.float <= f.shares * RULES.maxFloat)) p.push(`The IPO must sell ${RULES.minFloat * 100}% to ${RULES.maxFloat * 100}% of the shares; the creator keeps the rest.`);
+  if (!(f.months >= RULES.minMonths)) p.push(`Needs at least ${RULES.minMonths} months of income history.`);
+  if (!(payoutOf(f) >= PAYOUT_MIN - 1e-9 && payoutOf(f) <= PAYOUT_MAX + 1e-9)) p.push(`Sell ${PAYOUT_MIN * 100}% to ${PAYOUT_MAX * 100}% of your income.`);
+  if (!(total(f.sources) > 0)) p.push('Needs income in the last 12 months.');
+  if (!(Number.isInteger(f.shares) && f.shares >= RULES.minUnits)) p.push(`Sell at least ${RULES.minUnits.toLocaleString('en-US')} units.`);
   return p;
 }
 // When the next CX-Q is due; overdue after 91 days, delinquent 30 days after that.
@@ -84,10 +81,10 @@ export function filingStatus(s, now) {
   const due = (s.quarters.length ? s.quarters[s.quarters.length - 1].t : s.opened) + FILING_DAYS * DAY;
   return { due, overdue: now > due, delinquent: now > due + GRACE_DAYS * DAY, missed: now > due + (MISSED_REPORTS - 1) * FILING_DAYS * DAY };
 }
-// Ledger checks: every share accounted for, nobody below zero, no one offering shares they don't have.
+// Ledger checks: every unit accounted for, nobody below zero, no one offering units they don't have.
 export function integrity(s) {
   const p = [], held = Object.values(s.holders).reduce((a, v) => a + v, 0);
-  if ((s.status === 'open' || s.status === 'preopen') && held !== s.shares) p.push(`Holdings add up to ${held.toLocaleString('en-US')} shares, not ${s.shares.toLocaleString('en-US')}.`);
+  if ((s.status === 'open' || s.status === 'preopen') && held !== s.shares) p.push(`Holdings add up to ${held.toLocaleString('en-US')} units, not ${s.shares.toLocaleString('en-US')}.`);
   if (Object.values(s.holders).some(v => v < 0)) p.push('A holding is negative.');
   const offered = {};
   s.orders.filter(o => o.side === 'sell').forEach(o => add(offered, o.uid, o.qty));
@@ -99,7 +96,7 @@ export function integrity(s) {
 // Step 1, like an S-1: the creator files; the exchange checks identity, reviews and verifies.
 export function newListing(f, creatorId, now) {
   const s = { ticker: f.ticker, name: f.name, handle: f.handle, platform: f.platform, niche: f.niche || '', creatorId,
-    months: f.months, sources: f.sources, costs: f.costs, verified: [], shares: f.shares, float: f.float, cash: 0, carry: 0, payout: payoutOf(f), // the charter: fixed from filing on
+    months: f.months, sources: f.sources, verified: [], shares: f.shares, float: f.shares, cash: 0, payout: payoutOf(f), // every unit is offered; the share of income is fixed from filing on
     idCode: f.idCode || null, idVerified: !creatorId, // example listings have no creator account to check
     status: 'review', applied: now, halt: null, raised: 0, volume: 0,
     iois: [], quarters: [], orders: [], events: [], holders: {}, flows: {}, basis: {}, divs: {} };
@@ -120,7 +117,7 @@ export function approve(s, now, bookDays = 3) {
   const v = modelValue(s);
   s.range = [r2(v * (1 - RANGE)), r2(v * (1 + RANGE))];
   s.status = 'roadshow'; s.approved = now; s.bookCloses = now + bookDays * DAY; s.iois = [];
-  log(s, 'listing', `Approved. Price range ${money(s.range[0])}–${money(s.range[1])}; roadshow and book building open for ${bookDays} day${bookDays === 1 ? '' : 's'}.`, now);
+  log(s, 'listing', `Approved. Price range ${money(s.range[0])}–${money(s.range[1])} a unit; bids are open for ${bookDays} day${bookDays === 1 ? '' : 's'}.`, now);
 }
 export function reject(s, reason, now) {
   if (s.status !== 'review') throw new Error('Only applications in review can be rejected.');
@@ -136,28 +133,28 @@ export function verifySource(s, q, key, now) {
   if (s.status === 'open') quoteHouse(s, now); // the model value moved
 }
 
-// Step 3, book building: indications of interest (shares + the most you'd pay).
+// Step 3, book building: indications of interest (units + the most you'd pay).
 export function demandAt(s, p) { return qty(s.iois.filter(b => b.price >= p)); }
 export function checkIOI(stocks, s, b) {
-  if (s.status !== 'roadshow') throw new Error('The book for this IPO is closed.');
-  if (b.uid === s.creatorId) throw new Error('Creators cannot bid in their own IPO.');
-  if (!Number.isInteger(b.qty) || b.qty < 1) throw new Error('Enter a whole number of shares.');
+  if (s.status !== 'roadshow') throw new Error('Bids for this raise are closed.');
+  if (b.uid === s.creatorId) throw new Error('Creators cannot bid in their own raise.');
+  if (!Number.isInteger(b.qty) || b.qty < 1) throw new Error('Enter a whole number of units.');
   const cap = r2(s.range[1] * MAX_OVER_RANGE);
-  if (!(b.price >= s.range[0] && b.price <= cap)) throw new Error(`Bid between ${money(s.range[0])} and ${money(cap)} a share.`);
+  if (!(b.price >= s.range[0] && b.price <= cap)) throw new Error(`Bid between ${money(s.range[0])} and ${money(cap)} a unit.`);
   const a = account(stocks.filter(x => x.ticker !== s.ticker).concat([s]), b.uid);
   if (b.qty * b.price > a.free + 0.005) throw new Error(`That bid needs ${money(b.qty * b.price)} but you have ${money(a.free)} free.`);
 }
 
 // Step 4, pricing + allocation: a uniform-price auction over the book.
 export function priceIPO(s, now) {
-  if (s.status !== 'roadshow') throw new Error('Only IPOs in book building can be priced.');
+  if (s.status !== 'roadshow') throw new Error('Only raises taking bids can be priced.');
   const [lo, hi] = s.range, supply = s.float, cap = r2(hi * MAX_OVER_RANGE);
   const bids = s.iois.filter(b => b.price >= lo), demand = qty(bids), requested = {};
   s.iois.forEach(b => add(requested, b.uid, b.qty));
   if (demand < supply * MIN_SUBSCRIBED) {
     s.status = 'withdrawn'; s.iois = [];
     Object.keys(requested).forEach(uid => note(s, { uid, kind: 'withdrawn', qty: 0, requested: requested[uid], amount: 0, t: now }));
-    log(s, 'withdrawn', `IPO withdrawn: bids covered only ${Math.round(demand / supply * 100)}% of the shares offered.`, now);
+    log(s, 'withdrawn', `Raise called off: bids covered only ${Math.round(demand / supply * 100)}% of the units offered. Every bid was released.`, now);
     return null;
   }
   // the price is the highest bid at which demand still covers every share offered, capped 20% over the range
@@ -184,15 +181,14 @@ export function priceIPO(s, now) {
     note(s, { uid, kind: 'ipo', qty: q, requested: requested[uid], price: P, amount: -c, t: now });
   }
   Object.keys(requested).filter(uid => !alloc[uid]).forEach(uid => note(s, { uid, kind: 'ipo', qty: 0, requested: requested[uid], price: P, amount: 0, t: now }));
-  const gross = r2(sold * P), kept = s.shares - supply;
-  s.raised = gross; // CX takes no cut of the money raised
-  s.holders[CREATOR] = kept; s.cash = s.raised; // the creator keeps the rest; the money raised goes into the business
-  Object.assign(s, { ipoPrice: P, last: P, offered: supply, float: sold, shares: kept + sold, subscribed: r2(demand / supply), allocations: alloc, requested, iois: [], status: 'preopen', priced: now });
-  log(s, 'priced', `IPO priced at ${money(P)} (range ${money(lo)}–${money(hi)}), ${(demand / supply).toFixed(1)}× subscribed. ${sold.toLocaleString('en-US')} shares sold for ${money(gross)}.`, now);
+  const gross = r2(sold * P);
+  s.raised = gross; s.cash = gross; // the money raised goes to the creator (CX takes no cut); s.cash is what's left of it for a buyback
+  Object.assign(s, { ipoPrice: P, last: P, offered: supply, float: sold, shares: sold, subscribed: r2(demand / supply), allocations: alloc, requested, iois: [], status: 'preopen', priced: now });
+  log(s, 'priced', `Raise priced at ${money(P)} a unit (range ${money(lo)}–${money(hi)}), ${(demand / supply).toFixed(1)}× subscribed. ${sold.toLocaleString('en-US')} units sold for ${money(gross)}.`, now);
   return { price: P, sold, alloc };
 }
 
-// Step 5, the opening auction: pre-open orders cross at the one price that trades the most shares.
+// Step 5, the opening auction: pre-open orders cross at the one price that trades the most units.
 export function openingCross(s) {
   const buys = s.orders.filter(o => o.side === 'buy'), sells = s.orders.filter(o => o.side === 'sell');
   let best = null;
@@ -203,7 +199,7 @@ export function openingCross(s) {
   return best;
 }
 export function openTrading(s, now) {
-  if (s.status !== 'preopen') throw new Error('Only priced IPOs can open.');
+  if (s.status !== 'preopen') throw new Error('Only priced raises can open.');
   const x = openingCross(s);
   if (x) {
     const buys = s.orders.filter(o => o.side === 'buy' && o.price >= x.p).sort((a, b) => b.price - a.price || a.t - b.t);
@@ -217,12 +213,12 @@ export function openTrading(s, now) {
     }
     s.orders = s.orders.filter(o => o.qty > 0);
   }
-  // the market maker's money: what the exchange paid for any IPO shares it took, plus 10% of the IPO's value
+  // the market maker's money: what the exchange paid for any units it took in the raise, plus 10% of the raise's value
   s.mmFund = r2(Math.max(0, -(s.flows[HOUSE] || 0)) + MM_FUND * s.ipoPrice * s.float);
   log(s, 'notice', `Market maker funded: the exchange put ${money(s.mmFund)} behind its quotes. When that's spent it stops buying.`, now);
   s.status = 'open'; s.opened = now; s.openPrice = x ? x.p : s.ipoPrice; s.quietUntil = now + QUIET_DAYS * DAY;
   quoteHouse(s, now);
-  log(s, 'opened', `Trading opened at ${money(s.openPrice)}, ${s.openPrice >= s.ipoPrice ? '+' : ''}${((s.openPrice / s.ipoPrice - 1) * 100).toFixed(1)}% vs the IPO price.`, now);
+  log(s, 'opened', `Trading opened at ${money(s.openPrice)}, ${s.openPrice >= s.ipoPrice ? '+' : ''}${((s.openPrice / s.ipoPrice - 1) * 100).toFixed(1)}% vs the raise price.`, now);
 }
 
 export function setHalt(s, reason, now) {
@@ -259,11 +255,11 @@ export function tally(s, t, q, cash) {
   const d = Math.floor(t / DAY), b = (s.daily ||= [])[s.daily.length - 1];
   if (b && b[0] === d) { b[1] += q; b[2] = r2(b[2] + cash); } else s.daily = [...s.daily.filter(x => x[0] > d - BUYBACK_DAYS), [d, q, cash]];
 }
-// The charter's buyback price: the average trade price over the last 90 days (each share traded counts once) plus 20%.
-// No trades in that time: the last trade price, which is the IPO price if the stock never traded.
+// The buyback price: the average trade price over the last 90 days (each unit traded counts once) plus 20%, never below
+// the raise price fans paid. No trades in that time: the last trade price, which is the raise price if it never traded.
 export function buybackPrice(s, now) {
   const d = Math.floor(now / DAY), recent = (s.daily || []).filter(x => x[0] > d - BUYBACK_DAYS), q = recent.reduce((a, x) => a + x[1], 0);
-  return r2((q ? recent.reduce((a, x) => a + x[2], 0) / q : s.last) * (1 + BUYBACK_PREMIUM));
+  return Math.max(s.ipoPrice || 0, r2((q ? recent.reduce((a, x) => a + x[2], 0) / q : s.last) * (1 + BUYBACK_PREMIUM)));
 }
 // `oids` are the buy and sell order ids, so each fill shows under its order. No trading fee: CX takes no cut of trades.
 export function fill(s, buyer, seller, q, p, now, oids = []) {
@@ -291,7 +287,7 @@ export function placeOrder(s, o) {
   if (s.halt) throw new Error('Trading is halted: ' + s.halt.reason);
   const ref = s.status === 'preopen' ? s.ipoPrice : s.last;
   if (o.price > r2(ref * (1 + BAND)) || o.price < r2(ref * (1 - BAND)))
-    throw new Error(`Price must be within 25% of ${s.status === 'preopen' ? 'the IPO price' : 'the last trade'}: ${money(ref * (1 - BAND))}–${money(ref * (1 + BAND))}.`);
+    throw new Error(`Price must be within 25% of ${s.status === 'preopen' ? 'the raise price' : 'the last trade'}: ${money(ref * (1 - BAND))}–${money(ref * (1 + BAND))}.`);
   if (s.orders.filter(r => r.uid === o.uid).length >= MAX_OPEN_ORDERS) throw new Error(`You can have at most ${MAX_OPEN_ORDERS} open orders on one listing. Cancel some first.`);
   const crosses = r => r.side !== o.side && (o.side === 'buy' ? r.price <= o.price : r.price >= o.price);
   const opp = s.orders.filter(crosses).sort((a, b) => (o.side === 'buy' ? a.price - b.price : b.price - a.price) || a.t - b.t);
@@ -319,80 +315,44 @@ export function placeOrder(s, o) {
   return { filled, cost: r2(cost), resting: o.ioc ? 0 : o.qty, cancelled };
 }
 
-// The dividend a quarter's profit pays: the charter's share of it (after making up earlier losses), cut to whatever cash the
-// business would have left above a reserve of one quarter's costs. Per share; every share is paid, the creator's included.
-// Most the creator may pay themself this quarter: the CX-1's quarterly pay, plus 10% a year (the first 10% straight away).
-export const payCap = s => r2(s.costs.pay / 4 * Math.pow(1 + PAY_RAISE, 1 + s.quarters.length / 4));
-// Most production + other costs a quarter may report: the CX-1's level plus 10% a year, or the CX-1's share of revenue (+10%)
-// applied to this quarter's revenue, whichever is higher. Costs can grow with the business but can't be padded to hide profit.
-// ponytail: a fixed formula; a real exchange would rely on audited accounts and a ban on payments to the creator's other companies
-export function costCap(s, revenue) {
-  const base = (s.costs.production || 0) + (s.costs.other || 0);
-  return r2(Math.max(base / 4 * Math.pow(1 + PAY_RAISE, 1 + s.quarters.length / 4), revenue * base / Math.max(1, total(s.sources)) * (1 + PAY_RAISE)));
-}
-export function dividendFor(s, profit, cost) {
-  const target = r2(Math.max(0, profit - s.carry) * payoutOf(s));
-  return { target, per: Math.min(target, Math.max(0, s.cash + profit - cost)) / s.shares };
-}
-// A CX-Q earnings report. Profit goes into the business's cash, then the dividend comes out of it.
-// `verified` lists the revenue sources the exchange could check.
-export function reportQuarter(s, src, costs, verified, note_, now) {
+// A quarterly report (CX-Q): gross income by source. The units' share of it is paid to every holder right away, off the top,
+// before any costs. `verified` lists the income sources the exchange could check.
+export function reportQuarter(s, src, verified, note_, now) {
   if (s.status !== 'open') throw new Error('Only trading listings file quarterly reports.');
-  if ([...Object.values(src), ...Object.values(costs)].some(v => !(v >= 0))) throw new Error('Enter each amount in dollars, 0 or more.');
-  if ((costs.pay || 0) > payCap(s)) throw new Error(`Creator pay can be at most ${money(payCap(s))} this quarter: what the CX-1 showed plus 10% a year. More would come straight out of shareholders' profit.`);
-  const revenue = r2(total(src)), cost = r2(total(costs)), profit = r2(revenue - cost), { target, per } = dividendFor(s, profit, cost);
-  if ((costs.production || 0) + (costs.other || 0) > costCap(s, revenue) + 0.005) throw new Error(`Production and other costs can be at most ${money(costCap(s, revenue))} this quarter: the CX-1's level plus 10% a year, or the same share of revenue as in the CX-1. The charter caps them so costs can't hide profit.`);
-  s.carry = r2(Math.max(0, s.carry - profit)); s.cash = r2(s.cash + profit);
+  if (Object.values(src).some(v => !(v >= 0))) throw new Error('Enter each amount in dollars, 0 or more.');
+  const revenue = r2(total(src)), per = revenue * unitShare(s);
   let paid = 0;
   for (const [uid, h] of Object.entries(s.holders)) {
     const amt = r2(h * per); paid += amt;
     add(s.flows, uid, amt); add(s.divs, uid, amt);
     if (amt) note(s, { uid, kind: 'payout', qty: h, price: per, amount: amt, t: now });
   }
-  paid = r2(paid); s.cash = r2(s.cash - paid);
-  s.quarters.push({ sources: src, costs, verified, revenue, cost, profit, target, paid, per, px: s.last, note: (note_ || '').slice(0, 500), t: now }); // px: the price when it was filed
-  log(s, 'report', `Q${s.quarters.length} earnings: ${money(revenue)} revenue, ${money(profit)} profit. Dividend ${money(per)} a share (${money(paid)})${paid < target - 0.01 ? ', cut to keep a cash reserve' : ''}.`, now);
-  if (s.halt && s.halt.late) { s.halt = null; log(s, 'resume', 'Trading resumed: the overdue earnings report is filed', now); }
+  paid = r2(paid);
+  s.quarters.push({ sources: src, verified, revenue, paid, per, px: s.last, note: (note_ || '').slice(0, 500), t: now }); // px: the price when it was filed
+  log(s, 'report', `Q${s.quarters.length} report: ${money(revenue)} income. Payout ${money(per)} a unit, ${money(paid)} to holders.`, now);
+  if (s.halt && s.halt.late) { s.halt = null; log(s, 'resume', 'Trading resumed: the overdue quarterly report is filed', now); }
   quoteHouse(s, now);
   return paid;
 }
 // A report with the last quarter's figures (or a quarter of the CX-1's): how the exchange files for the example creators,
-// who have no one to file for them. The same figures always pass the caps, which only grow.
+// who have no one to file for them.
 export function fileAsBefore(s, now) {
-  const qtr = x => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, Math.round(v / 4)]));
-  const q = s.quarters[s.quarters.length - 1] || { sources: qtr(s.sources), costs: qtr(s.costs), verified: s.verified || [] };
-  return reportQuarter(s, { ...q.sources }, { ...q.costs }, [...(q.verified || [])], '', now);
+  const q = s.quarters[s.quarters.length - 1] || { sources: Object.fromEntries(Object.entries(s.sources).map(([k, v]) => [k, Math.round(v / 4)])), verified: s.verified || [] };
+  return reportQuarter(s, { ...q.sources }, [...(q.verified || [])], '', now);
 }
-// The charter's late-filing rule: 30 days after a missed CX-Q, trading halts until the report is filed.
+// The late-filing rule: 30 days after a missed CX-Q, trading halts until the report is filed.
 export function haltIfLate(s, now) {
   const f = filingStatus(s, now);
   if (!f || !f.delinquent || s.halt) return false;
-  s.halt = { reason: 'Late filer: the quarterly earnings report (CX-Q) is more than 30 days overdue', t: now, late: true };
+  s.halt = { reason: 'Late filer: the quarterly report (CX-Q) is more than 30 days overdue', t: now, late: true };
   log(s, 'halt', 'Trading halted automatically: the CX-Q is more than 30 days overdue. It resumes when the report is filed.', now);
   return true;
 }
-// The charter's exit rule: if the creator stops, the company closes and every share, the creator's included, gets its slice
-// of the business's cash. The shares are then cancelled and trading ends for good.
-export function closeCompany(s, reason, now) {
-  if (s.status !== 'open') throw new Error('Only trading listings can be closed.');
-  const per = Math.max(0, s.cash) / s.shares;
-  let paid = 0;
-  for (const [uid, h] of Object.entries(s.holders)) {
-    const amt = r2(h * per); paid += amt;
-    add(s.flows, uid, amt);
-    note(s, { uid, kind: 'closing', qty: h, price: per, amount: amt, realized: r2(amt - (s.basis[uid] || 0)), t: now });
-  }
-  paid = r2(paid);
-  for (const o of s.orders) noteCancel(s, o, o.qty, 'closed', now);
-  Object.assign(s, { cash: r2(s.cash - paid), holders: {}, basis: {}, orders: [], halt: null, status: 'closed', closed: now, closePer: per });
-  log(s, 'closed', `Company closed: ${reason}. Every share got ${money(per)} from the business's cash (${money(paid)} in all). Trading has ended.`, now);
-  return paid;
-}
-// The charter's buyback right: the creator buys every share held by others at buybackPrice, and holders must sell.
-// The business's cash pays first, the creator's own account the rest. The creator then owns every share and trading ends for good.
+// The buyback: the creator buys every unit held by others at buybackPrice, and holders must sell. What's left of the money
+// raised pays first, the creator's own account the rest. The creator then holds every unit and trading ends for good.
 // `creatorId` is the creator's account; example listings have none, so their simulated creator (CREATOR) pays.
-// Blackout: once a quarter is over (its CX-Q is due) and until that report is filed, the creator knows numbers fans don't,
-// so only the forced buyback can run then.
+// `forced`: two missed reports or the creator quitting. Otherwise there's a blackout: once a quarter is over (its CX-Q is due)
+// and until that report is filed, the creator knows numbers fans don't, so no voluntary buyback.
 export const BLACKOUT = 'Blackout: you can’t buy back until this quarter’s report is filed, because you know numbers fans don’t have yet.';
 export function buyBack(s, creatorId, reason, now, forced = false) {
   if (s.status !== 'open') throw new Error('Only trading listings can be bought back.');
@@ -400,21 +360,21 @@ export function buyBack(s, creatorId, reason, now, forced = false) {
   const price = buybackPrice(s, now);
   let paid = 0, bought = 0;
   for (const [uid, h] of Object.entries(s.holders)) {
-    if (uid === CREATOR || uid === creatorId) continue;
+    if (uid === CREATOR || uid === creatorId || !h) continue;
     const amt = r2(h * price); paid += amt; bought += h;
     add(s.flows, uid, amt);
     note(s, { uid, kind: 'buyback', qty: h, price, amount: amt, realized: r2(amt - (s.basis[uid] || 0)), t: now });
   }
   paid = r2(paid);
   const fromCash = r2(Math.min(Math.max(0, s.cash), paid)), fromCreator = r2(paid - fromCash);
-  // ponytail: the creator's account can go below zero to cover a forced buyback (a debt they owe), with no limit, interest or collection; a real exchange would hold a bond or escrow
+  // ponytail: the creator's account can go below zero to cover a forced buyback (a debt they owe), with no limit, interest or collection; a real version would hold a bond or escrow
   if (fromCreator) { add(s.flows, creatorId || CREATOR, -fromCreator); note(s, { uid: creatorId || CREATOR, kind: 'buyback', qty: bought, price, amount: -fromCreator, t: now }); }
   for (const o of s.orders) noteCancel(s, o, o.qty, 'bought back', now);
   Object.assign(s, { cash: r2(s.cash - fromCash), holders: { [CREATOR]: s.shares }, basis: {}, orders: [], halt: null, status: 'closed', closed: now, closePer: price, boughtBack: now });
-  log(s, 'buyback', `Bought back: ${reason}. The creator bought every share held by others at ${money(price)} (the ${BUYBACK_DAYS}-day average trade price plus ${BUYBACK_PREMIUM * 100}%), ${money(paid)} in all, ${money(fromCash)} of it from the business's cash. Trading has ended.`, now);
+  log(s, 'buyback', `Bought back: ${reason}. The creator bought every unit held by others at ${money(price)} (the ${BUYBACK_DAYS}-day average trade price plus ${BUYBACK_PREMIUM * 100}%, never below the raise price), ${money(paid)} in all, ${money(fromCash)} of it from the money raised. Trading has ended.`, now);
   return paid;
 }
-// The charter's missed-reports rule: two CX-Qs missed in a row and the creator must buy back every share.
+// Two CX-Qs missed in a row and the creator must buy back every unit.
 export function buyBackIfMissed(s, now) {
   const f = filingStatus(s, now);
   if (!f || !f.missed) return false;
@@ -434,15 +394,15 @@ export function account(stocks, uid) {
 }
 // `s` is the listing being traded; `stocks` supplies the trader's other positions.
 export function checkOrder(stocks, s, o) {
-  if (o.uid === s.creatorId) throw new Error('Creators cannot trade their own shares.');
-  if (!Number.isInteger(o.qty) || o.qty < 1) throw new Error('Enter a whole number of shares.');
+  if (o.uid === s.creatorId) throw new Error('Creators cannot trade their own units.');
+  if (!Number.isInteger(o.qty) || o.qty < 1) throw new Error('Enter a whole number of units.');
   if (!(o.price >= 0.01)) throw new Error('Enter a price of at least $0.01.');
   const a = account(stocks.filter(x => x.ticker !== s.ticker).concat([s]), o.uid);
   const need = o.qty * o.price;
   if (o.side === 'buy' && need > a.free + 0.005) throw new Error(`That order needs ${money(need)}, but you have ${money(a.free)} free.`);
   if (o.side === 'sell') {
     const free = (s.holders[o.uid] || 0) - qty(s.orders.filter(x => x.uid === o.uid && x.side === 'sell'));
-    if (o.qty > free) throw new Error(`You have ${free} share${free === 1 ? '' : 's'} free to sell.`);
+    if (o.qty > free) throw new Error(`You have ${free} unit${free === 1 ? '' : 's'} free to sell.`);
   }
 }
 
@@ -454,16 +414,16 @@ export const US_STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'Californi
 export const KYC = { // the suitability questions: [stored value, what the person sees]
   job: [['employed', 'Employed'], ['self', 'Self-employed'], ['student', 'Student'], ['retired', 'Retired'], ['none', 'Not working']],
   exp: [['none', 'None yet'], ['some', 'Some: I’ve bought stocks or funds'], ['lots', 'A lot: I trade often']],
-  goal: [['growth', 'Grow my money over years'], ['income', 'Income from dividends'], ['support', 'Back creators I like'], ['speculate', 'Short-term trading']],
+  goal: [['growth', 'Grow my money over years'], ['income', 'Income from payouts'], ['support', 'Back creators I like'], ['speculate', 'Short-term trading']],
   risk: [['low', 'Low: I don’t want to lose much'], ['medium', 'Medium'], ['high', 'High: I could afford to lose it all']],
 };
 export const QUIZ = [ // Reg CF asks investors to show they understand the risks: [question, answers, the right one, why]
-  ['If a creator’s business does badly, what can happen to your shares?', ['They can lose most or all of their value', 'CX pays back what you put in', 'Nothing, the price is protected'], 0,
-    'Shares are a slice of the creator’s business. If it struggles, they can fall to nothing, and nobody pays you back.'],
-  ['Are dividends guaranteed?', ['Yes, every quarter', 'No. They’re paid only from profit and can stop', 'Only in the first year'], 1,
-    'Dividends come out of profit. A quarter with no profit pays nothing.'],
-  ['Can you always sell your shares when you want to?', ['Yes, CX always buys them back', 'No. There may be no buyer, or only at a much lower price', 'Yes, at the price you paid'], 1,
-    'Selling needs a buyer. Real crowdfunding shares also can’t be resold for their first year.'],
+  ['If a creator’s income drops, what can happen to your units?', ['They can lose most or all of their value', 'CX pays back what you put in', 'Nothing, the price is protected'], 0,
+    'Units pay a share of the creator’s income. If it drops, payouts shrink, the price can fall to nothing, and nobody pays you back.'],
+  ['Are payouts guaranteed?', ['Yes, every quarter', 'No. They’re a share of income, and income can drop to zero', 'Only in the first year'], 1,
+    'Payouts are a set share of what the creator earns. A quarter with no income pays nothing.'],
+  ['Can you always sell your units when you want to?', ['Yes, CX always buys them back', 'No. There may be no buyer, or only at a much lower price', 'Yes, at the price you paid'], 1,
+    'Selling needs a buyer. Real units also can’t be resold for their first 12 months.'],
 ];
 export const quizOk = a => Array.isArray(a) && a.length === QUIZ.length && QUIZ.every((q, i) => a[i] === q[2]);
 export const AGREEMENTS = ['terms', 'risks', 'privacy', 'esign']; // terms of use, risk disclosure, privacy policy, electronic delivery

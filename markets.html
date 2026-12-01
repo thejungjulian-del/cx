@@ -515,7 +515,7 @@ body{-webkit-font-smoothing:antialiased}
     <button role="menuitem" data-view="trade">Chart</button>
     <button role="menuitem" data-view="screener">Screener</button>
     <button role="menuitem" data-view="fin">Financials</button>
-    <button role="menuitem" data-view="ipo">IPOs</button>
+    <button role="menuitem" data-view="ipo">Raises</button>
     <button role="menuitem" data-view="account" class="need-user">Account and statements</button>
     <button role="menuitem" data-view="creator" class="need-user">Creator portal</button>
     <button role="menuitem" data-view="leaders">Leaderboard</button>
@@ -564,26 +564,24 @@ body{-webkit-font-smoothing:antialiased}
             <form id="report" class="ticket" hidden>
               <p class="hint" id="r-title" style="font-weight:700;color:var(--ink)">Quarterly report</p>
               <div class="f2" id="r-srcs"></div>
-              <p class="hint">Costs this quarter. Include what you paid yourself. Your pay can rise at most 10% a year above your CX-1, and the charter caps production and other costs too.</p>
-              <div class="f2" id="r-costs"></div>
-              <div class="fld"><label for="r-note">Note to shareholders (optional)</label><textarea id="r-note" maxlength="500" placeholder="Two brand deals renewed; a new TikTok series doubled views."></textarea></div>
+              <div class="fld"><label for="r-note">Note to unit holders (optional)</label><textarea id="r-note" maxlength="500" placeholder="Two brand deals renewed; a new TikTok series doubled views."></textarea></div>
               <p class="hint" id="r-sum"></p>
-              <button class="go" id="r-go" type="submit">File earnings and pay the dividend</button>
+              <button class="go" id="r-go" type="submit">File the report and pay holders</button>
             </form>
             <div class="ticket">
               <form id="event" class="ticket" hidden>
-                <div class="fld"><label for="e-text">Announcement (CX-E): one line every shareholder sees at the same moment</label><input id="e-text" maxlength="140" placeholder="Signed a 6-month sponsor deal"></div>
+                <div class="fld"><label for="e-text">Announcement (CX-E): one line every unit holder sees at the same moment</label><input id="e-text" maxlength="140" placeholder="Signed a 6-month sponsor deal"></div>
                 <button class="ghost" type="submit">Post announcement</button>
               </form>
               <form id="close" class="ticket" hidden>
-                <div class="fld"><label for="c-reason">Close the company: why (the charter's exit rule)</label><input id="c-reason" maxlength="120" placeholder="Stopping the channel"></div>
+                <div class="fld"><label for="c-reason">Stop for good: why (quitting forces the buyback)</label><input id="c-reason" maxlength="120" placeholder="Stopping the channel"></div>
                 <p class="hint" id="c-sum"></p>
-                <label class="hint" style="display:flex;gap:8px"><input type="checkbox" id="c-ok"> I understand trading ends for good and the shares are cancelled.</label>
-                <button class="ghost bad" type="submit">Close and pay out the cash</button>
+                <label class="hint" style="display:flex;gap:8px"><input type="checkbox" id="c-ok"> I understand every unit is bought back and trading ends for good.</label>
+                <button class="ghost bad" type="submit">Quit and buy back all units</button>
               </form>
               <form id="buyback" class="ticket" hidden>
                 <p class="hint" id="bb-sum"></p>
-                <button class="ghost bad" type="submit">Buy back all shares</button>
+                <button class="ghost bad" type="submit">Buy back all units</button>
               </form>
               <form id="halt" class="ticket" hidden>
                 <div class="fld" id="h-field"><label for="h-reason">Exchange control: reason for halting trading</label><input id="h-reason" maxlength="120" placeholder="News pending: creator announced a break"></div>
@@ -633,7 +631,7 @@ body{-webkit-font-smoothing:antialiased}
             <button type="button" id="s-sell" aria-pressed="false"><small>Sell</small><b id="s-bid">—</b></button>
           </div>
           <div class="f2">
-            <div class="fld"><label for="t-qty">Shares</label><input id="t-qty" type="number" min="1" step="1" value="10" inputmode="numeric"></div>
+            <div class="fld"><label for="t-qty">Units</label><input id="t-qty" type="number" min="1" step="1" value="10" inputmode="numeric"></div>
             <div class="fld"><label for="t-price">Limit price</label><input id="t-price" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
           </div>
           <p class="err" id="t-err" aria-live="polite" hidden></p>
@@ -664,9 +662,7 @@ body{-webkit-font-smoothing:antialiased}
         <div class="fld"><label for="sc-q">Search</label><input id="sc-q" placeholder="Name, ticker or niche"></div>
         <div class="fld"><label for="sc-niche">Niche</label><select id="sc-niche"></select></div>
         <div class="fld"><label for="sc-plat">Earns on</label><select id="sc-plat"><option value="">Any platform</option><option value="youtube">YouTube</option><option value="tiktok">TikTok</option><option value="instagram">Instagram</option><option value="twitch">Twitch</option></select></div>
-        <div class="fld"><label for="sc-pe">P/E at most</label><input id="sc-pe" type="number" min="0" step="1" placeholder="Any" inputmode="decimal"></div>
-        <div class="fld"><label for="sc-yld">Div yield at least (%)</label><input id="sc-yld" type="number" min="0" step="0.5" placeholder="Any" inputmode="decimal"></div>
-        <label class="tog"><input type="checkbox" id="sc-profit"> Profitable only</label>
+        <div class="fld"><label for="sc-yld">Payout yield at least (%)</label><input id="sc-yld" type="number" min="0" step="0.5" placeholder="Any" inputmode="decimal"></div>
         <label class="tog"><input type="checkbox" id="sc-under"> Below model value</label>
         <button class="ghost" type="button" id="sc-reset">Reset</button>
       </div>
@@ -689,22 +685,20 @@ body{-webkit-font-smoothing:antialiased}
       </div>
       <div class="tiles" id="fin-tiles"></div>
       <div class="fincharts">
-        <div class="card"><h2>Revenue by source</h2><div class="vkey" id="fin-key"></div><div class="vizbox" id="fin-rev"></div></div>
-        <div class="card"><h2>Profit after every cost, creator pay included</h2><div class="vizbox" id="fin-profit"></div></div>
+        <div class="card"><h2>Income by source</h2><div class="vkey" id="fin-key"></div><div class="vizbox" id="fin-rev"></div></div>
+        <div class="card"><h2>Paid to unit holders</h2><div class="vizbox" id="fin-paid"></div></div>
       </div>
-      <h2>Income statement</h2><div class="scwrap"><table class="grid fin" id="fin-is"></table></div>
-      <h2>Balance sheet</h2><div class="scwrap"><table class="grid fin" id="fin-bs"></table></div>
-      <h2>Cash flow</h2><div class="scwrap"><table class="grid fin" id="fin-cf"></table></div>
-      <h2>Dividends</h2><p class="hint" id="fin-div-note" style="margin:-4px 0 10px"></p><div class="scwrap"><table class="grid" id="fin-div"></table></div>
+      <h2>Income and payouts</h2><div class="scwrap"><table class="grid fin" id="fin-is"></table></div>
+      <h2>Payouts</h2><p class="hint" id="fin-div-note" style="margin:-4px 0 10px"></p><div class="scwrap"><table class="grid" id="fin-div"></table></div>
       <h2>How the model values it</h2><div class="card" id="fin-model"></div>
       <p class="hint" id="fin-note" style="margin-top:12px"></p>
     </section>
 
     <section class="page" id="v-ipo" hidden>
-      <h1>IPO center</h1>
-      <p class="lede">Every creator goes public the way companies do: file, get reviewed, set a price range, take bids on a roadshow, price from demand, then open with an auction.</p>
+      <h1>Raises</h1>
+      <p class="lede">Each creator sells their units in a raise. They file, CX checks the numbers, fans bid within a price range, the price is set from demand, and trading opens with an auction. In the real version, units can’t be resold for 12 months. This play-money demo skips that wait.</p>
       <div class="ipogrid"><div class="lane" id="lanes"></div><div id="ipo-detail"></div></div>
-      <h2 id="apply-h">File to go public</h2>
+      <h2 id="apply-h">List your channel</h2>
       <details class="card" id="apply-box">
         <summary style="cursor:pointer;font-weight:700">Form CX-1: listing application</summary>
         <form id="apply" class="ticket" novalidate style="margin-top:10px">
@@ -715,18 +709,15 @@ body{-webkit-font-smoothing:antialiased}
             <div class="fld"><label for="a-platform">Main platform</label><select id="a-platform"><option>YouTube</option><option>TikTok</option><option>Twitch</option><option>Instagram</option><option>Podcast</option><option>Other</option></select></div>
             <div class="fld"><label for="a-niche">Niche</label><input id="a-niche" maxlength="30" placeholder="DIY builds"></div>
             <div class="fld"><label for="a-ticker">Ticker (2–5 letters)</label><input id="a-ticker" maxlength="5" placeholder="MARA" style="text-transform:uppercase"></div>
-            <div class="fld"><label for="a-months">Months of revenue history</label><input id="a-months" type="number" min="0" step="1" value="24"></div>
+            <div class="fld"><label for="a-months">Months of income history</label><input id="a-months" type="number" min="0" step="1" value="24"></div>
           </div>
-          <p class="hint">Revenue, last 12 months, by source. Every platform counts, plus sponsors.</p>
+          <p class="hint">Gross income, last 12 months, by source. Every platform counts, plus sponsors and merch.</p>
           <div class="f2" id="a-srcs"></div>
-          <p class="hint">Costs, last 12 months. Include what you pay yourself: profit is what's left after that.</p>
-          <div class="f2" id="a-costs"></div>
           <div class="f2">
-            <div class="fld"><label for="a-shares">Shares in your company</label><input id="a-shares" type="number" min="1000" step="1000" value="40000"></div>
-            <div class="fld"><label for="a-float">Shares to sell in the IPO (10–50%)</label><input id="a-float" type="number" min="100" step="1000" value="10000"></div>
+            <div class="fld"><label for="a-payout">Share of your income to sell (2–10%)</label><input id="a-payout" type="number" min="2" max="10" step="1" value="5" inputmode="numeric"></div>
+            <div class="fld"><label for="a-shares">Units to sell</label><input id="a-shares" type="number" min="1000" step="1000" value="5000" inputmode="numeric"></div>
           </div>
-          <div class="fld"><label for="a-payout">Your charter: share of each quarter's profit paid out as dividends (25–100%)</label><input id="a-payout" type="number" min="25" max="100" step="5" value="50" inputmode="numeric"></div>
-          <p class="hint">This isn't a fee: dividends are paid to every share, yours included. Keep 75% of the shares and you get 75% of every dividend; CX takes nothing. The charter is your promise to shareholders. In the real version you could raise the payout later, but lowering it would need your shareholders' vote. In this demo it stays fixed once you file. CX adds the same protections to every charter: your pay and other costs are capped, trading halts if a report is 30 days late, no new investor claim can rank above shareholders, the number of shares never changes, and if you close the company its cash is paid out to every share. Fans see your charter before they bid.</p>
+          <p class="hint">Every quarter, this share of your gross income goes to the unit holders, before any costs. You keep your business and the rest of your income. You can buy all the units back at the 90-day average price plus 20%, never below the raise price. Two missed quarterly reports, or quitting, force that buyback. If a report is 30 days late, trading halts until you file. CX takes no cut of the raise. Fans see these terms before they bid.</p>
           <p class="hint" id="a-preview"></p>
           <label class="hint" style="display:flex;gap:8px"><input type="checkbox" id="a-ok"> I am this creator, or I have their written permission to list them.</label>
           <button class="go" id="a-go" type="submit">File CX-1</button>
@@ -736,7 +727,7 @@ body{-webkit-font-smoothing:antialiased}
 
     <section class="page" id="v-account" hidden>
       <h1>Account</h1>
-      <p class="lede">Your statement: every fill, IPO allocation and dividend.</p>
+      <p class="lede">Your statement: every fill, raise allocation and payout.</p>
       <div class="cols2" id="acct-sum"></div>
       <h2>Activity</h2>
       <table class="grid"><thead><tr><th>Date</th><th>Activity</th><th class="n">Amount</th><th class="n">Realized P&amp;L</th></tr></thead><tbody id="ledger"></tbody></table>
@@ -750,7 +741,7 @@ body{-webkit-font-smoothing:antialiased}
 
     <section class="page" id="v-leaders" hidden>
       <h1>Leaderboard</h1>
-      <p class="lede">Everyone starts with $10,000 in play money. Net worth is cash plus shares at the last price.</p>
+      <p class="lede">Everyone starts with $10,000 in play money. Net worth is cash plus units at the last price.</p>
       <table class="grid"><thead><tr><th class="n">#</th><th>Trader</th><th class="n">Net worth</th><th class="n">Return</th></tr></thead><tbody id="lb"></tbody></table>
     </section>
 
@@ -768,7 +759,7 @@ body{-webkit-font-smoothing:antialiased}
         <div class="card"><h2>Trading</h2>
           <div class="f2">
             <div class="fld"><label for="set-otype">Default order type</label><select id="set-otype"><option value="limit">Limit</option><option value="market">Market</option></select></div>
-            <div class="fld"><label for="set-qty">Default order size (shares)</label><input id="set-qty" type="number" min="1" step="1" inputmode="numeric"></div>
+            <div class="fld"><label for="set-qty">Default order size (units)</label><input id="set-qty" type="number" min="1" step="1" inputmode="numeric"></div>
           </div>
           <div class="fld"><label for="set-tf">Default chart</label><select id="set-tf"><option value="900000">15 minute candles</option><option value="3600000">1 hour candles</option><option value="14400000">4 hour candles</option><option value="86400000">1 day candles</option><option value="604800000">1 week candles</option></select></div>
           <label class="tog"><input type="checkbox" id="set-confirm"> Ask me to confirm every order</label>
@@ -777,8 +768,8 @@ body{-webkit-font-smoothing:antialiased}
         <div class="card"><h2>Notifications</h2>
           <p class="hint">Pop-ups while CX is open. CX doesn't send email yet.</p>
           <label class="tog"><input type="checkbox" id="set-n-trades"> When my orders fill</label>
-          <label class="tog"><input type="checkbox" id="set-n-payouts"> When I get a dividend</label>
-          <label class="tog"><input type="checkbox" id="set-n-ipos"> IPO results for my bids</label>
+          <label class="tog"><input type="checkbox" id="set-n-payouts"> When I get a payout</label>
+          <label class="tog"><input type="checkbox" id="set-n-ipos"> Raise results for my bids</label>
           <label class="tog"><input type="checkbox" id="set-n-alerts"> When a price alert goes off</label>
         </div>
         <div class="card"><h2>Getting started</h2>
@@ -818,7 +809,7 @@ body{-webkit-font-smoothing:antialiased}
 
     <section class="page" id="v-desk" hidden>
       <h1>Exchange desk</h1>
-      <p class="lede">Demo: you’re the exchange operator. <button type="button" class="linkish" data-demo-operator>Back to a regular account</button><br>Review applications, confirm identities, verify revenue, run IPOs, watch filings and the ledger.</p>
+      <p class="lede">Demo: you’re the exchange operator. <button type="button" class="linkish" data-demo-operator>Back to a regular account</button><br>Review applications, confirm identities, verify revenue, run raises, watch filings and the ledger.</p>
       <div class="cols2" id="desk-rev"></div>
       <div class="f2" style="max-width:560px;margin-top:14px">
         <div class="fld"><label for="desk-days">Roadshow length when approving (days)</label><input id="desk-days" type="number" min="1" max="14" value="3"></div>
@@ -828,7 +819,7 @@ body{-webkit-font-smoothing:antialiased}
       <h2>Filing watch</h2><table class="grid"><thead><tr><th>Symbol</th><th>Next CX-Q due</th><th>Status</th><th></th></tr></thead><tbody id="desk-filings"></tbody></table>
       <h2>Verification queue</h2><table class="grid"><thead><tr><th>Symbol</th><th>Filing</th><th>Source</th><th class="n">Amount</th><th></th></tr></thead><tbody id="desk-verify"></tbody></table>
       <h2>Ledger checks</h2><div id="desk-integrity"></div>
-      <h2>Market makers</h2><table class="grid"><thead><tr><th>Symbol</th><th class="n">Budget</th><th class="n">Cash left</th><th class="n">Shares held</th><th class="n">Profit or loss</th></tr></thead><tbody id="desk-mm"></tbody></table>
+      <h2>Market makers</h2><table class="grid"><thead><tr><th>Symbol</th><th class="n">Budget</th><th class="n">Cash left</th><th class="n">Units held</th><th class="n">Gain or loss</th></tr></thead><tbody id="desk-mm"></tbody></table>
       <h2 hidden>CX Research data</h2><div class="card" id="desk-research" hidden></div>
       <h2>Waitlist</h2><div class="card" id="desk-wait"></div>
     </section>
@@ -891,7 +882,7 @@ body{-webkit-font-smoothing:antialiased}
     <h2 id="mod-title">Modify order</h2>
     <p class="hint" id="mod-sub"></p>
     <div class="f2">
-      <div class="fld"><label for="mod-qty">Shares still to fill</label><input id="mod-qty" type="number" min="1" step="1" inputmode="numeric"></div>
+      <div class="fld"><label for="mod-qty">Units still to fill</label><input id="mod-qty" type="number" min="1" step="1" inputmode="numeric"></div>
       <div class="fld"><label for="mod-price">Limit price</label><input id="mod-price" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
     </div>
     <p class="hint" id="mod-note"></p>
@@ -902,7 +893,7 @@ body{-webkit-font-smoothing:antialiased}
 
 <dialog id="symsearch" aria-label="Symbol search">
   <div class="ss-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM20 20l-4.8-4.8"/></svg><input id="ss-q" placeholder="Symbol, name or niche" autocomplete="off" spellcheck="false" aria-label="Search creators"><button type="button" class="x" data-close aria-label="Close">×</button></div>
-  <div class="ss-tabs mini" id="ss-tabs"><button type="button" data-ss="all" aria-pressed="true">All</button><button type="button" data-ss="trading" aria-pressed="false">Trading</button><button type="button" data-ss="ipo" aria-pressed="false">IPOs</button></div>
+  <div class="ss-tabs mini" id="ss-tabs"><button type="button" data-ss="all" aria-pressed="true">All</button><button type="button" data-ss="trading" aria-pressed="false">Trading</button><button type="button" data-ss="ipo" aria-pressed="false">Raises</button></div>
   <div class="ss-list" id="ss-list" role="listbox" aria-label="Creators"></div>
 </dialog>
 
@@ -944,7 +935,7 @@ import * as E from './engine.js';
 // The chart engine loads on its own: if it fails, the market still works with a basic chart (basicChart, below).
 let createChart;
 try { ({ createChart } = await import('./chart.js')); } catch (e) { console.error('Chart engine failed to load; using the basic chart.', e); createChart = basicChart; }
-const { r2, total, SOURCES, COSTS, PLATFORMS, MAX_OVER_RANGE, DAY, START_CASH, PAYOUT_MIN, payoutOf, costCap, BAND, MAX_OPEN_ORDERS, modelValue, riskRate, revenueMix, annualRevenue, annualProfit, eps, peModel, dividendsTTM, dividendFor, payCap, indexLevel, listingProblems, openingCross, demandAt, basisFilings, newListing, QUIZ, AGREEMENTS, KYC, US_STATES, cfLimit } = E;
+const { r2, total, SOURCES, PLATFORMS, MAX_OVER_RANGE, DAY, START_CASH, PAYOUT_MIN, PAYOUT_MAX, payoutOf, unitShare, BAND, MAX_OPEN_ORDERS, modelValue, modelYield, payoutYear, payoutsTTM, riskRate, revenueMix, annualRevenue, indexLevel, listingProblems, openingCross, demandAt, basisFilings, newListing, QUIZ, AGREEMENTS, KYC, US_STATES, cfLimit } = E;
 
 /* ---------- helpers ---------- */
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
@@ -958,7 +949,6 @@ const num = x => Math.round(x).toLocaleString('en-US');
 const hhmm = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const TZ = (new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName') || {}).value || 'local';
 const clock = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' ' + TZ;
-const NM = '<span title="Not meaningful: no profit over the last four quarters">N/M</span>'; // P/E of a loss
 const day = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const inDays = t => { const n = Math.ceil((t - Date.now()) / DAY); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; };
 const label = k => SOURCES.find(x => x[0] === k)[1];
@@ -973,16 +963,14 @@ let showDemo = stored('cx.demo', true), panel = stored('cx.panel', 'watch'), otT
 const bySym = t => stocks.find(s => s.ticker === t);
 const listed = () => stocks.filter(s => s.status === 'open' || s.status === 'preopen').sort((a, b) => b.last * b.shares - a.last * a.shares);
 const reporter = s => s.creatorId ? s.creatorId === me : owner; // example creators are filed by the exchange
-const peOf = s => eps(s) > 0 && s.last ? s.last / eps(s) : null; // market P/E; none for a loss
-const yieldOf = s => s.last ? dividendsTTM(s) / s.last : 0;
-const po = s => Math.round(payoutOf(s) * 100) + '%'; // the charter's payout, e.g. "50%"
-const stakeOf = s => s.shares ? (s.creatorShares || 0) / s.shares : 0;   // the creator's own share of the company
+const yieldOf = s => s.last ? payoutsTTM(s) / s.last : 0; // payout yield: the last four quarters' payouts over the price
+const po = s => Math.round(payoutOf(s) * 100) + '%'; // the share of income the units pay, e.g. "5%"
 const earnsOn = s => PLATFORMS.filter(k => basisFilings(s).some(f => f.sources[k] > 0)).map(label).join(', ') || s.platform;
 const change = s => s.ipoPrice ? s.last / s.ipoPrice - 1 : 0;
 const change24 = s => s.prev24 ? s.last / s.prev24 - 1 : 0;
 const best = (s, sd) => { const p = s.orders.filter(o => o.side === sd).map(o => o.price); return p.length ? (sd === 'buy' ? Math.max(...p) : Math.min(...p)) : null; };
 const held = s => (s.pos && s.pos.qty) || 0;
-const freeShares = s => held(s) - s.orders.filter(o => o.mine && o.side === 'sell').reduce((t, o) => t + o.qty, 0); // shares not already offered
+const freeShares = s => held(s) - s.orders.filter(o => o.mine && o.side === 'sell').reduce((t, o) => t + o.qty, 0); // units not already offered
 // What an order would do on arrival: walk the other side of the book, best price first, up to the limit. The engine refuses
 // an order that would meet one of your own, so that is flagged instead of counted.
 function walk(s, sd, q, limit) {
@@ -1052,7 +1040,7 @@ async function loadHistory(t) {
   if (panel === 'watch') renderStats(); // the performance strip needs the history
   if ((h.rows.length ? h.rows[h.rows.length - 1][0] : 0) < bySym(t).lastId) loadHistory(t); // more arrived while this was loading
 }
-const NOTIFY = { buy: 'trades', sell: 'trades', payout: 'payouts', closing: 'payouts', buyback: 'payouts', ipo: 'ipos', withdrawn: 'ipos', alert: 'alerts', topup: 'payouts' }; // activity kind -> setting that controls its pop-up
+const NOTIFY = { buy: 'trades', sell: 'trades', payout: 'payouts', buyback: 'payouts', ipo: 'ipos', withdrawn: 'ipos', alert: 'alerts', topup: 'payouts' }; // activity kind -> setting that controls its pop-up
 let sentAt = 0; // when this tab last sent an order: its own fills are already reported by the order's result, so don't repeat them
 const notified = new Set();
 // the n newest activity entries are the new ones: each gets its own pop-up, oldest first; a big burst is summed up after the first two
@@ -1081,14 +1069,13 @@ stream.onerror = () => feed(stream.readyState === EventSource.CLOSED ? 'off' : '
 const describe = e => ({
   buy: `Bought ${num(e.qty)} ${e.ticker} at ${money(e.price)}`,
   sell: `Sold ${num(e.qty)} ${e.ticker} at ${money(e.price)}`,
-  ipo: e.qty ? `IPO allocation: ${num(e.qty)} of the ${num(e.requested)} ${e.ticker} shares you bid for, at ${money(e.price)}` : `${e.ticker} IPO: no shares allocated (your bids were under the final price of ${money(e.price)})`,
-  payout: `Dividend from ${e.ticker}: ${money(e.price)} a share on ${num(e.qty)} shares`,
-  closing: `${e.ticker} closed: ${money(e.price)} a share paid out on ${num(e.qty)} shares, which are now cancelled`,
-  buyback: e.amount < 0 ? `${e.ticker} buyback: ${num(e.qty)} shares at ${money(e.price)}, ${money(-e.amount)} of it from your account` : `${e.ticker} bought back by the creator: your ${num(e.qty)} shares sold at ${money(e.price)}`,
-  withdrawn: `${e.ticker} IPO was withdrawn. Your bid was released.`,
+  ipo: e.qty ? `Raise allocation: ${num(e.qty)} of the ${num(e.requested)} ${e.ticker} units you bid for, at ${money(e.price)}` : `${e.ticker} raise: no units allocated (your bids were under the final price of ${money(e.price)})`,
+  payout: `Payout from ${e.ticker}: ${money(e.price)} a unit on ${num(e.qty)} units`,
+  buyback: e.amount < 0 ? `${e.ticker} buyback: ${num(e.qty)} units at ${money(e.price)}, ${money(-e.amount)} of it from your account` : `${e.ticker} bought back by the creator: your ${num(e.qty)} units sold at ${money(e.price)}`,
+  withdrawn: `${e.ticker} raise was called off. Your bid was released.`,
   alert: `Price alert: ${e.ticker} traded at ${money(e.price)}, ${e.op} your ${money(e.target)}`,
   placed: `Placed: ${e.side} ${num(e.qty)} ${e.ticker} ${e.market ? 'at market' : 'at ' + money(e.price)}`,
-  cancelled: `${num(e.qty)} ${e.ticker} ${e.why === 'reduced' ? 'taken off the order (made smaller)' : e.why === 'modified' ? 'moved to a new order' : e.why === 'market' ? 'not filled: a market order’s rest is cancelled' : e.why === 'closed' ? 'cancelled: the company closed' : e.why === 'bought back' ? 'cancelled: the creator bought back every share' : 'cancelled'}`,
+  cancelled: `${num(e.qty)} ${e.ticker} ${e.why === 'reduced' ? 'taken off the order (made smaller)' : e.why === 'modified' ? 'moved to a new order' : e.why === 'market' ? 'not filled: a market order’s rest is cancelled' : e.why === 'closed' ? 'cancelled: the listing ended' : e.why === 'bought back' ? 'cancelled: the creator bought back every unit' : 'cancelled'}`,
   topup: `Demo play money added for the ${e.ticker} buyback`,
   rejected: `Refused: ${e.side} ${num(e.qty)} ${e.ticker}. ${e.reason}`,
 }[e.kind] || e.kind);
@@ -1160,15 +1147,15 @@ function drawChart() {
   bs.hidden = !s || (ch.settings && ch.settings.showBuySell === false);
   if (!s) {
     msg.hidden = false; shown = { t: null, tf: null };
-    msg.innerHTML = stocks.length ? '<b>Nothing is trading yet</b><span>A creator trades here as soon as their IPO prices.</span><button type="button" class="ghost" data-view="ipo">See IPOs</button>'
-      : `<b>No creators are listed yet</b><span>When the first creator's IPO prices, their chart shows up here.</span>${showDemo ? '' : '<button type="button" class="ghost" data-demo-on>Show demo creators</button>'}`;
+    msg.innerHTML = stocks.length ? '<b>Nothing is trading yet</b><span>A creator’s units trade here as soon as their raise prices.</span><button type="button" class="ghost" data-view="ipo">See raises</button>'
+      : `<b>No creators are listed yet</b><span>When the first creator's raise prices, their chart shows up here.</span>${showDemo ? '' : '<button type="button" class="ghost" data-demo-on>Show demo creators</button>'}`;
     return;
   }
   if (s.ticker !== shown.t || chart.tf !== shown.tf) { ch.setSymbol({ id: s.ticker, title: s.name, interval: ivalOf(chart.tf)[1], source: s.sim ? 'CX · demo' : 'CX' }); ch.setInterval(chart.tf); shown = { t: s.ticker, tf: chart.tf }; }
   const cs = candles(s, chart.tf);
   msg.hidden = cs.length > 0;
   const h = hist[s.ticker] || {};
-  if (!cs.length) msg.innerHTML = `<b>${esc(s.ticker)} · ${esc(s.name)}</b><span>${s.status === 'preopen' ? `Opening auction pending. The IPO priced at ${money(s.ipoPrice)}; pre-open orders cross when trading opens.` : s.lastId && !h.loaded ? (h.err ? 'Couldn’t load chart data.' : 'Loading the chart…') : 'No trades yet.'}</span>${s.lastId && !h.loaded && h.err ? '<button type="button" class="ghost" data-chart-retry>Try again</button>' : ''}`;
+  if (!cs.length) msg.innerHTML = `<b>${esc(s.ticker)} · ${esc(s.name)}</b><span>${s.status === 'preopen' ? `Opening auction pending. The raise priced at ${money(s.ipoPrice)} a unit; pre-open orders cross when trading opens.` : s.lastId && !h.loaded ? (h.err ? 'Couldn’t load chart data.' : 'Loading the chart…') : 'No trades yet.'}</span>${s.lastId && !h.loaded && h.err ? '<button type="button" class="ghost" data-chart-retry>Try again</button>' : ''}`;
   ch.setData(cs);
   const mine = meU ? held(s) : 0;
   ch.setOverlays({
@@ -1209,21 +1196,21 @@ async function moveOrder(id, p) {
   const r = await run(() => api('/api/modify', { ticker: sel, id, price: p, rid: rid() }), `Order moved to ${money(p)}.`);
   if (r === undefined) drawChart();
 }
-// Modify: the price and the shares still to fill of one resting order (Open orders → Modify, or click its label on the chart)
+// Modify: the price and the units still to fill of one resting order (Open orders → Modify, or click its label on the chart)
 let modOrder = null;
 function openModify(t, id) {
   const s = bySym(t), o = s && s.orders.find(x => x.id === id && x.mine);
   if (!o) return toast('That order already filled or is gone. See History.');
   modOrder = { ...o, t };
   $('#mod-title').textContent = `Modify: ${o.side === 'buy' ? 'buy' : 'sell'} ${t}`;
-  $('#mod-sub').textContent = o.q0 > o.qty ? `${num(o.q0 - o.qty)} of ${num(o.q0)} shares already filled. Changes apply to the rest.` : `${num(o.qty)} shares at ${money(o.price)}, none filled yet.`;
+  $('#mod-sub').textContent = o.q0 > o.qty ? `${num(o.q0 - o.qty)} of ${num(o.q0)} units already filled. Changes apply to the rest.` : `${num(o.qty)} units at ${money(o.price)}, none filled yet.`;
   $('#mod-qty').value = o.qty; $('#mod-price').value = o.price.toFixed(2); $('#mod-err').hidden = true; modNote();
   $('#modify').showModal(); $('#mod-qty').select();
 }
 function modNote() {
   const o = modOrder, q = Number($('#mod-qty').value), p = r2(Number($('#mod-price').value));
-  $('#mod-note').textContent = p === o.price && q === o.qty ? 'Change the shares, the price, or both.' : p === o.price && q < o.qty ? 'Smaller at the same price, so it keeps its place in line.'
-    : 'A new price or more shares makes it a new order at the back of the line. If it crosses the book, it fills now.';
+  $('#mod-note').textContent = p === o.price && q === o.qty ? 'Change the units, the price, or both.' : p === o.price && q < o.qty ? 'Smaller at the same price, so it keeps its place in line.'
+    : 'A new price or more units makes it a new order at the back of the line. If it crosses the book, it fills now.';
 }
 ['#mod-qty', '#mod-price'].forEach(q => $(q).addEventListener('input', modNote));
 $('#mod-form').addEventListener('submit', async e => {
@@ -1239,7 +1226,7 @@ $('#mod-form').addEventListener('submit', async e => {
 });
 async function cancelOrder(id) {
   const s = bySym(sel), o = s && s.orders.find(x => x.id === id && x.mine); if (!o) return;
-  if (meU.prefs.confirm && !(await ask('Cancel this order?', `<p>${o.side === 'buy' ? 'Buy' : 'Sell'} ${num(o.qty)} ${esc(s.ticker)} at ${money(o.price)}. The shares still waiting come off the book.</p>`, 'Cancel order', true, 'Keep it'))) return;
+  if (meU.prefs.confirm && !(await ask('Cancel this order?', `<p>${o.side === 'buy' ? 'Buy' : 'Sell'} ${num(o.qty)} ${esc(s.ticker)} at ${money(o.price)}. The units still waiting come off the book.</p>`, 'Cancel order', true, 'Keep it'))) return;
   run(() => api('/api/cancel', { ticker: sel, id, rid: rid() }), 'Order cancelled.');
 }
 
@@ -1248,7 +1235,7 @@ function render() {
   $('#desk-btn').hidden = !meU;
   $$('.need-user').forEach(b => (b.hidden = !meU));
   renderAcct(); renderSymbols(); renderPanel();
-  // a live update shouldn't wipe a half-typed IPO bid
+  // a live update shouldn't wipe a half-typed raise bid
   const typingBid = document.activeElement && document.activeElement.closest && document.activeElement.closest('#ioi');
   ({ trade: () => { renderBottom(); drawChart(); }, screener: renderScreener, fin: renderFin, ipo: () => typingBid || renderIPO(), account: renderAccount, creator: renderCreator, leaders: renderLeaders, settings: renderSettings, desk: renderDesk })[view]?.();
 }
@@ -1289,7 +1276,7 @@ function renderStats() {
     <div class="muted" style="font-size:12px">${s.halt ? '<span class="warn">Halted</span>' : s.status === 'preopen' ? 'Pre-open' : '<span class="up">●</span> Market open'} · ${lastT ? 'last trade ' + (lastT > now - DAY ? clock(lastT) : day(lastT)) : 'no trades yet'}</div>
     ${perfStrip(s)}
     <dl class="kv kv1" style="margin-top:8px">${kv('Bid / Ask', `${bid ? bid.toFixed(2) : '—'} / ${ask ? ask.toFixed(2) : '—'}`, '', 'The best price someone will buy at / sell at right now')}${kv('Spread', mid ? `${(ask - bid).toFixed(2)} (${pct((ask - bid) / mid, false)})` : '—', '', 'What crossing from the bid to the ask costs, as a share of the midpoint')}
-      ${kv('24h volume', big(s.vol24))}${kv('Since IPO', pct(change(s)), cls(change(s)))}${s.filing ? kv('Next earnings', s.filing.overdue ? 'Report overdue' : `${day(s.filing.due)} · ${Math.ceil((s.filing.due - now) / DAY)}d`, s.filing.overdue ? 'warn' : '', 'The creator files a quarterly earnings report (CX-Q); dividends are paid when it’s filed') : ''}</dl>`;
+      ${kv('24h volume', big(s.vol24))}${kv('Since raise', pct(change(s)), cls(change(s)))}${s.filing ? kv('Next report', s.filing.overdue ? 'Report overdue' : `${day(s.filing.due)} · ${Math.ceil((s.filing.due - now) / DAY)}d`, s.filing.overdue ? 'warn' : '', 'The creator files a quarterly report (CX-Q); holders are paid when it’s filed') : ''}</dl>`;
 }
 let wlSort = stored('cx.wlsort', null), wlLast = {}; // { k: 'sym'|'last'|'chg'|'pct', dir: 1|-1 }; last prices seen, for the flash
 const WL_KEY = { sym: s => s.ticker, last: s => s.last, chg: s => s.prev24 ? s.last - s.prev24 : 0, pct: s => change24(s) };
@@ -1305,26 +1292,25 @@ function renderWatchlist() {
 }
 function renderDetails() {
   const s = bySym(sel);
-  if (!s) { $('#details').innerHTML = '<p class="hint">No listings are trading yet. Open IPOs to bid on the first one.</p>'; return; }
-  const mv = modelValue(s), rr = riskRate(s), mix = revenueMix(s), pe = peOf(s), rev = annualRevenue(s), prof = annualProfit(s);
+  if (!s) { $('#details').innerHTML = '<p class="hint">No listings are trading yet. Open Raises to bid on the first one.</p>'; return; }
+  const mv = modelValue(s), rr = riskRate(s), mix = revenueMix(s), rev = annualRevenue(s);
   const news = s.events.filter(e => e.kind === 'event').sort((a, b) => b.t - a.t)[0]; // the creator's latest announcement (CX-E)
   const kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   $('#details').innerHTML = `<h2><span>${esc(s.ticker)} · ${esc(s.niche || s.platform)}</span><span>${s.creatorId ? 'Listed by creator' : 'Example'}</span></h2>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px"><b style="font-size:15px">${esc(s.name)}</b><span class="muted">${esc(earnsOn(s))}</span></div>
-    <dl class="kv kv1">${kv('Mkt cap', big(s.last * s.shares))}${kv('Revenue/yr', big(rev))}${kv('Profit/yr', `<span class="${cls(prof)}">${big(prof)}</span>`)}${kv('Margin', rev ? pct(prof / rev, false) : '—')}
-      ${kv('EPS', money(eps(s)))}${kv('P/E', pe ? pe.toFixed(1) + '×' : NM)}${kv('Div/sh TTM', money(dividendsTTM(s)))}${kv('Div yield', pct(yieldOf(s), false))}${kv('Payout', po(s) + ' of profit')}
-      ${kv('Cash', big(s.cash || 0))}${kv('Creator %', pct(stakeOf(s), false))}${kv('Float', num(s.float))}${kv('Shares', num(s.shares))}
-      ${kv('Model value', money(mv))}${kv('vs model', mv ? pct(s.last / mv - 1) : '—')}${kv('Model P/E', peModel(s).toFixed(1) + '×')}${kv('Risk rate', pct(rr.total, false))}
-      ${kv('Sponsors', pct(mix.sponsors, false))}${kv('Verified', pct(1 - mix.unverified, false))}${kv('IPO price', money(s.ipoPrice))}${kv('Holders', num(s.holderCount))}</dl>
-    ${s.filing ? `<p class="hint" style="margin-top:8px">Next earnings report (CX-Q) due ${day(s.filing.due)}${s.filing.overdue ? ` · <span class="${s.filing.delinquent ? 'down' : 'warn'}">${s.filing.delinquent ? 'late filer' : 'overdue'}</span>` : `, ${inDays(s.filing.due)}`}</p>` : ''}
+    <dl class="kv kv1">${kv('Mkt value', big(s.last * s.shares))}${kv('Income/yr', big(rev))}${kv('Units pay', po(s) + ' of income')}${kv('Payout/yr', money(payoutYear(s)) + ' a unit')}
+      ${kv('Paid TTM', money(payoutsTTM(s)) + ' a unit')}${kv('Payout yield', pct(yieldOf(s), false))}${kv('Units', num(s.shares))}${kv('Holders', num(s.holderCount))}
+      ${kv('Model value', money(mv))}${kv('vs model', mv ? pct(s.last / mv - 1) : '—')}${kv('Model yield', pct(modelYield(s), false))}${kv('Risk rate', pct(rr.total, false))}
+      ${kv('Sponsors', pct(mix.sponsors, false))}${kv('Verified', pct(1 - mix.unverified, false))}${kv('Raise price', money(s.ipoPrice))}${kv('Raised', big(s.raised || 0))}</dl>
+    ${s.filing ? `<p class="hint" style="margin-top:8px">Next quarterly report (CX-Q) due ${day(s.filing.due)}${s.filing.overdue ? ` · <span class="${s.filing.delinquent ? 'down' : 'warn'}">${s.filing.delinquent ? 'late filer' : 'overdue'}</span>` : `, ${inDays(s.filing.due)}`}</p>` : ''}
     ${news ? `<p class="hint" id="d-news">Announcement, ${day(news.t)} ${hhmm(news.t)}: ${esc(news.text)}</p>` : ''}
-    ${s.quietUntil && Date.now() < s.quietUntil ? `<p class="hint">Quiet period until ${day(s.quietUntil)}: the creator may not promote this stock.</p>` : ''}
+    ${s.quietUntil && Date.now() < s.quietUntil ? `<p class="hint">Quiet period until ${day(s.quietUntil)}: the creator may not promote these units.</p>` : ''}
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="ghost" data-fin="${esc(s.ticker)}">Financials</button><button type="button" class="ghost" data-share="${esc(s.ticker)}">Copy link to ${esc(s.ticker)}</button></div>`;
 }
 const market = () => $('#ot-market').checked;
 function renderTicket() {
   const s = bySym(sel);
-  const closed = !s ? 'Nothing to trade yet.' : s.halt ? `Trading is halted: ${s.halt.reason}` : meU && s.creatorId === me ? 'Creators cannot trade their own shares.' : '';
+  const closed = !s ? 'Nothing to trade yet.' : s.halt ? `Trading is halted: ${s.halt.reason}` : meU && s.creatorId === me ? 'Creators cannot trade their own units.' : '';
   $('#t-closed').textContent = closed; $('#t-closed').hidden = !closed;
   $('#trade').hidden = !s;
   $('#ot-title').textContent = s ? `${s.ticker} · ${s.name}` : 'Order';
@@ -1338,16 +1324,16 @@ function renderTicket() {
 // The same checks the exchange runs, done here first so a bad order never reaches the review: [the field at fault, why]
 function orderProblem(s) {
   const mk = market() && s.status === 'open', qv = $('#t-qty').value, pv = $('#t-price').value, q = Number(qv), p = Number(pv);
-  if (!qv || !Number.isInteger(q) || q < 1) return ['qty', 'Enter a whole number of shares, 1 or more.'];
-  if (q > 1e9) return ['qty', 'That’s more shares than the exchange takes in one order.'];
+  if (!qv || !Number.isInteger(q) || q < 1) return ['qty', 'Enter a whole number of units, 1 or more.'];
+  if (q > 1e9) return ['qty', 'That’s more units than the exchange takes in one order.'];
   if (!mk && (!pv || !(p >= 0.01))) return ['price', 'Enter a limit price of at least $0.01.'];
   if (!mk && Math.abs(p * 100 - Math.round(p * 100)) > 1e-6) return ['price', 'Prices go in $0.01 steps.'];
   const ref = s.status === 'preopen' ? s.ipoPrice : s.last, lo = r2(ref * (1 - BAND)), hi = r2(ref * (1 + BAND));
-  if (!mk && (p < lo || p > hi)) return ['price', `Pick a price from ${money(lo)} to ${money(hi)}: within ${BAND * 100}% of ${s.status === 'preopen' ? 'the IPO price' : 'the last trade'}.`];
+  if (!mk && (p < lo || p > hi)) return ['price', `Pick a price from ${money(lo)} to ${money(hi)}: within ${BAND * 100}% of ${s.status === 'preopen' ? 'the raise price' : 'the last trade'}.`];
   if (!meU || !meU.approved) return null; // the button opens sign-up or account opening instead
   if (s.orders.filter(o => o.mine).length >= MAX_OPEN_ORDERS) return ['qty', `You already have ${MAX_OPEN_ORDERS} open orders on ${s.ticker}, the most allowed. Cancel some first.`];
-  if (side === 'buy') { const need = q * p; if (need > meU.account.free + 0.005) return ['qty', `This needs ${money(need)}, but you have ${money(meU.account.free)} free. Try ${num(Math.floor(meU.account.free / p))} shares or fewer.`]; }
-  else if (q > freeShares(s)) return ['qty', freeShares(s) ? `You have ${num(freeShares(s))} ${s.ticker} share${freeShares(s) === 1 ? '' : 's'} free to sell.` : held(s) ? `All ${num(held(s))} of your ${s.ticker} shares are already in open sell orders.` : `You don’t own any ${s.ticker}. Buy first, or bid in an IPO.`];
+  if (side === 'buy') { const need = q * p; if (need > meU.account.free + 0.005) return ['qty', `This needs ${money(need)}, but you have ${money(meU.account.free)} free. Try ${num(Math.floor(meU.account.free / p))} units or fewer.`]; }
+  else if (q > freeShares(s)) return ['qty', freeShares(s) ? `You have ${num(freeShares(s))} ${s.ticker} unit${freeShares(s) === 1 ? '' : 's'} free to sell.` : held(s) ? `All ${num(held(s))} of your ${s.ticker} units are already in open sell orders.` : `You don’t own any ${s.ticker}. Buy first, or bid in a raise.`];
   if (s.status === 'open' && walk(s, side, q, p).self) return ['price', `This would trade with one of your own orders, which the exchange refuses. Cancel that order first${mk ? '' : ', or change the price'}.`];
   return null;
 }
@@ -1368,12 +1354,12 @@ function updateSummary() {
   const w = s.status === 'open' && q > 0 && p > 0 ? walk(s, side, q, p) : { filled: 0, cost: 0, levels: 0, self: false };
   $('#t-sum').innerHTML = (s.status === 'preopen' ? '<p class="hint">Rests until the opening auction.</p>' : '') + (mk ? `<p class="hint">Fills now at up to ${money(p)}; anything left is cancelled.</p>` : '')
     + kv('Order value', (mk ? 'up to ' : '') + money(value))
-    + (w.filled ? kv('Fills now (estimate)', `${num(w.filled)} at ${money(w.cost / w.filled)} avg`) + (w.filled < q ? kv(mk ? 'Not filled, cancelled' : 'Rests on the book', num(q - w.filled) + ' shares') : '') : s.status === 'open' && value ? kv('Fills now', mk ? 'nothing in range' : 'none; it rests on the book') : '')
+    + (w.filled ? kv('Fills now (estimate)', `${num(w.filled)} at ${money(w.cost / w.filled)} avg`) + (w.filled < q ? kv(mk ? 'Not filled, cancelled' : 'Rests on the book', num(q - w.filled) + ' units') : '') : s.status === 'open' && value ? kv('Fills now', mk ? 'nothing in range' : 'none; it rests on the book') : '')
     + (!meU ? '' : '<hr>' + (side === 'buy'
       ? kv('Free play cash', money(a.free)) + kv('Held for open orders', money(a.reserved)) + (value ? kv('This order holds', money(value), value > a.free + 0.005 ? 'down' : '') : '')
-      : kv('Shares free to sell', `${num(free)} of ${num(held(s))}`) + (value ? kv('You receive (estimate)', money(w.filled ? w.cost : value)) : '')));
+      : kv('Units free to sell', `${num(free)} of ${num(held(s))}`) + (value ? kv('You receive (estimate)', money(w.filled ? w.cost : value)) : '')));
   const ref = s.status === 'preopen' ? s.ipoPrice : s.last;
-  $('#t-rules').innerHTML = `Whole shares, $0.01 steps, within ${BAND * 100}% of ${s.status === 'preopen' ? 'the IPO price' : 'the last trade'} (${money(ref * (1 - BAND))}–${money(ref * (1 + BAND))}). No fees. Market orders go up to 5% past the last price; the rest cancels. ${MAX_OPEN_ORDERS} open orders max. <button type="button" class="linkish" data-view="rules">All rules</button>`;
+  $('#t-rules').innerHTML = `Whole units, $0.01 steps, within ${BAND * 100}% of ${s.status === 'preopen' ? 'the raise price' : 'the last trade'} (${money(ref * (1 - BAND))}–${money(ref * (1 + BAND))}). No fees. Market orders go up to 5% past the last price; the rest cancels. ${MAX_OPEN_ORDERS} open orders max. <button type="button" class="linkish" data-view="rules">All rules</button>`;
 }
 function prefill() {
   const s = bySym(sel); if (!s) return;
@@ -1399,21 +1385,21 @@ function renderAcctBar() {
   if (!meU) { $('#acctbar').innerHTML = '<span><small>Paper trading</small><b><button type="button" class="linkish" data-signin>Sign in</button> to trade with $10,000 in play money</b></span>'; return; }
   const a = meU.account, unreal = stocks.reduce((t, s) => t + (held(s) && s.pos ? held(s) * s.last - s.pos.basis : 0), 0), c = (k, v, cl = '') => `<span><small>${k}</small><b class="${cl}">${v}</b></span>`;
   $('#acctbar').innerHTML = c('Account balance', money(a.cash)) + c('Equity', money(a.worth), cls(a.worth - START_CASH)) + c('Unrealized P&amp;L', money(unreal), cls(unreal))
-    + c('Held for orders', money(a.reserved)) + c('Buying power', money(a.free)) + c('Dividends received', money(a.divs)) + '<span class="pm" style="align-self:center">Play money</span>';
+    + c('Held for orders', money(a.reserved)) + c('Buying power', money(a.free)) + c('Payouts received', money(a.divs)) + '<span class="pm" style="align-self:center">Play money</span>';
 }
 function renderPositions() {
   if (!meU) { $('#b-positions').innerHTML = '<p class="empty">Positions you open show up here.</p>'; return; }
   const rows = stocks.filter(s => held(s));
-  $('#b-positions').innerHTML = `<table class="grid"><thead><tr><th>Symbol</th><th class="n">Qty</th><th class="n">Avg price</th><th class="n">Last</th><th class="n">Market value</th><th class="n">Unrealized P&amp;L</th><th class="n">Dividends</th><th></th></tr></thead><tbody>`
-    + (rows.map(s => { const h = held(s), c = s.pos.basis, v = h * s.last; return `<tr data-act="open" data-t="${esc(s.ticker)}"><td><span class="sym">${esc(s.ticker)}</span> <span class="muted">${esc(s.name)}</span></td><td class="n">${num(h)}</td><td class="n">${money(c / h)}</td><td class="n">${money(s.last)}</td><td class="n">${money(v)}</td><td class="n ${cls(v - c)}">${money(v - c)} (${pct(c ? v / c - 1 : 0)})</td><td class="n">${money(s.pos.divs)}</td><td class="n"><button type="button" class="ghost" data-close-pos="${esc(s.ticker)}" title="Sell your free ${esc(s.ticker)} shares at market">Close</button></td></tr>`; }).join('')
-    || '<tr><td colspan="8" class="empty">No positions yet. Buy from the order panel (Trade, or Shift+B), or bid in an IPO.</td></tr>') + '</tbody></table>';
+  $('#b-positions').innerHTML = `<table class="grid"><thead><tr><th>Symbol</th><th class="n">Qty</th><th class="n">Avg price</th><th class="n">Last</th><th class="n">Market value</th><th class="n">Unrealized P&amp;L</th><th class="n">Payouts</th><th></th></tr></thead><tbody>`
+    + (rows.map(s => { const h = held(s), c = s.pos.basis, v = h * s.last; return `<tr data-act="open" data-t="${esc(s.ticker)}"><td><span class="sym">${esc(s.ticker)}</span> <span class="muted">${esc(s.name)}</span></td><td class="n">${num(h)}</td><td class="n">${money(c / h)}</td><td class="n">${money(s.last)}</td><td class="n">${money(v)}</td><td class="n ${cls(v - c)}">${money(v - c)} (${pct(c ? v / c - 1 : 0)})</td><td class="n">${money(s.pos.divs)}</td><td class="n"><button type="button" class="ghost" data-close-pos="${esc(s.ticker)}" title="Sell your free ${esc(s.ticker)} units at market">Close</button></td></tr>`; }).join('')
+    || '<tr><td colspan="8" class="empty">No positions yet. Buy from the order panel (Trade, or Shift+B), or bid in a raise.</td></tr>') + '</tbody></table>';
 }
 function renderOrders() {
   if (!meU) { $('#b-orders').innerHTML = ''; return; }
-  const rows = stocks.flatMap(s => [...s.orders.filter(o => o.mine).map(o => ({ s, o, kind: s.status === 'preopen' ? 'Pre-open' : 'Limit', act: 'cancel' })), ...s.myBids.map(o => ({ s, o: { ...o, side: 'buy' }, kind: 'IPO bid', act: 'cancel-ioi' }))]);
-  $('#b-orders').innerHTML = `<table class="grid"><thead><tr><th>Symbol</th><th>Type</th><th>Side</th><th class="n" title="Shares filled so far, of the size you placed">Filled</th><th class="n" title="Shares still waiting to fill">Remaining</th><th class="n">Price</th><th class="n" title="Cash or shares held back while it's open">Holds</th><th class="n">Placed (${TZ})</th><th></th></tr></thead><tbody>`
-    + (rows.map(({ s, o, kind, act }) => `<tr><td class="sym">${esc(s.ticker)}</td><td>${kind}</td><td class="${o.side === 'buy' ? 'up' : 'down'}">${o.side === 'buy' ? 'Buy' : 'Sell'}</td><td class="n">${o.q0 ? `${num(o.q0 - o.qty)} of ${num(o.q0)}` : '—'}</td><td class="n">${num(o.qty)}</td><td class="n">${money(o.price)}</td><td class="n muted">${o.side === 'buy' ? money(o.qty * o.price) : num(o.qty) + ' sh'}</td><td class="n muted">${day(o.t)} ${hhmm(o.t)}</td>
-      <td class="n">${act === 'cancel' ? `<button type="button" class="ghost" data-act="modify" data-t="${esc(s.ticker)}" data-id="${esc(o.id)}" title="Change the price or the shares still to fill">Modify</button> ` : ''}<button type="button" class="ghost bad" data-act="${act}" data-t="${esc(s.ticker)}" data-id="${esc(o.id)}">${act === 'cancel' ? 'Cancel remaining' : 'Cancel bid'}</button></td></tr>`).join('')
+  const rows = stocks.flatMap(s => [...s.orders.filter(o => o.mine).map(o => ({ s, o, kind: s.status === 'preopen' ? 'Pre-open' : 'Limit', act: 'cancel' })), ...s.myBids.map(o => ({ s, o: { ...o, side: 'buy' }, kind: 'Raise bid', act: 'cancel-ioi' }))]);
+  $('#b-orders').innerHTML = `<table class="grid"><thead><tr><th>Symbol</th><th>Type</th><th>Side</th><th class="n" title="Units filled so far, of the size you placed">Filled</th><th class="n" title="Units still waiting to fill">Remaining</th><th class="n">Price</th><th class="n" title="Cash or units held back while it's open">Holds</th><th class="n">Placed (${TZ})</th><th></th></tr></thead><tbody>`
+    + (rows.map(({ s, o, kind, act }) => `<tr><td class="sym">${esc(s.ticker)}</td><td>${kind}</td><td class="${o.side === 'buy' ? 'up' : 'down'}">${o.side === 'buy' ? 'Buy' : 'Sell'}</td><td class="n">${o.q0 ? `${num(o.q0 - o.qty)} of ${num(o.q0)}` : '—'}</td><td class="n">${num(o.qty)}</td><td class="n">${money(o.price)}</td><td class="n muted">${o.side === 'buy' ? money(o.qty * o.price) : num(o.qty) + ' units'}</td><td class="n muted">${day(o.t)} ${hhmm(o.t)}</td>
+      <td class="n">${act === 'cancel' ? `<button type="button" class="ghost" data-act="modify" data-t="${esc(s.ticker)}" data-id="${esc(o.id)}" title="Change the price or the units still to fill">Modify</button> ` : ''}<button type="button" class="ghost bad" data-act="${act}" data-t="${esc(s.ticker)}" data-id="${esc(o.id)}">${act === 'cancel' ? 'Cancel remaining' : 'Cancel bid'}</button></td></tr>`).join('')
     || '<tr><td colspan="9" class="empty">No open orders. Limit orders that don’t fill right away wait here until they fill or you cancel them.</td></tr>') + '</tbody></table>';
 }
 // Price alerts: set from the side panel (or A on the chart), listed in the Alerts tab, drawn on the chart.
@@ -1490,10 +1476,10 @@ function renderBook(s) {
   const row = (e, c) => `<div class="lvl ${c}" role="button" tabindex="0" data-px="${e.p}" data-sd="${c === 'down' ? 'buy' : 'sell'}" title="${c === 'down' ? 'Buy' : 'Sell'} at ${e.p.toFixed(2)}${e.tags.has('MM') ? ' (includes the exchange’s market maker)' : ''}"><i style="width:${e.t / mx * 100}%"></i><span>${e.p.toFixed(2)}</span><span>${num(e.q)}${e.tags.has('YOU') ? ' <b class="you" title="Your order">•</b>' : ''}</span><span>${num(e.t)}</span></div>`;
   const x = s.status === 'preopen' ? openingCross(s) : null, spread = asks.length && bids.length ? asks[0].p - bids[0].p : null;
   $('#b-book').innerHTML = `<div class="lvh"><span>Price</span><span>Size</span><span>Total</span></div>${[...asks].reverse().map(e => row(e, 'down')).join('') || '<div class="lvh"><span>No asks</span></div>'}
-    <div class="mid">${s.status === 'preopen' ? (x ? `Indicative open ${money(x.p)} · ${num(x.vol)} shares would cross` : 'Pre-open: no crossing orders yet') : `<b class="${cls(change(s))}">${s.last.toFixed(2)}</b><span class="muted" title="Ask minus bid, and as a share of the midpoint">Spread ${spread === null ? '—' : `${spread.toFixed(2)} (${pct(spread / ((asks[0].p + bids[0].p) / 2), false)})`}</span>`}</div>
+    <div class="mid">${s.status === 'preopen' ? (x ? `Indicative open ${money(x.p)} · ${num(x.vol)} units would cross` : 'Pre-open: no crossing orders yet') : `<b class="${cls(change(s))}">${s.last.toFixed(2)}</b><span class="muted" title="Ask minus bid, and as a share of the midpoint">Spread ${spread === null ? '—' : `${spread.toFixed(2)} (${pct(spread / ((asks[0].p + bids[0].p) / 2), false)})`}</span>`}</div>
     ${bids.map(e => row(e, 'up')).join('') || '<div class="lvh"><span>No bids</span></div>'}`;
 }
-// Depth chart: shares you could trade at each price, piled up from the middle outwards. Bids step down to the left,
+// Depth chart: units you could trade at each price, piled up from the middle outwards. Bids step down to the left,
 // asks step up to the right; hover (or touch) reads off the total at a price.
 function renderDepth(s) {
   const bids = levels(s, 'buy'), asks = levels(s, 'sell'), box = $('#b-book');
@@ -1504,12 +1490,12 @@ function renderDepth(s) {
   const X = p => (p - pl) / (ph - pl) * W, Y = q => H - padB - q / top * (H - padB - padT);
   const steps = (list, edge) => { if (!list.length) return ''; let d = `M${X(list[0].p).toFixed(1)},${Y(0)}`; list.forEach((e, i) => { d += `L${X(e.p).toFixed(1)},${Y(e.t).toFixed(1)}`; const n = list[i + 1]; d += `L${X(n ? n.p : edge).toFixed(1)},${Y(e.t).toFixed(1)}`; }); return d + `L${X(edge).toFixed(1)},${Y(0)}Z`; };
   const mid = bids.length && asks.length ? (bids[0].p + asks[0].p) / 2 : s.last;
-  box.innerHTML = `<div class="depth"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Depth chart: ${num(bids.length ? bids[bids.length - 1].t : 0)} shares bid down to ${money(bids.length ? bids[bids.length - 1].p : 0)}, ${num(asks.length ? asks[asks.length - 1].t : 0)} shares offered up to ${money(asks.length ? asks[asks.length - 1].p : 0)}">
+  box.innerHTML = `<div class="depth"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Depth chart: ${num(bids.length ? bids[bids.length - 1].t : 0)} units bid down to ${money(bids.length ? bids[bids.length - 1].p : 0)}, ${num(asks.length ? asks[asks.length - 1].t : 0)} units offered up to ${money(asks.length ? asks[asks.length - 1].p : 0)}">
     <path d="${steps(bids, pl)}" fill="var(--up)" fill-opacity=".14" stroke="var(--up)" stroke-width="1.4"/>
     <path d="${steps(asks, ph)}" fill="var(--down)" fill-opacity=".14" stroke="var(--down)" stroke-width="1.4"/>
     <line x1="${X(mid).toFixed(1)}" x2="${X(mid).toFixed(1)}" y1="${padT}" y2="${H - padB}" stroke="var(--line-2)" stroke-dasharray="3 3"/>
     <line id="dp-x" y1="${padT}" y2="${H - padB}" stroke="var(--muted)" stroke-dasharray="2 3" visibility="hidden"/>
-    <text x="4" y="${padT - 3}">${num(top)} sh</text>
+    <text x="4" y="${padT - 3}">${num(top)} units</text>
     <text x="2" y="${H - 4}">${lo.toFixed(2)}</text><text x="${X(mid).toFixed(1)}" y="${H - 4}" text-anchor="middle">${mid.toFixed(2)}</text><text x="${W - 2}" y="${H - 4}" text-anchor="end">${hi.toFixed(2)}</text>
   </svg><div class="rd" id="dp-rd">${bids.length ? '' : 'No bids. '}${asks.length ? '' : 'No asks. '}Hover the chart to read the depth at a price.</div></div>`;
   const svg = box.querySelector('svg');
@@ -1517,7 +1503,7 @@ function renderDepth(s) {
     const r = svg.getBoundingClientRect(), p = pl + (e.clientX - r.left) / r.width * (ph - pl), buy = p <= mid;
     const pile = buy ? bids.filter(x => x.p >= p) : asks.filter(x => x.p <= p), q = pile.length ? pile[pile.length - 1].t : 0, v = pile.reduce((a, x) => a + x.p * x.q, 0);
     const ln = $('#dp-x'); ln.setAttribute('x1', X(p)); ln.setAttribute('x2', X(p)); ln.setAttribute('visibility', 'visible');
-    $('#dp-rd').innerHTML = q ? `<span class="${buy ? 'up' : 'down'}">${buy ? 'Bids' : 'Asks'}</span> ${buy ? 'down' : 'up'} to ${money(p)}: ${num(q)} shares · ${big(v)}` : `Nothing ${buy ? 'bid at or above' : 'offered at or below'} ${money(p)}`;
+    $('#dp-rd').innerHTML = q ? `<span class="${buy ? 'up' : 'down'}">${buy ? 'Bids' : 'Asks'}</span> ${buy ? 'down' : 'up'} to ${money(p)}: ${num(q)} units · ${big(v)}` : `Nothing ${buy ? 'bid at or above' : 'offered at or below'} ${money(p)}`;
   });
   svg.addEventListener('pointerleave', () => $('#dp-x').setAttribute('visibility', 'hidden'));
 }
@@ -1537,28 +1523,27 @@ function sourceTable(src, { verified, prev, keys = SOURCES, head = 'Source' } = 
 }
 function priceAt(s, t) { let p = s.ipoPrice; for (const [, ht, hp] of (hist[s.ticker] || {}).rows || []) { if (ht > t) break; p = hp; } return p; }
 const sumOf = (list, key) => list.reduce((acc, q) => { Object.entries(q[key]).forEach(([k, v]) => { acc[k] = (acc[k] || 0) + v; }); return acc; }, {});
-const costTable = (c, prev) => sourceTable(c, { prev, keys: COSTS, head: 'Cost' });
 function renderFilings(s) {
   if (!s) { $('#b-filings').innerHTML = ''; return; }
   const docs = [], kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  docs.push({ t: s.applied, form: 'CX-1', title: 'Listing application', body: `<dl class="kv">${kv('Revenue history', s.months + ' months')}${kv('Shares in the company', num(s.offered ? s.shares - s.float + s.offered : s.shares))}${kv('Offered in the IPO', num(s.offered || s.float))}${kv('Main platform', esc(s.platform))}</dl>${sourceTable(s.sources, { verified: s.verified })}${costTable(s.costs)}` });
-  s.quarters.forEach((q, i) => docs.push({ t: q.t, form: 'CX-Q', title: `Earnings · Q${i + 1} · ${money(q.revenue)} revenue · ${money(q.profit)} profit`, body: `<dl class="kv">${kv('Revenue', money(q.revenue))}${kv('Costs', money(q.cost))}${kv('Profit', `<span class="${cls(q.profit)}">${money(q.profit)}</span>`)}${kv('EPS', money(q.profit / s.shares))}${kv('Dividend a share', money(q.per))}${kv('Paid to shareholders', money(q.paid) + (q.paid < q.target - 0.01 ? ' (cut to keep a cash reserve)' : ''))}${kv('Price at filing', money(q.px ?? priceAt(s, q.t)))}</dl>
-    ${sourceTable(q.sources, { verified: q.verified || [], prev: i ? s.quarters[i - 1].sources : null })}${costTable(q.costs, i ? s.quarters[i - 1].costs : null)}${q.note ? `<h4>Note to shareholders</h4><p>${esc(q.note)}</p>` : ''}` }));
+  docs.push({ t: s.applied, form: 'CX-1', title: 'Listing application', body: `<dl class="kv">${kv('Income history', s.months + ' months')}${kv('Share of income sold', po(s))}${kv('Units offered', num(s.offered || s.float))}${kv('Main platform', esc(s.platform))}</dl>${sourceTable(s.sources, { verified: s.verified })}` });
+  s.quarters.forEach((q, i) => docs.push({ t: q.t, form: 'CX-Q', title: `Quarterly report · Q${i + 1} · ${money(q.revenue)} income · ${money(q.paid)} paid out`, body: `<dl class="kv">${kv('Gross income', money(q.revenue))}${kv('Units’ share', po(s))}${kv('Payout a unit', money(q.per))}${kv('Paid to holders', money(q.paid))}${kv('Price at filing', money(q.px ?? priceAt(s, q.t)))}</dl>
+    ${sourceTable(q.sources, { verified: q.verified || [], prev: i ? s.quarters[i - 1].sources : null })}${q.note ? `<h4>Note to unit holders</h4><p>${esc(q.note)}</p>` : ''}` }));
   for (let y = 0; (y + 1) * 4 <= s.quarters.length; y++) {
     const qs = s.quarters.slice(y * 4, y * 4 + 4), prior = y ? s.quarters.slice(y * 4 - 4, y * 4) : null, yr = sumOf(qs, 'sources'), py = prior ? sumOf(prior, 'sources') : null;
-    const profit = qs.reduce((a, q) => a + q.profit, 0), start = y ? s.quarters[y * 4 - 1].t : s.opened, end = qs[3].t, p0 = priceAt(s, start), p1 = priceAt(s, end), paid = qs.reduce((a, q) => a + q.per, 0);
-    docs.push({ t: end + 1, form: 'CX-K', title: `Annual report · year ${y + 1} · ${money(total(yr))} revenue · ${money(profit)} profit`, body: `<dl class="kv">${kv('Revenue', money(total(yr)))}${kv('vs prior year', py ? pct(total(yr) / total(py) - 1) : 'First year')}${kv('Profit', money(profit))}${kv('EPS', money(profit / s.shares))}${kv('Dividends a share', money(paid))}${kv('Price start → end', money(p0) + ' → ' + money(p1))}${kv('Return incl. dividends', pct((p1 + paid) / p0 - 1))}</dl>
-      ${sourceTable(yr, { prev: py })}${costTable(sumOf(qs, 'costs'), prior ? sumOf(prior, 'costs') : null)}<p class="hint">Compiled by the exchange from the year's four CX-Qs. The creator files nothing extra.</p>` });
+    const start = y ? s.quarters[y * 4 - 1].t : s.opened, end = qs[3].t, p0 = priceAt(s, start), p1 = priceAt(s, end), paid = qs.reduce((a, q) => a + q.per, 0);
+    docs.push({ t: end + 1, form: 'CX-K', title: `Annual report · year ${y + 1} · ${money(total(yr))} income · ${money(paid)} a unit paid out`, body: `<dl class="kv">${kv('Gross income', money(total(yr)))}${kv('vs prior year', py ? pct(total(yr) / total(py) - 1) : 'First year')}${kv('Payouts a unit', money(paid))}${kv('Price start → end', money(p0) + ' → ' + money(p1))}${kv('Price change plus payouts', pct((p1 + paid) / p0 - 1))}</dl>
+      ${sourceTable(yr, { prev: py })}<p class="hint">Compiled by the exchange from the year's four CX-Qs. The creator files nothing extra.</p>` });
   }
   s.events.filter(e => !['report', 'filing'].includes(e.kind)).forEach(e => docs.push({ t: e.t, form: e.kind === 'event' ? 'CX-E' : 'Notice', title: e.text, body: `<p>${esc(e.text)}</p>` }));
   const open = new Set($$('#b-filings details[open]').map(d => d.dataset.k));
   $('#b-filings').innerHTML = demoSkip(s) + docs.sort((a, b) => b.t - a.t).map(d => { const k = d.form + d.t; return `<details class="filing" data-k="${k}" ${open.has(k) ? 'open' : ''}><summary><time>${day(d.t)}</time><span class="fcode">${d.form}</span><span>${esc(d.title)}</span></summary><div class="fdoc">${d.body}</div></details>`; }).join('');
 }
-// History: your fills, cash movements, IPO results and dividends, read from your ledger (its newest 200 entries).
+// History: your fills, cash movements, raise results and payouts, read from your ledger (its newest 200 entries).
 let hView = 'orders', hSym = '', hShown = null;
 const cashCell = e => `<span class="${cls(e.amount)}">${money(e.amount || 0)}</span>`;
 // Every order you placed, from its 'placed' entry, the fills that point at it and how it ended (or a refusal with its reason)
-const WHY = { you: 'Cancelled', modified: 'Replaced', market: 'Rest cancelled', closed: 'Company closed', 'bought back': 'Bought back' };
+const WHY = { you: 'Cancelled', modified: 'Replaced', market: 'Rest cancelled', closed: 'Listing ended', 'bought back': 'Bought back' };
 function orderRows(entries) {
   const by = {};
   for (const e of entries) if (e.oid) (by[e.oid] ||= []).push(e);
@@ -1582,19 +1567,19 @@ const HV = { // view -> [name, which entries, columns: [header, cell html, raw v
     'No orders yet. Every order you place shows up here: what filled, at what average price, and how it ended.', orderRows],
   fills: ['Fills', e => e.kind === 'buy' || e.kind === 'sell' || e.kind === 'buyback', [
     ['Side', e => `<span class="${e.kind === 'buy' ? 'up' : 'down'}">${e.kind === 'buy' ? 'Buy' : e.kind === 'sell' ? 'Sell' : 'Buyback'}</span>`, e => e.kind],
-    ['Shares', e => num(e.qty), e => e.qty, 1], ['Price', e => money(e.price), e => e.price, 1], ['Value', e => money(e.qty * e.price), e => r2(e.qty * e.price), 1], ['Realized P&L', e => e.realized !== undefined ? `<span class="${cls(e.realized)}">${money(e.realized)}</span>` : '—', e => e.realized ?? '', 1],
+    ['Units', e => num(e.qty), e => e.qty, 1], ['Price', e => money(e.price), e => e.price, 1], ['Value', e => money(e.qty * e.price), e => r2(e.qty * e.price), 1], ['Realized P&L', e => e.realized !== undefined ? `<span class="${cls(e.realized)}">${money(e.realized)}</span>` : '—', e => e.realized ?? '', 1],
     ['Cash', cashCell, e => e.amount, 1]], 'No fills yet. When an order trades it shows up here with its price and realized P&L.'],
-  cash: ['Cash', e => Math.abs(e.amount || 0) > 0.001, [['Activity', e => esc(describe(e)), e => describe(e)], ['Amount', cashCell, e => e.amount, 1]], 'No cash has moved yet. Fills, IPO allocations and dividends show up here.'],
-  ipos: ['IPOs', e => e.kind === 'ipo' || e.kind === 'withdrawn', [
-    ['Result', e => e.kind === 'withdrawn' ? 'Withdrawn: bid released' : !e.qty ? 'Not allocated: bid under the price' : e.qty < e.requested ? 'Partly allocated' : 'Allocated in full', e => e.kind === 'withdrawn' ? 'withdrawn' : e.qty ? 'allocated' : 'not allocated'],
-    ['Bid for', e => num(e.requested || 0), e => e.requested || 0, 1], ['Got', e => num(e.qty || 0), e => e.qty || 0, 1], ['IPO price', e => e.price ? money(e.price) : '—', e => e.price || '', 1], ['Paid', e => money(-(e.amount || 0)), e => -(e.amount || 0), 1]],
-    'No IPO results yet. Bid on a creator in IPOs; the result lands here when it prices.'],
-  divs: ['Dividends', e => e.kind === 'payout' || e.kind === 'closing', [['Shares held', e => num(e.qty), e => e.qty, 1], ['A share', e => '$' + e.price.toFixed(4), e => e.price, 1], ['Received', cashCell, e => e.amount, 1]],
-    'No dividends yet. Shareholders are paid when a creator files quarterly earnings with a profit.'],
+  cash: ['Cash', e => Math.abs(e.amount || 0) > 0.001, [['Activity', e => esc(describe(e)), e => describe(e)], ['Amount', cashCell, e => e.amount, 1]], 'No cash has moved yet. Fills, raise allocations and payouts show up here.'],
+  ipos: ['Raises', e => e.kind === 'ipo' || e.kind === 'withdrawn', [
+    ['Result', e => e.kind === 'withdrawn' ? 'Called off: bid released' : !e.qty ? 'Not allocated: bid under the price' : e.qty < e.requested ? 'Partly allocated' : 'Allocated in full', e => e.kind === 'withdrawn' ? 'withdrawn' : e.qty ? 'allocated' : 'not allocated'],
+    ['Bid for', e => num(e.requested || 0), e => e.requested || 0, 1], ['Got', e => num(e.qty || 0), e => e.qty || 0, 1], ['Raise price', e => e.price ? money(e.price) : '—', e => e.price || '', 1], ['Paid', e => money(-(e.amount || 0)), e => -(e.amount || 0), 1]],
+    'No raise results yet. Bid on a creator in Raises; the result lands here when it prices.'],
+  divs: ['Payouts', e => e.kind === 'payout', [['Units held', e => num(e.qty), e => e.qty, 1], ['A unit', e => '$' + e.price.toFixed(4), e => e.price, 1], ['Received', cashCell, e => e.amount, 1]],
+    'No payouts yet. Holders are paid when a creator files a quarterly report.'],
 };
 async function renderHistory() {
   const box = $('#b-history');
-  if (!meU) { box.innerHTML = '<p class="empty">Sign in to see your orders, fills, cash, IPO results and dividends.</p>'; return; }
+  if (!meU) { box.innerHTML = '<p class="empty">Sign in to see your orders, fills, cash, raise results and payouts.</p>'; return; }
   const data = await api('/api/activity').catch(() => null);
   if (bTab !== 'trading' || tTab !== 'history') return; // switched tabs while it loaded
   if (!data) { box.innerHTML = '<p class="empty">Couldn’t load your history. <button type="button" class="linkish" data-hretry>Try again</button></p>'; return; }
@@ -1620,7 +1605,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { if (e.target.id === 'h-sym') { hSym = e.target.value; renderHistory(); } });
 
-// About a listing: who the creator is, the IPO's facts and key statistics, and everything filed or announced, newest first.
+// About a listing: who the creator is, the unit terms and key statistics, and everything filed or announced, newest first.
 const EV = { filing: 'CX-1', verify: 'Verified', listing: 'Approved', priced: 'Priced', opened: 'Opened', report: 'CX-Q', event: 'CX-E', notice: 'Notice', halt: 'Halted', resume: 'Resumed', closed: 'Closed', buyback: 'Bought back' };
 function renderAbout(s) {
   const box = $('#b-about');
@@ -1630,29 +1615,28 @@ function renderAbout(s) {
   box.innerHTML = `<div class="about">
     <div><h3>Profile</h3><dl class="kv kv1">${kv('Creator', esc(s.name))}${kv('Ticker', esc(s.ticker))}${kv('Niche', esc(s.niche || '—'))}${kv('Main platform', home)}${kv('Earns on', esc(earnsOn(s)))}
       ${kv('Listed by', s.creatorId ? 'The creator' : 'CX, as a simulated example')}${kv('Revenue history at filing', s.months + ' months')}${kv('Verified by the exchange', s.verified.length ? esc(s.verified.map(label).join(', ')) : 'Nothing yet')}</dl>
-      <h3 style="margin-top:14px">Charter</h3><dl class="kv kv1">${kv('Dividends', po(s) + ' of each quarter’s profit, split across every share (the creator’s included)')}${kv('Creator pay', 'At most the CX-1 level, plus 10% a year')}${kv('Other costs', 'Capped, so they can’t hide profit')}${kv('Late reports', 'Trading halts 30 days after a missed CX-Q')}${kv('If the company closes', 'Its cash is paid out to every share')}${kv('Who ranks first', 'No new investor claim ranks above shareholders')}${kv('Share count', 'Fixed: no new shares, warrants or options')}</dl></div>
-    <div><h3>Key statistics</h3><dl class="kv kv1">${kv('Shares in the company', num(s.shares))}${kv('Held by the creator', `${num(s.creatorShares)} (${pct(stakeOf(s), false)})`)}${kv('Sold in the IPO', num(s.offered || s.float))}${kv('Shareholders', num(s.holderCount))}
-      ${kv('IPO price', s.ipoPrice ? money(s.ipoPrice) : '—')}${kv('First trade', s.openPrice ? money(s.openPrice) : '—')}${kv('Since the IPO', s.ipoPrice ? `<span class="${cls(change(s))}">${pct(change(s))}</span>` : '—')}
-      ${kv('High / low since the IPO', hi == null ? (s.lastId ? 'Loading…' : 'No trades yet') : `${money(hi)} / ${money(lo)}`)}${kv('Shares traded since the IPO', num(s.volume || 0))}
-      ${kv('Raised in the IPO', s.raised ? big(s.raised) : '—')}${kv('IPO demand', s.subscribed ? `${s.subscribed}× the shares offered` : '—')}${kv('Next earnings (CX-Q)', s.filing ? day(s.filing.due) + (s.filing.overdue ? ' · overdue' : '') : '—')}</dl></div>
+      <h3 style="margin-top:14px">Unit terms</h3><dl class="kv kv1">${kv('Payouts', po(s) + ' of gross income every quarter, before any costs, split across every unit')}${kv('Income counted', 'Every platform, plus sponsors and merch')}${kv('Late reports', 'Trading halts 30 days after a missed CX-Q')}${kv('Buyback', `The creator can buy every unit back at the ${E.BUYBACK_DAYS}-day average price plus ${E.BUYBACK_PREMIUM * 100}%, never below the raise price`)}${kv('Forced buyback', 'Two missed reports in a row, or the creator quits')}${kv('Ownership', 'None: holders don’t own the creator or their business')}</dl></div>
+    <div><h3>Key statistics</h3><dl class="kv kv1">${kv('Units', num(s.shares))}${kv('Sold in the raise', num(s.offered ? s.float : 0))}${kv('Holders', num(s.holderCount))}
+      ${kv('Raise price', s.ipoPrice ? money(s.ipoPrice) : '—')}${kv('First trade', s.openPrice ? money(s.openPrice) : '—')}${kv('Since the raise', s.ipoPrice ? `<span class="${cls(change(s))}">${pct(change(s))}</span>` : '—')}
+      ${kv('High / low since the raise', hi == null ? (s.lastId ? 'Loading…' : 'No trades yet') : `${money(hi)} / ${money(lo)}`)}${kv('Units traded since the raise', num(s.volume || 0))}
+      ${kv('Raised', s.raised ? big(s.raised) : '—')}${kv('Raise demand', s.subscribed ? `${s.subscribed}× the units offered` : '—')}${kv('Next report (CX-Q)', s.filing ? day(s.filing.due) + (s.filing.overdue ? ' · overdue' : '') : '—')}</dl></div>
     <div class="tlw"><h3>Timeline</h3><ol class="tl">${s.filing && s.filing.overdue ? `<li class="warn"><time>Now</time><span class="fcode">Late</span><span>CX-Q overdue since ${day(s.filing.due)}${s.filing.delinquent ? '; the creator is a late filer, so trading is halted until the report is filed' : ''}.</span></li>` : ''}${
       [...s.events].sort((a, b) => b.t - a.t).map(e => `<li><time>${day(e.t)}</time><span class="fcode">${EV[e.kind] || esc(e.kind)}</span><span>${esc(e.text)}</span></li>`).join('') || '<li><span class="muted">Nothing filed yet.</span></li>'}</ol></div></div>`;
 }
 
 
-// Dividends: one row per earnings report (a dividend is declared and paid the moment the CX-Q is filed), plus the next one due.
+// Payouts: one row per quarterly report (holders are paid the moment the CX-Q is filed), plus the next one due.
 async function renderFinDivs(s) {
   const paid = meU ? ((await api('/api/activity').catch(() => null)) || { entries: [] }).entries.filter(e => e.kind === 'payout' && e.ticker === s.ticker) : [];
   if (view !== 'fin' || finSel !== s.ticker) return;
   const live = ['open', 'preopen'].includes(s.status), mine = q => paid.find(e => Math.abs(e.t - q.t) < 6e4);
-  const status = q => q.per > 0 ? (q.paid < q.target - 0.01 ? 'Paid, cut to keep a cash reserve' : 'Paid') : q.profit <= 0 ? 'None: a loss' : 'None: making up earlier losses';
-  $('#fin-div-note').textContent = `${po(s)} of each quarter's profit (set in the creator's charter), paid on every share the moment the creator files earnings. Not guaranteed: a loss pays nothing, and earlier losses are made up first.${s.sim ? ' Example creator: simulated numbers.' : ''}`;
-  const rows = s.quarters.map((q, i) => ({ q, i })).reverse(), you = meU ? '<th class="n">Your shares</th><th class="n">You received</th>' : '';
-  $('#fin-div').innerHTML = `<thead><tr><th>Report</th><th>Declared and paid</th><th class="n">Profit</th><th class="n">Paid out</th><th class="n">A share</th><th class="n">Payout ratio</th>${you}<th>Status</th><th></th></tr></thead><tbody>`
-    + (s.status === 'open' && s.filing ? `<tr><td>Q${s.quarters.length + 1}</td><td class="muted">Due ${day(s.filing.due)}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td>${meU ? `<td class="n">${num(held(s))}</td><td class="n">—</td>` : ''}<td class="${s.filing.overdue ? 'warn' : 'muted'}">${s.filing.overdue ? 'Report overdue' : 'Not declared yet'}</td><td></td></tr>` : '')
-    + (rows.map(({ q, i }) => { const m = mine(q); return `<tr><td>Q${i + 1}</td><td>${day(q.t)}</td><td class="n ${cls(q.profit)}">${usd0(q.profit)}</td><td class="n">${usd0(q.paid)}</td><td class="n">$${q.per.toFixed(4)}</td><td class="n">${q.profit > 0 ? pct(q.paid / q.profit, false) : '—'}</td>
-      ${meU ? `<td class="n">${m ? num(m.qty) : '—'}</td><td class="n">${m ? money(m.amount) : '—'}</td>` : ''}<td>${status(q)}</td><td class="n">${live ? `<button type="button" class="linkish" data-cxq="${esc(s.ticker)}" data-qt="${q.t}">Read the CX-Q</button>` : ''}</td></tr>`; }).join('')
-      || `<tr><td colspan="${meU ? 10 : 8}" class="empty">No earnings reports yet, so no dividends.${s.filing ? ` The first CX-Q is due ${day(s.filing.due)}.` : ''}</td></tr>`) + '</tbody>';
+  $('#fin-div-note').textContent = `${po(s)} of gross income every quarter, before any costs, paid on every unit the moment the creator files the report. Not guaranteed: income can drop, and a quarter with no income pays nothing.${s.sim ? ' Example creator: simulated numbers.' : ''}`;
+  const rows = s.quarters.map((q, i) => ({ q, i })).reverse(), you = meU ? '<th class="n">Your units</th><th class="n">You received</th>' : '';
+  $('#fin-div').innerHTML = `<thead><tr><th>Report</th><th>Paid</th><th class="n">Gross income</th><th class="n">Paid out</th><th class="n">A unit</th>${you}<th>Status</th><th></th></tr></thead><tbody>`
+    + (s.status === 'open' && s.filing ? `<tr><td>Q${s.quarters.length + 1}</td><td class="muted">Due ${day(s.filing.due)}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td>${meU ? `<td class="n">${num(held(s))}</td><td class="n">—</td>` : ''}<td class="${s.filing.overdue ? 'warn' : 'muted'}">${s.filing.overdue ? 'Report overdue' : 'Not reported yet'}</td><td></td></tr>` : '')
+    + (rows.map(({ q, i }) => { const m = mine(q); return `<tr><td>Q${i + 1}</td><td>${day(q.t)}</td><td class="n">${usd0(q.revenue)}</td><td class="n">${usd0(q.paid)}</td><td class="n">$${q.per.toFixed(4)}</td>
+      ${meU ? `<td class="n">${m ? num(m.qty) : '—'}</td><td class="n">${m ? money(m.amount) : '—'}</td>` : ''}<td>${q.per > 0 ? 'Paid' : 'None: no income'}</td><td class="n">${live ? `<button type="button" class="linkish" data-cxq="${esc(s.ticker)}" data-qt="${q.t}">Read the CX-Q</button>` : ''}</td></tr>`; }).join('')
+      || `<tr><td colspan="${meU ? 9 : 7}" class="empty">No quarterly reports yet, so no payouts.${s.filing ? ` The first CX-Q is due ${day(s.filing.due)}.` : ''}</td></tr>`) + '</tbody>';
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-cxq]'); if (!b) return;
@@ -1663,12 +1647,12 @@ document.addEventListener('click', e => {
 function renderTools(s) {
   const canFile = s.status === 'open' && reporter(s);
   $('#report').hidden = !canFile; $('#event').hidden = !canFile; $('#close').hidden = !canFile; $('#buyback').hidden = !canFile;
-  if (canFile) $('#c-sum').textContent = `Every share, the creator's included, gets ${money(Math.max(0, s.cash || 0) / s.shares)} from the business's ${big(Math.max(0, s.cash || 0))} in cash. Then trading ends and the shares are cancelled.`;
+  if (canFile) $('#c-sum').textContent = `Quitting forces the buyback, even during a blackout: every unit held by others is bought at ${money(E.buybackPrice(s, Date.now()))}. Then trading ends for good.`;
   const blackout = canFile && s.filing.overdue; // engine.js buyBack refuses it too
   $('#buyback button').disabled = blackout;
   if (blackout) $('#bb-sum').textContent = E.BLACKOUT;
-  else if (canFile) $('#bb-sum').textContent = `The charter's buyback right: buy every share others hold at the ${E.BUYBACK_DAYS}-day average trade price plus ${E.BUYBACK_PREMIUM * 100}%, ${money(E.buybackPrice(s, Date.now()))} a share right now. The business's cash pays first, the creator the rest. Holders must sell, and trading ends for good.`;
-  $('#r-title').textContent = `Q${s.quarters.length + 1} earnings (CX-Q): this quarter's revenue and costs${s.creatorId ? '' : ' (example creator, filed by the exchange)'}`;
+  else if (canFile) $('#bb-sum').textContent = `The buyback right: buy every unit others hold at the ${E.BUYBACK_DAYS}-day average trade price plus ${E.BUYBACK_PREMIUM * 100}%, never below the raise price. That's ${money(E.buybackPrice(s, Date.now()))} a unit right now. What's left of the money raised pays first, the creator the rest. Holders must sell, and trading ends for good.`;
+  $('#r-title').textContent = `Q${s.quarters.length + 1} report (CX-Q): this quarter's gross income, before any costs${s.creatorId ? '' : ' (example creator, filed by the exchange)'}`;
   $('#halt').hidden = !(owner && s.status === 'open');
   $('#h-field').hidden = !!s.halt; $('#h-go').textContent = s.halt ? 'Resume trading' : 'Halt trading'; $('#h-go').className = s.halt ? 'ghost ok' : 'ghost bad';
   updateReport();
@@ -1676,75 +1660,64 @@ function renderTools(s) {
 function readSources(q) { const src = {}; $$(q).forEach(el => { src[el.dataset.k] = el.value === '' ? 0 : Number(el.value); }); return src; }
 function updateReport() {
   const s = bySym(sel); if (!s) return;
-  const rev = total(readSources('.r-src')), cost = total(readSources('.r-cost')), profit = rev - cost, any = $$('.r-src, .r-cost').some(el => el.value !== '');
-  const d = dividendFor(s, profit, cost), pay = Number(($('.r-cost[data-k="pay"]') || {}).value) || 0;
-  if (pay > payCap(s)) { $('#r-sum').innerHTML = `<span class="down">Creator pay can be at most ${money(payCap(s))} this quarter (the CX-1's pay plus 10% a year).</span>`; return; }
-  const ops = cost - pay;
-  if (ops > costCap(s, rev) + 0.005) { $('#r-sum').innerHTML = `<span class="down">Production and other costs can be at most ${money(costCap(s, rev))} this quarter: the CX-1's level plus 10% a year, or the CX-1's share of revenue.</span>`; return; }
-  $('#r-sum').textContent = any ? `${money(rev)} revenue − ${money(cost)} costs = ${money(profit)} profit. Dividend: ${money(d.per)} a share (${money(d.per * s.shares)} across every share, yours included)`
-    + (d.per * s.shares < d.target - 0.01 ? ', cut to keep one quarter of costs in the business.' : profit > 0 && !d.target ? ', none until earlier losses are made up.' : '.') : 'Enter this quarter’s revenue by source and its costs.';
+  const rev = total(readSources('.r-src')), per = rev * unitShare(s), any = $$('.r-src').some(el => el.value !== '');
+  $('#r-sum').textContent = any ? `${money(rev)} gross income. Holders get ${po(s)}: ${money(per)} a unit, ${money(per * s.shares)} in all.` : 'Enter this quarter’s gross income by source.';
 }
 function prefillReport() {
   const s = bySym(sel); if (!s || s.status !== 'open') return;
-  const last = s.quarters[s.quarters.length - 1], quarter = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v / 4]));
-  const base = last ? last.sources : quarter(s.sources), baseCost = last ? last.costs : quarter(s.costs);
-  const drift = 0.8 + Math.random() * 0.5; // example creators get a made-up quarter: revenue -20% to +30%, sponsors swing the most, costs half as much
+  const last = s.quarters[s.quarters.length - 1], base = last ? last.sources : Object.fromEntries(Object.entries(s.sources).map(([k, v]) => [k, v / 4]));
+  const drift = 0.8 + Math.random() * 0.5; // example creators get a made-up quarter: income -20% to +30%, sponsors swing the most
   $$('.r-src').forEach(el => { const k = el.dataset.k, w = k === 'sponsors' ? 0.5 + Math.random() : 0.9 + Math.random() * 0.2; el.value = s.creatorId ? '' : Math.round((base[k] || 0) * drift * w); });
-  $$('.r-cost').forEach(el => { const v = Math.round((baseCost[el.dataset.k] || 0) * (1 + (drift - 1) / 2)); el.value = s.creatorId ? '' : el.dataset.k === 'pay' ? Math.min(v, Math.floor(payCap(s))) : v; });
-  if (!s.creatorId) { // scale the made-up production and other costs down if they'd go over the charter's cap
-    const ops = $$('.r-cost').filter(el => el.dataset.k !== 'pay'), sum = ops.reduce((a, el) => a + Number(el.value), 0), cap = costCap(s, total(readSources('.r-src')));
-    if (sum > cap) ops.forEach(el => { el.value = Math.floor(Number(el.value) * cap / sum); });
-  }
   updateReport();
 }
 
-/* ---------- IPO center ---------- */
-const STAGES = [['review', 'Filed (CX‑1)'], ['roadshow', 'Roadshow & book'], ['preopen', 'Priced'], ['open', 'Trading']];
+/* ---------- raises ---------- */
+const STAGES = [['review', 'Filed (CX‑1)'], ['roadshow', 'Taking bids'], ['preopen', 'Priced'], ['open', 'Trading']];
 const steps = s => { const si = STAGES.findIndex(([k]) => k === s.status); return `<ol class="steps">${STAGES.map(([, l], i) => `<li class="${si < 0 ? '' : i < si ? 'done' : i === si ? 'now' : ''}">${l}</li>`).join('')}</ol>`; };
 function renderIPO() {
-  const lanes = [['review', 'Filed, in review'], ['roadshow', 'Roadshow · taking bids'], ['preopen', 'Priced · opening auction next'], ['open', 'Listed'], ['withdrawn', 'Withdrawn or rejected']];
+  const lanes = [['review', 'Filed, in review'], ['roadshow', 'Taking bids'], ['preopen', 'Priced · opening auction next'], ['open', 'Trading'], ['withdrawn', 'Called off or rejected']];
   const when = s => s.opened || s.priced || s.approved || s.applied;
   const inLane = st_ => stocks.filter(s => st_ === 'withdrawn' ? ['withdrawn', 'rejected'].includes(s.status) : s.status === st_).sort((a, b) => when(b) - when(a));
   if (!bySym(ipoSel)) ipoSel = (stocks.find(s => s.status === 'roadshow') || stocks.find(s => s.status === 'preopen') || stocks.find(s => s.status === 'review') || {}).ticker || null;
   $('#lanes').innerHTML = lanes.map(([k, l]) => { const xs = inLane(k); return `<h3>${l} · ${xs.length}</h3>` + (xs.map(s => `<button type="button" class="ipoitem" data-ipo="${esc(s.ticker)}" aria-current="${s.ticker === ipoSel}"><span><span class="sym">${esc(s.ticker)}</span> <span class="muted">${esc(s.name)}</span></span><span class="muted">${s.ipoPrice ? money(s.ipoPrice) : s.range ? money(s.range[0]) + '–' + money(s.range[1]) : big(total(s.sources)) + '/yr'}</span></button>`).join('') || '<p class="hint">None.</p>'); }).join('');
   const s = bySym(ipoSel);
-  if (!s) { $('#ipo-detail').innerHTML = '<div class="card"><p class="hint">No IPOs yet. File a CX-1 below to start one.</p></div>'; return; }
+  if (!s) { $('#ipo-detail').innerHTML = '<div class="card"><p class="hint">No raises yet. File a CX-1 below to start one.</p></div>'; return; }
   const kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   let body = '';
-  if (s.status === 'review') body = `<p>The exchange is checking ${esc(s.name)}'s identity and verifying revenue. Approval sets a price range of model value ±10%: about <b>${money(modelValue(s) * 0.9)}–${money(modelValue(s) * 1.1)}</b> a share right now.</p>`;
+  if (s.status === 'review') body = `<p>The exchange is checking ${esc(s.name)}'s identity and verifying revenue. Approval sets a price range of model value ±10%: about <b>${money(modelValue(s) * 0.9)}–${money(modelValue(s) * 1.1)}</b> a unit right now.</p>`;
   if (s.status === 'roadshow') {
     const sup = s.float, dem = demandAt(s, s.range[0]), cap = r2(s.range[1] * MAX_OVER_RANGE), left = s.bookCloses - Date.now();
     const qv = $('#i-qty') ? $('#i-qty').value : '50', pv = $('#i-price') ? $('#i-price').value : s.range[1].toFixed(2);
-    body = `<dl class="kv">${kv('Charter payout', po(s) + ' of profit')}${kv('Price range', money(s.range[0]) + '–' + money(s.range[1]))}${kv('Shares offered', num(sup))}${kv('Raise at midpoint', big(sup * (s.range[0] + s.range[1]) / 2))}${kv('Book', left > 0 ? `closes in ${Math.floor(left / DAY)}d ${Math.floor(left % DAY / 3600e3)}h` : 'ready to price')}</dl>
-      <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;gap:8px"><b>Demand: ${(dem / sup).toFixed(2)}× covered</b><span class="muted">${num(dem)} of ${num(sup)} shares bid${s.sim ? ' (includes simulated demand)' : ''}</span></div>
+    body = `<dl class="kv">${kv('Units pay', po(s) + ' of income')}${kv('Price range', money(s.range[0]) + '–' + money(s.range[1]))}${kv('Units offered', num(sup))}${kv('Raise at midpoint', big(sup * (s.range[0] + s.range[1]) / 2))}${kv('Bids', left > 0 ? `close in ${Math.floor(left / DAY)}d ${Math.floor(left % DAY / 3600e3)}h` : 'ready to price')}</dl>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;gap:8px"><b>Demand: ${(dem / sup).toFixed(2)}× covered</b><span class="muted">${num(dem)} of ${num(sup)} units bid${s.sim ? ' (includes simulated demand)' : ''}</span></div>
         <div class="meter"><span style="width:${Math.min(100, dem / sup / 3 * 100)}%"></span><i style="left:${100 / 3}%"></i></div>
-        <p class="hint" style="margin-top:4px">The white mark is 1×: every share covered. Under 0.5× at pricing, the IPO is withdrawn.</p></div>
+        <p class="hint" style="margin-top:4px">The white mark is 1×: every unit covered. Under 0.5× at pricing, the raise is called off and every bid is released.</p></div>
       ${curve(s)}
       ${meU && !meU.approved ? '<button class="go" type="button" data-onboard>Finish opening your account to bid</button>' : meU ? `<form id="ioi" class="ticket" novalidate><b>Place a bid (indication of interest)</b>
-        <div class="f2"><div class="fld"><label for="i-qty">Shares</label><input id="i-qty" type="number" min="1" step="1" value="${esc(qv)}"></div>
-          <div class="fld"><label for="i-price">Most you'd pay a share ($)</label><input id="i-price" type="number" step="0.01" min="${s.range[0]}" max="${cap}" value="${esc(pv)}"></div></div>
-        <p class="hint">Allowed: ${money(s.range[0])}–${money(cap)}. Everyone who gets shares pays the same final price, never more than their bid. Your cash is held until pricing.</p>
+        <div class="f2"><div class="fld"><label for="i-qty">Units</label><input id="i-qty" type="number" min="1" step="1" value="${esc(qv)}"></div>
+          <div class="fld"><label for="i-price">Most you'd pay a unit ($)</label><input id="i-price" type="number" step="0.01" min="${s.range[0]}" max="${cap}" value="${esc(pv)}"></div></div>
+        <p class="hint">Allowed: ${money(s.range[0])}–${money(cap)}. Everyone who gets units pays the same final price, never more than their bid. Your cash is held until pricing.</p>
         <button class="go" type="submit" ${s.creatorId === me ? 'disabled' : ''}>Submit bid</button></form>` : '<button class="go" type="button" data-signin>Sign in to bid</button>'}
       ${s.myBids.length ? `<div class="hint">Your bids: ${s.myBids.map(b => `${num(b.qty)} @ ${money(b.price)} <button type="button" class="ghost bad" data-act="cancel-ioi" data-t="${esc(s.ticker)}" data-id="${esc(b.id)}">Cancel</button>`).join(' · ')}</div>` : ''}
-      ${owner ? `<button type="button" class="go" data-act="price" data-t="${esc(s.ticker)}">Close the book and price the IPO</button>` : ''}`;
+      ${owner ? `<button type="button" class="go" data-act="price" data-t="${esc(s.ticker)}">Close the bids and price the raise</button>` : ''}`;
   }
   if (s.status === 'preopen' || s.status === 'open') {
     const x = s.status === 'preopen' ? openingCross(s) : null;
-    body = `<dl class="kv">${kv('IPO price', money(s.ipoPrice))}${kv('Range was', s.range ? money(s.range[0]) + '–' + money(s.range[1]) : '—')}${kv('Subscribed', s.subscribed ? s.subscribed.toFixed(2) + '×' : '—')}${kv('Shares sold', num(s.float))}
-      ${kv('Raised', big(s.raised))}${kv('Creator keeps', num(s.creatorShares) + ' sh (' + pct(stakeOf(s), false) + ')')}${kv('Business cash now', big(s.cash))}
+    body = `<dl class="kv">${kv('Raise price', money(s.ipoPrice))}${kv('Range was', s.range ? money(s.range[0]) + '–' + money(s.range[1]) : '—')}${kv('Subscribed', s.subscribed ? s.subscribed.toFixed(2) + '×' : '—')}${kv('Units sold', num(s.float))}
+      ${kv('Raised', big(s.raised))}${kv('Units pay', po(s) + ' of income')}
       ${s.status === 'open' ? kv('Opened at', money(s.openPrice) + ` (${pct(s.openPrice / s.ipoPrice - 1)})`) + kv('Last', money(s.last)) : kv('Indicative open', x ? money(x.p) : 'No crossing orders yet') + kv('Opens', 'When the exchange runs the auction')}</dl>
-      ${s.myAlloc ? `<p>Your allocation: <b>${num(s.myAlloc.got)}</b> of the ${num(s.myAlloc.asked)} shares you bid for.</p>` : ''}
-      ${s.status === 'preopen' ? `<p class="hint">Pre-open: place limit orders from the chart's order panel (Trade). Nothing trades yet; at the open, every order crosses at the single price that trades the most shares.</p>
+      ${s.myAlloc ? `<p>Your allocation: <b>${num(s.myAlloc.got)}</b> of the ${num(s.myAlloc.asked)} units you bid for.</p>` : ''}
+      ${s.status === 'preopen' ? `<p class="hint">Pre-open: place limit orders from the chart's order panel (Trade). Nothing trades yet; at the open, every order crosses at the single price that trades the most units.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost" data-act="open" data-t="${esc(s.ticker)}">Trade ${esc(s.ticker)} on the chart</button>${owner ? `<button type="button" class="go" data-act="open-trading" data-t="${esc(s.ticker)}">Run the opening auction</button>` : ''}</div>`
         : `<button type="button" class="ghost" data-act="open" data-t="${esc(s.ticker)}">Open the ${esc(s.ticker)} chart</button>`}`;
   }
   if (['withdrawn', 'rejected', 'closed'].includes(s.status)) body = `<p>${esc((s.events[s.events.length - 1] || {}).text || '')}</p>`;
   $('#ipo-detail').innerHTML = `<div class="card">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><div><span class="sym" style="font-size:18px">${esc(s.ticker)}</span> <b style="font-size:16px">${esc(s.name)}</b> <span class="muted">@${esc(s.handle)} · ${esc(earnsOn(s))}</span></div>
-      <span class="muted">${s.status === 'open' || s.status === 'preopen' ? 'Sold' : 'Selling'} ${pct(s.float / s.shares, false)} of the company · ${big(annualRevenue(s))} revenue · ${big(annualProfit(s))} profit a year</span></div>
+      <span class="muted">${s.status === 'open' || s.status === 'preopen' ? 'Sold' : 'Selling'} ${po(s)} of income · ${big(annualRevenue(s))} income a year</span></div>
     ${steps(s)}${body}${demoSkip(s)}</div>`;
 }
-const SKIP = { review: 'approve it now', roadshow: 'close the book and price it', preopen: 'open trading', open: 'file next quarter’s earnings' };
+const SKIP = { review: 'approve it now', roadshow: 'close the bids and price it', preopen: 'open trading', open: 'file next quarter’s report' };
 // a creator's own listing files its own reports, so its skip is the missed-reports path: trading halts, then the forced buyback
 const skipTo = s => s.status === 'open' && s.creatorId ? (s.filing && s.filing.delinquent ? 'miss a second report (forced buyback)' : 'miss the next report (trading halts)') : SKIP[s.status];
 const demoSkip = s => skipTo(s) ? '<p class="hint" style="margin:10px"><button type="button" class="ghost" data-demo-skip="' + esc(s.ticker) + '">Skip ahead: ' + skipTo(s) + '</button> Demo shortcut: no waiting for the exchange or the calendar.</p>' : '';
@@ -1774,37 +1747,34 @@ function curve(s) {
   for (const p of prices) { path += `L${x(p)},${y(prevQ)}`; prevQ = demandAt(s, p + 0.001); path += `L${x(p)},${y(prevQ)}`; }
   path += `L${x(hi)},${y(prevQ)}`;
   const tick = (p, t, a = 'middle') => `<line x1="${x(p)}" x2="${x(p)}" y1="12" y2="${H - B}" stroke="var(--line-2)"/><text x="${x(p)}" y="${H - 8}" text-anchor="${a}">${t} ${p.toFixed(2)}</text>`;
-  return `<svg id="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Shares bid at or above each price">
+  return `<svg id="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Units bid at or above each price">
     <rect x="${x(s.range[0])}" y="12" width="${x(s.range[1]) - x(s.range[0])}" height="${H - B - 12}" fill="var(--accent)" opacity=".08"/>
     ${tick(s.range[0], 'Low')}${tick(s.range[1], 'High')}${tick(cap, 'Cap', 'end')}
     <line x1="${L}" x2="${W - 10}" y1="${y(s.float)}" y2="${y(s.float)}" stroke="var(--warn)" stroke-dasharray="4 4"/>
-    <text x="${L - 6}" y="${y(s.float) + 4}" text-anchor="end">${num(s.float)}</text><text x="${W - 12}" y="${y(s.float) - 6}" text-anchor="end">Shares offered</text>
+    <text x="${L - 6}" y="${y(s.float) + 4}" text-anchor="end">${num(s.float)}</text><text x="${W - 12}" y="${y(s.float) - 6}" text-anchor="end">Units offered</text>
     <path d="${path}" fill="none" stroke="var(--up)" stroke-width="2"/>
-    <text x="${L - 6}" y="${y(0) + 4}" text-anchor="end">0</text><text x="${L + 4}" y="22">Shares bid at or above each price</text></svg>
-    <p class="hint">The IPO prices about where the green line drops below the dashed line. The shaded band is the range; Cap is the 20% limit above it.</p>`;
+    <text x="${L - 6}" y="${y(0) + 4}" text-anchor="end">0</text><text x="${L + 4}" y="22">Units bid at or above each price</text></svg>
+    <p class="hint">The raise prices about where the green line drops below the dashed line. The shaded band is the range; Cap is the 20% limit above it.</p>`;
 }
 
 /* ---------- screener ---------- */
-const sc = { key: 'cap', dir: -1, q: '', niche: '', plat: '', pe: '', yld: '', profit: false, under: false };
+const sc = { key: 'cap', dir: -1, q: '', niche: '', plat: '', yld: '', under: false };
 try { Object.assign(sc, JSON.parse(localStorage.getItem('cx.screener')) || {}); } catch {} // the last screen stays per browser
 const saveSc = () => { try { localStorage.setItem('cx.screener', JSON.stringify(sc)); } catch {} };
 const revGrowth = s => { const q = s.quarters; return q.length > 1 && q[q.length - 2].revenue ? q[q.length - 1].revenue / q[q.length - 2].revenue - 1 : null; };
-const marginOf = s => annualRevenue(s) ? annualProfit(s) / annualRevenue(s) : null;
 const vsModel = s => modelValue(s) ? s.last / modelValue(s) - 1 : null;
 const signed = v => v == null ? '—' : `<span class="${cls(v)}">${pct(v)}</span>`;
-const plain = v => v == null ? '—' : pct(v, false);
 const SC = [ // [key, header, value to sort and filter on, cell, header tip]
   ['ticker', 'Symbol', s => s.ticker, s => `<span class="sym">${esc(s.ticker)}</span>${s.status === 'preopen' ? ' <span class="tag blue">Pre-open</span>' : s.halt ? ' <span class="tag warn">Halted</span>' : ''}<div class="muted">${esc(s.name)}</div>`],
   ['niche', 'Niche', s => s.niche || s.platform, s => esc(s.niche || s.platform)],
   ['last', 'Price', s => s.last, s => money(s.last)],
   ['chg', '24h', change24, s => signed(change24(s))],
-  ['ipo', 'Since IPO', change, s => signed(change(s))],
-  ['cap', 'Market cap', s => s.last * s.shares, s => big(s.last * s.shares), 'Price times every share, the creator’s included'],
-  ['rev', 'Revenue TTM', annualRevenue, s => big(annualRevenue(s)), 'Last four quarters, every platform plus sponsors and merch'],
-  ['growth', 'Rev. growth', revGrowth, s => signed(revGrowth(s)), 'Latest quarter’s revenue vs the quarter before'],
-  ['margin', 'Margin', marginOf, s => plain(marginOf(s)), 'Profit as a share of revenue, last four quarters'],
-  ['pe', 'P/E', peOf, s => peOf(s) ? peOf(s).toFixed(1) + '×' : NM,'Price divided by a year of profit per share; none for a loss'],
-  ['yield', 'Div yield', yieldOf, s => pct(yieldOf(s), false), 'Dividends over the last four quarters, divided by the price'],
+  ['ipo', 'Since raise', change, s => signed(change(s))],
+  ['cap', 'Mkt value', s => s.last * s.shares, s => big(s.last * s.shares), 'Price times every unit'],
+  ['rev', 'Income TTM', annualRevenue, s => big(annualRevenue(s)), 'Gross income, last four quarters, every platform plus sponsors and merch'],
+  ['growth', 'Income growth', revGrowth, s => signed(revGrowth(s)), 'Latest quarter’s income vs the quarter before'],
+  ['payout', 'Units pay', payoutOf, po, 'Share of gross income the units pay every quarter'],
+  ['yield', 'Payout yield', yieldOf, s => pct(yieldOf(s), false), 'Payouts over the last four quarters, divided by the price'],
   ['model', 'vs model', vsModel, s => signed(vsModel(s)), 'Price above (+) or below (−) the model value'],
   ['sponsors', 'Sponsors', s => revenueMix(s).sponsors, s => pct(revenueMix(s).sponsors, false), 'Share of revenue from brand deals'],
   ['verified', 'Verified', s => 1 - revenueMix(s).unverified, s => pct(1 - revenueMix(s).unverified, false), 'Share of revenue the exchange checked against payout statements'],
@@ -1815,16 +1785,15 @@ function screened() {
   const q = sc.q.trim().toLowerCase(), col = SC.find(c => c[0] === sc.key) || SC[5];
   return listed().filter(s => (!q || [s.ticker, s.name, s.niche].some(v => String(v || '').toLowerCase().includes(q)))
     && (!sc.niche || (s.niche || s.platform) === sc.niche) && (!sc.plat || earnsOnKey(s, sc.plat))
-    && (sc.pe === '' || (peOf(s) !== null && peOf(s) <= Number(sc.pe))) && (sc.yld === '' || yieldOf(s) * 100 >= Number(sc.yld))
-    && (!sc.profit || annualProfit(s) > 0) && (!sc.under || vsModel(s) < 0))
+    && (sc.yld === '' || yieldOf(s) * 100 >= Number(sc.yld)) && (!sc.under || vsModel(s) < 0))
     .sort((a, b) => { const x = col[2](a), y = col[2](b); if (x == null || y == null) return (x == null) - (y == null); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sc.dir; }); // blanks sort last either way
 }
 function renderScreener() {
   const niches = [...new Set(listed().map(s => s.niche || s.platform))].sort();
   const nOpts = '<option value="">Any niche</option>' + niches.map(n => `<option>${esc(n)}</option>`).join('');
   if ($('#sc-niche').innerHTML !== nOpts) $('#sc-niche').innerHTML = nOpts;
-  for (const [id, k] of [['sc-q', 'q'], ['sc-niche', 'niche'], ['sc-plat', 'plat'], ['sc-pe', 'pe'], ['sc-yld', 'yld']]) if ($('#' + id) !== document.activeElement) $('#' + id).value = sc[k];
-  $('#sc-profit').checked = sc.profit; $('#sc-under').checked = sc.under;
+  for (const [id, k] of [['sc-q', 'q'], ['sc-niche', 'niche'], ['sc-plat', 'plat'], ['sc-yld', 'yld']]) if ($('#' + id) !== document.activeElement) $('#' + id).value = sc[k] ?? '';
+  $('#sc-under').checked = sc.under;
   $('#sc-head').innerHTML = SC.map(([k, h, , , tip]) => `<th class="${k === 'ticker' || k === 'niche' ? '' : 'n'}"${k === sc.key ? ` aria-sort="${sc.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}"${tip ? ` title="${tip}"` : ''}>${h}${k === sc.key ? (sc.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
   const rows = screened();
   $('#sc-rows').innerHTML = rows.map(s => `<tr data-act="open" data-t="${esc(s.ticker)}" tabindex="0">${SC.map(([k, , , cell]) => `<td class="${k === 'ticker' || k === 'niche' ? '' : 'n'}">${cell(s)}</td>`).join('')}</tr>`).join('')
@@ -1835,15 +1804,15 @@ function renderScreener() {
     || '<tr><td class="empty">No reports due.</td></tr>';
 }
 $('#sc-filters').addEventListener('input', e => {
-  const k = { 'sc-q': 'q', 'sc-niche': 'niche', 'sc-plat': 'plat', 'sc-pe': 'pe', 'sc-yld': 'yld', 'sc-profit': 'profit', 'sc-under': 'under' }[e.target.id];
+  const k = { 'sc-q': 'q', 'sc-niche': 'niche', 'sc-plat': 'plat', 'sc-yld': 'yld', 'sc-under': 'under' }[e.target.id];
   if (!k) return;
   sc[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; saveSc(); renderScreener();
 });
 $('#sc-head').addEventListener('click', e => { const b = e.target.closest('[data-sort]'); if (!b) return; const k = b.dataset.sort; sc.dir = sc.key === k ? -sc.dir : k === 'ticker' || k === 'niche' ? 1 : -1; sc.key = k; saveSc(); renderScreener(); });
-document.addEventListener('click', e => { if (e.target.closest('#sc-reset, [data-sc-reset]')) { Object.assign(sc, { q: '', niche: '', plat: '', pe: '', yld: '', profit: false, under: false }); saveSc(); renderScreener(); } });
+document.addEventListener('click', e => { if (e.target.closest('#sc-reset, [data-sc-reset]')) { Object.assign(sc, { q: '', niche: '', plat: '', yld: '', under: false }); saveSc(); renderScreener(); } });
 
 /* ---------- financials ---------- */
-// The creator's filings as statements: every CX-Q, the years they add up to, and the CX-1 from before the IPO.
+// The creator's filings as statements: every CX-Q, the years they add up to, and the CX-1 from before the raise.
 let finSel = null, finPer = 'q';
 const usd0 = v => (Math.round(v) < 0 ? '−$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US');
 const compact = v => { const a = Math.abs(v); return (v < 0 ? '−$' : '$') +(a >= 1e6 ? +(a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? +(a / 1e3).toFixed(0) + 'K' : a.toFixed(0)); };
@@ -1852,21 +1821,16 @@ const scale = (o, k) => Object.fromEntries(Object.entries(o).map(([a, v]) => [a,
 const SRC_COLOR = Object.fromEntries(SOURCES.map(([k], i) => [k, `var(--c${i + 1})`])); // color follows the source, never its rank
 function finCols(s, per) {
   const verifiedOf = (src, ver) => Object.entries(src).reduce((a, [k, v]) => a + ((ver || []).includes(k) ? v : 0), 0);
-  let cash = 0, carry = 0;
-  const qs = s.quarters.map((q, i) => { // business cash and carried losses replayed from the IPO, the way the engine keeps them
-    const raised = i ? 0 : s.raised || 0, start = cash;
-    cash = r2(cash + raised + q.profit - q.paid); carry = Math.max(0, carry - q.profit);
-    return { label: `Q${i + 1}`, sub: monthYr(q.t), t: q.t, sources: q.sources, costs: q.costs, revenue: q.revenue, cost: q.cost, profit: q.profit, per: q.per, paid: q.paid, ver: verifiedOf(q.sources, q.verified), start, raised, end: cash, carry, px: q.px, n: 1 };
-  });
-  const revenue = total(s.sources), cost = total(s.costs), pre = { pre: true, sources: s.sources, costs: s.costs, revenue, cost, profit: revenue - cost, ver: verifiedOf(s.sources, s.verified) };
-  if (per === 'q') return [{ ...pre, label: 'Before IPO', sub: 'CX-1 ÷ 4', sources: scale(s.sources, 0.25), costs: scale(s.costs, 0.25), revenue: revenue / 4, cost: cost / 4, profit: (revenue - cost) / 4, ver: pre.ver / 4 }, ...qs];
+  const qs = s.quarters.map((q, i) => ({ label: `Q${i + 1}`, sub: monthYr(q.t), t: q.t, sources: q.sources, revenue: q.revenue, per: q.per, paid: q.paid, ver: verifiedOf(q.sources, q.verified), px: q.px, n: 1 }));
+  const revenue = total(s.sources), pre = { pre: true, sources: s.sources, revenue, ver: verifiedOf(s.sources, s.verified) };
+  if (per === 'q') return [{ ...pre, label: 'Before raise', sub: 'CX-1 ÷ 4', sources: scale(s.sources, 0.25), revenue: revenue / 4, ver: pre.ver / 4 }, ...qs];
   const years = [];
   for (let y = 0; y * 4 < qs.length; y++) {
     const g = qs.slice(y * 4, y * 4 + 4), sum = k => g.reduce((a, q) => a + q[k], 0), last = g[g.length - 1];
-    years.push({ label: `Year ${y + 1}`, sub: g.length < 4 ? `${g.length} of 4 quarters` : `to ${monthYr(last.t)}`, partial: g.length < 4, t: last.t, sources: sumOf(g, 'sources'), costs: sumOf(g, 'costs'),
-      revenue: sum('revenue'), cost: sum('cost'), profit: sum('profit'), per: sum('per'), paid: sum('paid'), ver: sum('ver'), start: g[0].start, raised: sum('raised'), end: last.end, carry: last.carry, px: last.px, n: g.length });
+    years.push({ label: `Year ${y + 1}`, sub: g.length < 4 ? `${g.length} of 4 quarters` : `to ${monthYr(last.t)}`, partial: g.length < 4, t: last.t, sources: sumOf(g, 'sources'),
+      revenue: sum('revenue'), per: sum('per'), paid: sum('paid'), ver: sum('ver'), px: last.px, n: g.length });
   }
-  return [{ ...pre, label: 'Before IPO', sub: 'CX-1, 12 months' }, ...years];
+  return [{ ...pre, label: 'Before raise', sub: 'CX-1, 12 months' }, ...years];
 }
 function finTable(el, cols, rows) {
   const td = (c, v) => `<td class="n${c.pre ? ' pre' : ''}">${c.pre && v === undefined ? '—' : v}</td>`;
@@ -1920,68 +1884,45 @@ function renderFin() {
   if (!s) { $('#fin-sub').textContent = 'No listings yet.'; return; }
   $('#fin-sym').value = s.ticker;
   $('#fp-' + finPer).checked = true;
-  const live = s.status === 'open' || s.status === 'preopen', pe = peOf(s), mv = modelValue(s), rev = annualRevenue(s), prof = annualProfit(s), rr = riskRate(s);
+  const live = s.status === 'open' || s.status === 'preopen', mv = modelValue(s), rev = annualRevenue(s), rr = riskRate(s);
   $('#fin-title').textContent = `${s.ticker} · ${s.name}`;
-  $('#fin-sub').textContent = `${s.niche || s.platform} · earns on ${earnsOn(s)} · ${s.quarters.length} earnings report${s.quarters.length === 1 ? '' : 's'} filed${s.sim ? ' · example creator, simulated numbers' : ''}`;
+  $('#fin-sub').textContent = `${s.niche || s.platform} · earns on ${earnsOn(s)} · ${s.quarters.length} quarterly report${s.quarters.length === 1 ? '' : 's'} filed${s.sim ? ' · example creator, simulated numbers' : ''}`;
   const tile = (k, v, sub = '') => `<div class="tile"><span>${k}</span><b>${v}</b><small>${sub}</small></div>`;
   const basis = s.quarters.length ? `last ${Math.min(4, s.quarters.length)} quarter${s.quarters.length === 1 ? '' : 's'}, yearly rate` : 'from the CX-1';
-  $('#fin-tiles').innerHTML = tile('Revenue', big(rev), basis) + tile('Profit', `<span class="${cls(prof)}">${big(prof)}</span>`, rev ? pct(prof / rev, false) + ' margin' : '')
-    + tile('Earnings a share', money(eps(s)), pe ? `P/E ${pe.toFixed(1)}×` : live ? 'no P/E (loss)' : 'not trading yet')
-    + tile('Dividends a share', money(dividendsTTM(s)), live && s.last ? pct(yieldOf(s), false) + ' yield, last 4 quarters' : 'none paid yet')
-    + tile('Business cash', big(s.cash || 0), money((s.cash || 0) / s.shares) + ' a share') + tile('Model value', money(mv), live && mv ? `price ${pct(s.last / mv - 1)} vs model` : 'a share');
+  $('#fin-tiles').innerHTML = tile('Gross income', big(rev), basis) + tile('Units pay', po(s), 'of gross income, before any costs')
+    + tile('Payout a unit', money(payoutYear(s)), 'a year at this income')
+    + tile('Paid a unit', money(payoutsTTM(s)), live && s.last ? pct(yieldOf(s), false) + ' yield, last 4 quarters' : 'none paid yet')
+    + tile('Raised', big(s.raised || 0), s.ipoPrice ? `${num(s.float)} units at ${money(s.ipoPrice)}` : 'not priced yet') + tile('Model value', money(mv), live && mv ? `price ${pct(s.last / mv - 1)} vs model` : 'a unit');
   const cols = finCols(s, finPer), chartCols = finPer === 'q' ? cols.filter(c => !c.pre) : cols;
   const used = SOURCES.filter(([k]) => cols.some(c => (c.sources[k] || 0) > 0));
   $('#fin-key').innerHTML = used.map(([k, l]) => `<span><i style="background:${SRC_COLOR[k]}"></i>${l}</span>`).join('');
-  const empty = `<div class="vempty">No earnings reports yet.${s.filing ? ` The first CX-Q is due ${day(s.filing.due)}.` : ''} Switch to Annual to see the CX-1's 12 months.</div>`;
-  $('#fin-rev').dataset.label = 'Revenue by source for each period'; $('#fin-profit').dataset.label = 'Profit for each period';
-  if (!chartCols.length) { $('#fin-rev').innerHTML = empty; $('#fin-profit').innerHTML = empty; }
+  const empty = `<div class="vempty">No quarterly reports yet.${s.filing ? ` The first CX-Q is due ${day(s.filing.due)}.` : ''} Switch to Annual to see the CX-1's 12 months.</div>`;
+  $('#fin-rev').dataset.label = 'Income by source for each period'; $('#fin-paid').dataset.label = 'Paid to unit holders for each period';
+  if (!chartCols.length) { $('#fin-rev').innerHTML = empty; $('#fin-paid').innerHTML = empty; }
   else {
     colChart($('#fin-rev'), chartCols, used.map(([k, l]) => ({ color: SRC_COLOR[k], v: c => c.sources[k] || 0 })),
-      c => used.filter(([k]) => c.sources[k] > 0).map(([k, l]) => tipRow(SRC_COLOR[k], l, usd0(c.sources[k]))).reverse().join('') + tipRow('', 'Total revenue', usd0(c.revenue), true));
-    colChart($('#fin-profit'), chartCols, [{ color: 'var(--accent-2)', v: c => c.profit }],
-      c => tipRow('', c.profit < 0 ? 'Loss' : 'Profit', usd0(c.profit), true) + tipRow('', 'Margin', c.revenue ? pct(c.profit / c.revenue, false) : '—') + (c.pre ? '' : tipRow('', 'Paid as dividends', usd0(c.paid))));
+      c => used.filter(([k]) => c.sources[k] > 0).map(([k, l]) => tipRow(SRC_COLOR[k], l, usd0(c.sources[k]))).reverse().join('') + tipRow('', 'Total income', usd0(c.revenue), true));
+    colChart($('#fin-paid'), chartCols, [{ color: 'var(--accent-2)', v: c => c.paid || 0 }],
+      c => c.pre ? tipRow('', 'Before the raise', 'no payouts', true) : tipRow('', 'Paid to holders', usd0(c.paid), true) + tipRow('', 'A unit', money(c.per)));
   }
   const growth = (c, i, cs) => { const p = cs[i - 1]; return c.pre || !p || (finPer === 'q' && p.pre) || c.partial || p.partial || !p.revenue ? '—' : signed(c.revenue / p.revenue - 1); };
   finTable($('#fin-is'), cols, [
-    { sec: 'Revenue' },
+    { sec: 'Income' },
     ...used.map(([k, l]) => ({ label: l, cls: 'sub', v: c => usd0(c.sources[k] || 0) })),
-    { label: 'Total revenue', cls: 'tot', v: c => usd0(c.revenue) },
+    { label: 'Total income', cls: 'tot', v: c => usd0(c.revenue) },
     { label: finPer === 'q' ? 'Growth vs the quarter before' : 'Growth vs the year before', cls: 'sub', v: growth },
-    { label: 'Checked by the exchange', cls: 'sub', tip: 'Share of revenue verified against payout statements; the rest is self-reported', v: c => c.revenue ? pct(c.ver / c.revenue, false) : '—' },
-    { sec: 'Costs' },
-    ...COSTS.map(([k, l]) => ({ label: l, cls: 'sub', v: c => usd0(c.costs[k] || 0) })),
-    { label: 'Total costs', cls: 'tot', v: c => usd0(c.cost) },
-    { sec: 'Profit' },
-    { label: 'Profit', cls: 'tot', v: c => `<span class="${cls(c.profit)}">${usd0(c.profit)}</span>` },
-    { label: 'Profit margin', v: c => c.revenue ? pct(c.profit / c.revenue, false) : '—' },
-    { label: 'Earnings a share', v: c => money(c.profit / s.shares) },
-    { label: 'Dividend a share', v: c => c.pre ? undefined : money(c.per) },
-    { label: 'Paid to shareholders', v: c => c.pre ? undefined : usd0(c.paid) },
-    { label: 'Payout ratio', tip: 'Dividends as a share of profit. The charter sets ' + po(s) + '; less when losses are being made up or cash is short', v: c => c.pre ? undefined : c.profit > 0 ? pct(c.paid / c.profit, false) : '—' },
-  ]);
-  const at = c => c.pre ? undefined : c;
-  finTable($('#fin-bs'), cols, [
-    { label: 'Business cash', cls: 'tot', v: c => at(c) && usd0(c.end) },
-    { label: 'Cash a share', v: c => at(c) && money(c.end / s.shares) },
-    { label: 'Losses still to make up', tip: 'Losses are made up out of later profit before any dividend is paid', v: c => at(c) && usd0(c.carry) },
-    { label: 'Shares in the company', v: c => at(c) && num(s.shares) },
-    { label: 'Held by the creator', v: c => at(c) && `${num(s.creatorShares)} (${pct(stakeOf(s), false)})` },
-    { label: 'Held by the public', v: c => at(c) && num(s.shares - s.creatorShares) },
-    { label: 'Price when filed', v: c => at(c) && (c.px ? money(c.px) : '—') },
-    { label: 'Market cap when filed', v: c => at(c) && (c.px ? big(c.px * s.shares) : '—') },
-  ]);
-  finTable($('#fin-cf'), cols, [
-    { label: 'Cash at the start', v: c => at(c) && usd0(c.start) },
-    { label: 'Raised in the IPO', cls: 'sub', v: c => at(c) && (c.raised ? usd0(c.raised) : '—') },
-    { label: 'Profit or loss', cls: 'sub', v: c => at(c) && `<span class="${cls(c.profit)}">${usd0(c.profit)}</span>` },
-    { label: 'Dividends paid', cls: 'sub', v: c => at(c) && (c.paid ? usd0(-c.paid) : '$0') },
-    { label: 'Cash at the end', cls: 'tot', v: c => at(c) && usd0(c.end) },
+    { label: 'Checked by the exchange', cls: 'sub', tip: 'Share of income verified against payout statements; the rest is self-reported', v: c => c.revenue ? pct(c.ver / c.revenue, false) : '—' },
+    { sec: 'Payouts' },
+    { label: 'Paid to unit holders', cls: 'tot', tip: `The units' ${po(s)} of gross income, paid before any costs`, v: c => c.pre ? undefined : usd0(c.paid) },
+    { label: 'Payout a unit', v: c => c.pre ? undefined : money(c.per) },
+    { label: 'Price when filed', v: c => c.pre ? undefined : c.px ? money(c.px) : '—' },
+    { label: 'Yearly yield at that price', tip: 'The payout a unit at a yearly rate, divided by the price when the report was filed', v: c => c.pre ? undefined : c.px ? pct(c.per * 4 / c.n / c.px, false) : '—' },
   ]);
   const kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  $('#fin-model').innerHTML = `<p style="margin:0">Model value = earnings a share × model P/E + business cash a share = ${money(Math.max(0, eps(s)))} × ${peModel(s).toFixed(1)} + ${money(Math.max(0, s.cash || 0) / s.shares)} = <b>${money(mv)}</b>${live && mv ? `. The price, ${money(s.last)}, is ${pct(s.last / mv - 1)} vs the model` : ''}.</p>
-    <dl class="kv">${kv('Risk rate', pct(rr.total, false))}${kv('Base', pct(rr.base, false))}${kv('Sponsor-heavy revenue', '+' + pct(rr.sponsors, false))}${kv('Unchecked revenue', '+' + pct(rr.unverified, false))}${kv('Model P/E', `1 ÷ (${pct(rr.total, false)} − 5% growth) = ${peModel(s).toFixed(1)}×`)}${kv('Creator pay cap this quarter', money(payCap(s)))}</dl>
-    <p class="hint">A loss counts as no profit. The P/E is kept between 3× and 18×. Creator pay can rise at most 10% a year above the CX-1, so it can't swallow shareholders' profit.</p>`;
-  $('#fin-note').textContent = finPer === 'q' ? 'Each column is one quarterly earnings report (CX-Q). "Before IPO" is the CX-1’s 12 months divided by four, for comparison only.' : 'Each year adds up four quarterly reports, like the CX-K. "Before IPO" is the CX-1’s 12 months.';
+  $('#fin-model').innerHTML = `<p style="margin:0">Model value = a unit's yearly payout ÷ model yield = ${money(payoutYear(s))} ÷ ${pct(modelYield(s), false)} = <b>${money(mv)}</b>${live && mv ? `. The price, ${money(s.last)}, is ${pct(s.last / mv - 1)} vs the model` : ''}.</p>
+    <dl class="kv">${kv('A unit’s yearly payout', `${po(s)} × ${big(annualRevenue(s))} ÷ ${num(s.offered || s.float)} units`)}${kv('Risk rate', pct(rr.total, false))}${kv('Base', pct(rr.base, false))}${kv('Sponsor-heavy income', '+' + pct(rr.sponsors, false))}${kv('Unchecked income', '+' + pct(rr.unverified, false))}${kv('Model yield', `${pct(rr.total, false)} − 5% growth = ${pct(modelYield(s), false)}`)}</dl>
+    <p class="hint">The model yield stays between 5.56% and 33.33%. It's a model, not a promised return: payouts move with the creator's income.</p>`;
+  $('#fin-note').textContent = finPer === 'q' ? 'Each column is one quarterly report (CX-Q). "Before raise" is the CX-1’s 12 months divided by four, for comparison only.' : 'Each year adds up four quarterly reports, like the CX-K. "Before raise" is the CX-1’s 12 months.';
   renderFinDivs(s);
 }
 $('#fin-sym').addEventListener('change', e => { finSel = e.target.value; renderFin(); });
@@ -1996,9 +1937,9 @@ async function renderAccount() {
   const realized = data.entries.reduce((t, e) => t + (e.realized || 0), 0);
   const card = (k, v, c = '') => `<div class="card"><span class="muted">${k}</span><span class="big ${c}">${v}</span></div>`;
   $('#acct-sum').innerHTML = card('Net worth', money(a.worth), cls(a.worth - START_CASH)) + card('Return', pct(a.worth / START_CASH - 1), cls(a.worth - START_CASH)) + card('Free cash', money(a.free))
-    + card('Held for orders and bids', money(a.reserved)) + card('Dividends received', money(a.divs)) + card('Realized P&L', money(realized), cls(realized));
+    + card('Held for orders and bids', money(a.reserved)) + card('Payouts received', money(a.divs)) + card('Realized P&L', money(realized), cls(realized));
   $('#ledger').innerHTML = data.entries.filter(e => NOTIFY[e.kind]).map(e => `<tr class="${e.t > data.seen ? 'new' : ''}"><td class="muted">${day(e.t)} ${hhmm(e.t)}</td><td>${e.t > data.seen ? '<span class="tag blue">New</span> ' : ''}${esc(describe(e))}</td><td class="n ${cls(e.amount)}">${e.amount ? money(e.amount) : '—'}</td><td class="n ${cls(e.realized || 0)}">${e.realized !== undefined ? money(e.realized) : ''}</td></tr>`).join('')
-    || '<tr><td colspan="4" class="empty">Nothing yet. Your fills, IPO allocations and dividends show up here.</td></tr>';
+    || '<tr><td colspan="4" class="empty">Nothing yet. Your fills, raise allocations and payouts show up here.</td></tr>';
   if (meU.unread) api('/api/seen', {}).catch(() => {});
 }
 
@@ -2010,21 +1951,21 @@ function evidenceList(t) {
 }
 function renderCreator() {
   const mine = stocks.filter(s => s.creatorId === me);
-  if (!mine.length) { $('#mine').innerHTML = `<div class="card"><b>You haven't listed yet.</b><p class="hint">File a CX-1 to start an IPO.</p><div><button class="go" type="button" data-goapply>File a CX-1</button></div></div>`; return; }
+  if (!mine.length) { $('#mine').innerHTML = `<div class="card"><b>You haven't listed yet.</b><p class="hint">File a CX-1 to start a raise.</p><div><button class="go" type="button" data-goapply>File a CX-1</button></div></div>`; return; }
   $('#mine').innerHTML = mine.map(s => {
     let next = '', warn = false;
     if (s.status === 'review') next = !s.idVerified ? `<b>Prove it's you.</b> Add <span class="code">${esc(s.idCode)}</span> to your ${esc(s.platform)} bio (@${esc(s.handle)}). The exchange checks it, then you can remove it.` : '<b>Identity confirmed.</b> Upload proof for each revenue source below so the exchange can verify it. More verified revenue means a higher price range.';
-    if (s.status === 'roadshow') next = `<b>Your roadshow is live</b> until ${day(s.bookCloses)}. Demand so far: ${(demandAt(s, s.range[0]) / s.float).toFixed(2)}× covered. Quiet period: don't promote your stock to followers until 10 days after trading opens.`;
-    if (s.status === 'preopen') next = `<b>Priced at ${money(s.ipoPrice)}.</b> ${big(s.raised)} went into your business. Trading opens with the opening auction.`;
-    if (s.status === 'open') { const f = s.filing; warn = f && f.overdue; next = `<b>Next earnings report (CX-Q) due ${day(f.due)}.</b> ${f.delinquent ? 'You are a late filer, so trading in your stock is halted until you file.' : f.overdue ? 'It is overdue. Trading halts 30 days after the due date.' : `Report revenue and costs, including what you pay yourself. Your charter pays ${po(s)} of profit as a dividend.`}`; }
+    if (s.status === 'roadshow') next = `<b>Your raise is taking bids</b> until ${day(s.bookCloses)}. Demand so far: ${(demandAt(s, s.range[0]) / s.float).toFixed(2)}× covered. Quiet period: don't promote your units to followers until 10 days after trading opens.`;
+    if (s.status === 'preopen') next = `<b>Priced at ${money(s.ipoPrice)} a unit.</b> The raise brought in ${big(s.raised)}. Trading opens with the opening auction.`;
+    if (s.status === 'open') { const f = s.filing; warn = f && f.overdue; next = `<b>Next quarterly report (CX-Q) due ${day(f.due)}.</b> ${f.delinquent ? 'You are a late filer, so trading in your units is halted until you file.' : f.overdue ? 'It is overdue. Trading halts 30 days after the due date.' : `Report your gross income from every source. Holders get ${po(s)} of it, before any costs.`}`; }
     if (s.status === 'withdrawn' || s.status === 'rejected') next = esc((s.events[s.events.length - 1] || {}).text || '');
     const kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     return `<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span><span class="sym" style="font-size:17px">${esc(s.ticker)}</span> <b>${esc(s.name)}</b> <span class="muted">@${esc(s.handle)}</span></span><span>${s.idVerified ? '<span class="tag up">Identity confirmed</span>' : '<span class="tag warn">Identity pending</span>'}</span></div>
       ${steps(s)}<div class="next ${warn ? 'warn' : ''}">${next}</div>${demoSkip(s)}
-      <dl class="kv">${kv('Revenue/yr', big(annualRevenue(s)))}${kv('Profit/yr', big(annualProfit(s)))}${kv('Verified', pct(1 - revenueMix(s).unverified, false))}${kv('Business cash', big(s.cash || 0))}${kv('You own', s.creatorShares ? pct(stakeOf(s), false) : pct(1 - s.float / s.shares, false))}${kv('Shareholders', num(s.holderCount))}${kv('Reports filed', s.quarters.length)}</dl>
+      <dl class="kv">${kv('Income/yr', big(annualRevenue(s)))}${kv('Units pay', po(s) + ' of income')}${kv('Verified', pct(1 - revenueMix(s).unverified, false))}${kv('Raised', big(s.raised || 0))}${kv('Holders', num(s.holderCount))}${kv('Reports filed', s.quarters.length)}</dl>
       <div><b>Revenue proof</b> <span class="muted">· only you and the exchange can open these</span>${evidenceList(s.ticker)}
         <label class="ghost" hidden style="margin-top:6px;cursor:pointer">Upload payout statement or contract<input type="file" data-upload="${esc(s.ticker)}" accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.txt" hidden></label></div>
-      ${s.status === 'open' ? `<div><button class="go" type="button" data-file="${esc(s.ticker)}">File this quarter's earnings (CX-Q)</button></div>` : ''}</div>`;
+      ${s.status === 'open' ? `<div><button class="go" type="button" data-file="${esc(s.ticker)}">File this quarter's report (CX-Q)</button></div>` : ''}</div>`;
   }).join('');
   mine.filter(s => evid[s.ticker] === undefined).forEach(s => loadEvidence(s.ticker).then(() => view === 'creator' && renderCreator()));
 }
@@ -2047,7 +1988,7 @@ function renderDesk() {
       <table class="grid"><thead><tr><th>Source (12 months)</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>${SOURCES.filter(([k]) => s.sources[k] > 0).map(([k, l]) => `<tr><td>${l}</td><td class="n">${big(s.sources[k])}</td><td>${s.verified.includes(k) ? '<span class="tag up">Verified</span>' : vbtn(s, -1, k)}</td></tr>`).join('')}</tbody></table>
       ${s.creatorId ? `<div><b>Revenue proof</b>${evidenceList(s.ticker)}</div>` : ''}
       ${p.length ? `<ul class="down" style="margin:0">${p.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="go" data-act="approve" data-t="${esc(s.ticker)}" ${p.length || !s.idVerified ? 'disabled' : ''}>Approve: set range and start roadshow</button><button type="button" class="ghost bad" data-act="reject" data-t="${esc(s.ticker)}">Reject</button></div></div>`; }).join('')
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="go" data-act="approve" data-t="${esc(s.ticker)}" ${p.length || !s.idVerified ? 'disabled' : ''}>Approve: set the range and open bids</button><button type="button" class="ghost bad" data-act="reject" data-t="${esc(s.ticker)}">Reject</button></div></div>`; }).join('')
     || '<p class="hint">No applications waiting.</p>';
   apps.filter(s => s.creatorId && evid[s.ticker] === undefined).forEach(s => loadEvidence(s.ticker).then(() => view === 'desk' && renderDesk()));
   const filers = stocks.filter(s => s.filing).sort((a, b) => a.filing.due - b.filing.due);
@@ -2056,7 +1997,7 @@ function renderDesk() {
   const q = stocks.filter(s => s.status === 'open').flatMap(s => s.quarters.map((x, i) => ({ s, x, i })).slice(-4).flatMap(({ x, i }) => SOURCES.filter(([k]) => x.sources[k] > 0 && !(x.verified || []).includes(k)).map(([k, l]) => ({ s, i, k, l, v: x.sources[k] }))));
   $('#desk-verify').innerHTML = q.map(r => `<tr><td class="sym">${esc(r.s.ticker)}</td><td>Q${r.i + 1} CX-Q</td><td>${r.l}</td><td class="n">${big(r.v)}</td><td class="n">${vbtn(r.s, r.i, r.k)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Everything in the latest reports is verified.</td></tr>';
   const bad = stocks.filter(s => s.problems && s.problems.length);
-  $('#desk-integrity').innerHTML = bad.length ? bad.map(s => `<p class="down"><b>${esc(s.ticker)}</b>: ${s.problems.map(esc).join(' ')}</p>`).join('') : `<p class="up">All ${stocks.length} listings check out: every share is accounted for and no one is offering shares they don't hold.</p>`;
+  $('#desk-integrity').innerHTML = bad.length ? bad.map(s => `<p class="down"><b>${esc(s.ticker)}</b>: ${s.problems.map(esc).join(' ')}</p>`).join('') : `<p class="up">All ${stocks.length} listings check out: every unit is accounted for and no one is offering units they don't hold.</p>`;
   $('#desk-mm').innerHTML = stocks.filter(s => s.mm).map(s => { const pl = s.mm.cash + s.mm.held * s.last - s.mm.fund;
     return `<tr><td class="sym">${esc(s.ticker)}</td><td class="n">${money(s.mm.fund)}</td><td class="n ${s.mm.cash < s.mm.fund * 0.1 ? 'warn' : ''}">${money(s.mm.cash)}</td><td class="n">${num(s.mm.held)}</td><td class="n ${cls(pl)}">${money(pl)}</td></tr>`; }).join('')
     || '<tr><td colspan="5" class="empty">No listings trading.</td></tr>';
@@ -2075,47 +2016,44 @@ async function loadWaitlist() { const r = await api('/api/waitlist').catch(() =>
 
 function renderRules() {
   $('#rulebook').innerHTML = `
-    <h2>What a share is</h2>
-    <p>Every creator on CX is treated as a company. Their business (sponsor deals, platform payouts, merch and everything else they earn from their audience) is split into shares. A share is a slice of that business: its profit, and the cash and anything else it owns. Shares never expire.</p>
-    <ul><li>Each quarter the creator files an earnings report (CX-Q) with revenue by source and costs, including what they pay themselves. Profit is what's left.</li>
-      <li>Creator pay is capped: at most what the CX-1 showed plus 10% a year. Without a cap a creator could pay themselves more and leave shareholders no profit.</li>
-      <li>Other costs (production and everything else) are capped too: the CX-1's level plus 10% a year, or the same share of revenue as in the CX-1, whichever is higher. They can grow with the business but can't be padded to hide profit.</li>
-      <li>Each creator's <b>charter</b> sets the share of each quarter's profit paid as a dividend: anywhere from ${PAYOUT_MIN * 100}% to 100%, chosen when they file. It's paid to every share, the creator's own included. Earlier losses are made up first, and the dividend is cut if paying it would leave the business with less than one quarter of costs in cash. In the real version the creator could raise the payout later, but lowering it would need the shareholders' vote. In this demo it stays fixed.</li>
-      <li>The rest of the profit stays in the business and still belongs to the shareholders. So does the money raised in the IPO. If the creator closes the company, that cash is paid out to every share and trading ends.</li>
-      <li>If a quarterly report is more than 30 days late, trading halts automatically until it's filed.</li>
-      <li>The creator can buy every share back at any time at the 90-day average price plus 20%, and shareholders have to sell. If two quarterly reports in a row are missed, the creator must buy every share back at that price.</li>
-      <li>There is one kind of share, and the creator can't give any new investor, brand or manager a claim that ranks above it. The number of shares is fixed: no new shares, warrants or options.</li></ul>
-    <h2>1. How a creator goes public</h2>
-    <table class="grid"><thead><tr><th>Step</th><th>On Wall Street</th><th>On CX</th></tr></thead><tbody>
-      <tr><td>File</td><td>The company files an S-1; the SEC reviews it; auditors check the numbers.</td><td>The creator files a CX-1. The exchange confirms their identity with a code in their bio, then verifies each revenue source from uploaded proof.</td></tr>
-      <tr><td>Price range</td><td>The underwriting banks set a range, mostly from comparable companies.</td><td>The range is the model value ±10%, from the creator's own revenue and risk.</td></tr>
-      <tr><td>Roadshow and book building</td><td>Management pitches big investors, who tell the banks how many shares they want at what price.</td><td>Anyone can bid: shares plus the most they'd pay, up to 20% over the range. The demand curve is public; individual bids are private.</td></tr>
-      <tr><td>Pricing</td><td>Banks and the company pick a price from the book, often a little low so the stock "pops."</td><td>One auction price: the highest bid at which demand covers every share. Under 50% demand, the IPO is withdrawn.</td></tr>
-      <tr><td>Allocation</td><td>Banks choose who gets shares, often their best clients.</td><td>Bids above the price fill in full; bids at the price share what's left in proportion. Everyone pays the same price.</td></tr>
-      <tr><td>Fee</td><td>Underwriters keep a gross spread, often around 7%.</td><td>No cut. CX never takes a share of the money raised.</td></tr>
-      <tr><td>First trade</td><td>The exchange runs an opening auction.</td><td>Pre-open orders cross at the single price that trades the most shares.</td></tr>
-      <tr><td>Lock-up</td><td>Insiders can't sell for a set period, often 180 days.</td><td>The creator keeps 50% to 90% of the company and never trades their own shares. IPO money goes into the business, not the creator's pocket.</td></tr>
-      <tr><td>Quiet period</td><td>Analysts stay quiet for 10 days; companies can't hype the offering.</td><td>The creator may not promote their stock during the roadshow or for 10 days after the open.</td></tr>
-      <tr><td>Reporting</td><td>10-Q, 10-K and 8-K filings, on deadlines.</td><td>CX-Q earnings every 91 days, CX-K compiled each year, CX-E for news. 30 days past due makes a late filer, which can be halted.</td></tr>
+    <h2>What a unit is</h2>
+    <p>A CX Creator Unit pays a small, set share of a creator's gross income every quarter. Income means what they earn on every platform (YouTube, TikTok, Instagram, Twitch and the rest), plus sponsors and merch. The creator keeps their business. Holders don't own the creator or their business, and they have no say in the content.</p>
+    <ul><li>The creator picks the share when they file: ${PAYOUT_MIN * 100}% to ${PAYOUT_MAX * 100}% of income. It stays fixed, and every unit gets an equal slice of it.</li>
+      <li>Each quarter the creator files a report (CX-Q) with their gross income by source. The units' share is paid out right away, before any costs. A quarter with no income pays nothing.</li>
+      <li>In the real version, an outside payment agent pays holders and an accountant checks each report. In this demo, payouts are play money.</li>
+      <li>If a quarterly report is more than 30 days late, trading halts until it's filed.</li>
+      <li>The creator can buy every unit back at the 90-day average price plus 20%, never below the raise price, and holders have to sell. There's no voluntary buyback while a report is due, because the creator knows numbers holders don't have yet. Two missed reports in a row force the buyback, and so does quitting.</li></ul>
+    <h2>1. How a raise works</h2>
+    <table class="grid"><thead><tr><th>Step</th><th>On CX</th></tr></thead><tbody>
+      <tr><td>File</td><td>The creator files a CX-1. The exchange confirms their identity with a code in their bio, then checks each income source against uploaded proof.</td></tr>
+      <tr><td>Price range</td><td>The model value ±10%, from the creator's own income and risk.</td></tr>
+      <tr><td>Bids</td><td>Anyone can bid: units plus the most they'd pay, up to 20% over the range. The demand curve is public. Each bid is private.</td></tr>
+      <tr><td>Pricing</td><td>One price: the highest bid at which demand covers every unit. Under 50% demand, the raise is called off and every bid is released.</td></tr>
+      <tr><td>Allocation</td><td>Bids above the price fill in full. Bids at the price share what's left in proportion. Everyone pays the same price.</td></tr>
+      <tr><td>Fee</td><td>No cut. CX never takes a share of the money raised. In the real version, the portal that runs the raise charges its own fee.</td></tr>
+      <tr><td>First trade</td><td>Pre-open orders cross at the single price that trades the most units.</td></tr>
+      <tr><td>Resale hold</td><td>In the real version, units can't be resold for 12 months, and then only through a licensed partner's trading system. This demo skips the hold.</td></tr>
+      <tr><td>Quiet period</td><td>The creator may not promote their units while bids are open or for 10 days after the open.</td></tr>
+      <tr><td>Reporting</td><td>A CX-Q every 91 days, a CX-K compiled each year, a CX-E for news. A report 30 days past due makes a late filer, and trading halts.</td></tr>
     </tbody></table>
     <h2>2. Listing standards</h2>
-    <ol><li>At least 12 months of revenue history; at least 1,000 shares; the IPO sells 10% to 50% of the company.</li>
-      <li>Revenue means all creator income on every platform: sponsors and brand deals; YouTube, TikTok, Instagram and Twitch payouts; merch and products; and anything else earned from their audience, including through companies they control.</li>
+    <ol><li>At least 12 months of income history. At least 1,000 units. The units pay ${PAYOUT_MIN * 100}% to ${PAYOUT_MAX * 100}% of income.</li>
+      <li>Income means all creator income on every platform: sponsors and brand deals; YouTube, TikTok, Instagram and Twitch payouts; merch and products; and anything else earned from their audience, including through businesses they control.</li>
       <li>Identity: the creator posts a one-time code in their bio and the exchange checks it before approval.</li></ol>
     <h2>3. Trading</h2>
     <ul><li>Limit orders rest until filled or cancelled. Market orders fill right away at up to 5% through the last price; anything left is cancelled.</li>
-      <li>Price bands: orders more than 25% away from the last trade (or the IPO price before the open) are refused, to stop fat-finger trades.</li>
+      <li>Price bands: orders more than 25% away from the last trade (or the raise price before the open) are refused, to stop fat-finger trades.</li>
       <li>At most 20 open orders per person per listing. You can't trade with your own orders.</li>
       <li>The exchange may halt trading while news is pending. Open orders can still be cancelled.</li></ul>
     <h2>4. Fees</h2>
     <p>This demo has no fees. Everything is play money.</p>
-    <p>With real money, CX would charge creators a flat software fee. It covers setting up the company and the raise, the shareholder page and the quarterly reports. The amount isn't set yet. CX doesn't take a cut of the money raised or of trades, takes nothing from dividends, and never holds anyone's money. The portal that runs the raise charges its own fee.</p>
+    <p>With real money, CX would charge creators a flat software fee. It covers setting up each raise, the unit-holder page and the quarterly reports. The amount isn't set yet. CX doesn't take a cut of the money raised or of trades, takes nothing from payouts, and never holds anyone's money. The portal that runs the raise charges its own fee.</p>
     <h2>5. Prices, verification and the market maker</h2>
-    <ul><li>Model value: a year of profit per share times a model P/E, plus the business's cash per share. The model P/E is 1 ÷ (risk rate − 5% growth), kept between 3× and 18×. The risk rate is 15% a year, plus up to 10% for sponsor-heavy revenue and up to 10% for unverified revenue. A loss counts as no profit.</li>
+    <ul><li>Model value: a unit's yearly payout (its share of the last four quarters' income) divided by a model yield. The model yield is the risk rate minus 5% growth, kept between 5.56% and 33.33%. The risk rate is 15% a year, plus up to 10% for sponsor-heavy income and up to 10% for unverified income. It's a model, not a promised return.</li>
       <li>Revenue proof (payout statements, contracts) is visible only to the creator and the exchange.</li>
-      <li>The exchange's market maker quotes five price levels each side, from 0.4% to 2% away from the last trade, and refreshes after every trade, so there is almost always someone to trade with. It has a fixed budget from the exchange (10% of the IPO's value, posted as a notice in the filings): its bids never add up to more than the cash it has left, and once that's spent it stops buying. It sells only shares it holds.</li></ul>
+      <li>The exchange's market maker quotes five price levels each side, from 0.4% to 2% away from the last trade, and refreshes after every trade, so there is almost always someone to trade with. It has a fixed budget from the exchange (10% of the raise's value, posted as a notice in the filings): its bids never add up to more than the cash it has left, and once that's spent it stops buying. It sells only units it holds.</li></ul>
     <h2>6. Status of this exchange</h2>
-    <p>This is a prototype with play money. It is not a registered exchange, broker-dealer or funding portal, and nothing here is an offer of securities. A real version needs securities counsel, an SEC exemption for each offering, a registered funding portal and a broker-dealer running an alternative trading system, identity checks done by a licensed provider, and verified revenue. Example creators, their price histories and part of their IPO demand are simulated. <a href="legal.html">Terms, privacy and risks</a>.</p>`;
+    <p>This is a prototype with play money. It is not a registered exchange, broker-dealer or funding portal, and nothing here is an offer of securities. A real version needs securities counsel, an SEC exemption for each offering, a registered funding portal and a broker-dealer running an alternative trading system, identity checks done by a licensed provider, and verified revenue. Example creators, their price histories and part of their raise demand are simulated. <a href="legal.html">Terms, privacy and risks</a>.</p>`;
 }
 
 /* ---------- navigation ---------- */
@@ -2300,7 +2238,7 @@ function ssRows() {
     .sort((a, b) => b.ticker.toLowerCase().startsWith(q) - a.ticker.toLowerCase().startsWith(q) || a.ticker.localeCompare(b.ticker));
 }
 function renderSearch() {
-  const rows = ssRows(), tag = { preopen: 'Pre-open', review: 'In review', roadshow: 'IPO' };
+  const rows = ssRows(), tag = { preopen: 'Pre-open', review: 'In review', roadshow: 'Raise' };
   ssAt = Math.max(0, Math.min(ssAt, rows.length - 1));
   $$('#ss-tabs [data-ss]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ss === ssTab)));
   $('#ss-list').innerHTML = rows.map((s, i) => `<div class="ss-row" role="option" data-ss-t="${esc(s.ticker)}" aria-selected="${i === ssAt}"><b class="sym">${esc(s.ticker)}</b><span>${esc(s.name)} <span class="muted">${esc(s.niche || s.platform)}</span></span><span>${tag[s.status] ? `<span class="tag ${s.status === 'roadshow' ? 'blue' : ''}">${tag[s.status]}</span>` : ''}</span><span class="muted">CX${s.sim ? ' · demo' : ''}</span></div>`).join('')
@@ -2384,12 +2322,12 @@ function quickTrade(sd, type, px, qty) {
 }
 $('#b-book').addEventListener('click', e => { const r = e.target.closest('[data-px]'); if (r) quickTrade(r.dataset.sd, 'limit', Number(r.dataset.px)); });
 $('#b-book').addEventListener('keydown', e => { const r = e.target.closest('[data-px]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
-// a position's Close button sells its free shares at market
+// a position's Close button sells its free units at market
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-close-pos]'); if (!b) return;
   e.stopPropagation();
   const t = b.dataset.closePos, s = bySym(t), q = s ? freeShares(s) : 0;
-  if (!q) return toast(`No free ${t} shares to sell: they're all in open sell orders.`, true);
+  if (!q) return toast(`No free ${t} units to sell: they're all in open sell orders.`, true);
   if (t !== sel) select(t);
   quickTrade('sell', 'market', null, q);
 }, true);
@@ -2466,12 +2404,12 @@ function renderSettings() {
   $('#set-others').disabled = meU.devices < 2;
   $('#del-form').hidden = owner;
   $('#del-note').textContent = owner ? 'The exchange operator’s account can’t be deleted.'
-    : 'Sell your shares and cancel open orders and IPO bids first. Your username, email, account details and settings are deleted. Past trades stay in the exchange’s records with no name attached.';
+    : 'Sell your units and cancel open orders and raise bids first. Your username, email, account details and settings are deleted. Past trades stay in the exchange’s records with no name attached.';
 }
 $('#v-settings').addEventListener('change', async e => {
   const el = e.target, cfg = SET[el.id]; if (!cfg) return;
   const v = el.type === 'checkbox' ? el.checked : el.value;
-  if (el.id === 'set-qty' && !(Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 1e6)) return toast('Enter a whole number of shares, 1 or more.', true);
+  if (el.id === 'set-qty' && !(Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 1e6)) return toast('Enter a whole number of units, 1 or more.', true);
   await saveMe(cfg[1](v));
   if (cfg[2]) applyPrefs(true);
 });
@@ -2486,7 +2424,7 @@ $('#dl-json').addEventListener('click', async () => { const d = await run(() => 
 $('#dl-csv').addEventListener('click', async () => {
   const d = await run(() => api('/api/export')); if (!d) return;
   const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const rows = [['date', 'activity', 'ticker', 'kind', 'shares', 'price', 'amount', 'realized'], ...d.activity.map(e => [new Date(e.t).toISOString(), describe(e), e.ticker, e.kind, e.qty, e.price, e.amount, e.realized])];
+  const rows = [['date', 'activity', 'ticker', 'kind', 'units', 'price', 'amount', 'realized'], ...d.activity.map(e => [new Date(e.t).toISOString(), describe(e), e.ticker, e.kind, e.qty, e.price, e.amount, e.realized])];
   download(`cx-${meU.name}-statement.csv`, rows.map(r => r.map(cell).join(',')).join('\n'), 'text/csv');
 });
 $('#del-form').addEventListener('submit', async e => {
@@ -2502,10 +2440,10 @@ function review() {
   const s = bySym(sel), q = Number($('#t-qty').value), p = Number($('#t-price').value), mk = market() && s.status === 'open', pre = s.status === 'preopen';
   const w = pre ? { filled: 0, cost: 0, levels: 0, self: false } : walk(s, side, q, p), rest = q - w.filled, gross = pre ? q * p : w.cost;
   const kv = (k, v, c = '') => `<div><span class="muted">${k}</span><span class="${c}">${v}</span></div>`;
-  return kv('Listing', `${esc(s.ticker)} · ${esc(s.name)}`) + kv('Order', `${side === 'buy' ? 'Buy' : 'Sell'} · ${mk ? 'market' : pre ? 'limit, opening auction' : 'limit'} · ${num(q)} shares`)
+  return kv('Listing', `${esc(s.ticker)} · ${esc(s.name)}`) + kv('Order', `${side === 'buy' ? 'Buy' : 'Sell'} · ${mk ? 'market' : pre ? 'limit, opening auction' : 'limit'} · ${num(q)} units`)
     + kv(mk ? 'Worst price' : 'Limit price', money(p) + (mk ? ' (5% through the last trade)' : ''))
     + (pre ? kv('When it fills', 'In the opening auction, one price for everyone') : kv('Fills now (estimate)', w.filled ? `${num(w.filled)} at ${money(w.cost / w.filled)} avg · ${w.levels} price level${w.levels === 1 ? '' : 's'}` : 'Nothing'))
-    + (!pre && rest > 0 ? kv(mk ? 'Not filled' : 'Rests on the book', mk ? `${num(rest)} shares, cancelled` : `${num(rest)} shares at ${money(p)}`, mk ? 'bad' : '') : '')
+    + (!pre && rest > 0 ? kv(mk ? 'Not filled' : 'Rests on the book', mk ? `${num(rest)} units, cancelled` : `${num(rest)} units at ${money(p)}`, mk ? 'bad' : '') : '')
     + '<hr>' + kv(pre ? 'Order value' : 'Value filled now', money(gross))
     + (side === 'buy' ? kv(pre ? 'Total if it all crosses' : 'Cash out now (estimate)', money(gross)) + (!pre && !mk && rest > 0 ? kv('Held while it rests', money(rest * p)) : '')
       : kv(pre ? 'Cash in if it all crosses' : 'Cash in now (estimate)', money(gross)))
@@ -2539,8 +2477,8 @@ function renderChecklist() {
     ['Pick creators to watch', m.favs.length > 0, 'Tap ☆ next to a creator in the watchlist.', 'data-wl'],
     ['Take the tour', m.tour, '', 'data-tour'],
     ['Make your first trade', m.firsts.trade, 'Click Buy on the chart, or press Shift+B.'],
-    ['Bid in an IPO', m.firsts.bid, 'New creators take bids for a few days before they trade.', 'data-view="ipo"'],
-    ['Get your first dividend', m.firsts.payout, 'Hold shares when a creator files a profitable earnings report.'],
+    ['Bid in a raise', m.firsts.bid, 'New creators take bids for a few days before they trade.', 'data-view="ipo"'],
+    ['Get your first payout', m.firsts.payout, 'Hold units when a creator files a quarterly report.'],
   ] : [];
   const done = items.filter(i => i[1]).length;
   box.hidden = !m || !m.prefs.checklist || done === items.length;
@@ -2611,11 +2549,11 @@ const OB = {
     <label class="choice agree"><input type="checkbox" data-agree${ob.agreed ? ' checked' : ''}><b>${AGREE_TEXT}</b></label>
     <p class="hint" style="margin-top:8px">CX is a preview that runs on play money. It isn’t a registered exchange, broker-dealer or funding portal.</p>`,
   learn: () => `<h2>How CX works</h2><ol class="howto">
-    <li><span><b>Every creator is a company.</b> Their business (sponsors, every platform, merch) is split into shares. The creator keeps most of them and sells the rest in an IPO.</span></li>
-    <li><span><b>Shareholders get dividends every quarter.</b> The creator reports revenue and costs. The share of profit their charter promises (at least ${PAYOUT_MIN * 100}%) is paid out to every share, and the rest stays in the business.</span></li>
-    <li><span><b>Buy at the IPO or trade any time.</b> New creators take bids for a few days, then trade on the order book like a stock. Shares never expire.</span></li>
-    <li><span><b>The dashed line on each chart is the model value:</b> what the profit and the business's cash are worth on paper. The price can sit above or below it.</span></li></ol>
-    <p class="next warn">In a real version you could lose money: profit can turn to losses and dividends can stop. CX runs on play money for now.</p>`,
+    <li><span><b>Creators sell CX Creator Units.</b> Each unit pays a small, set share of the creator's gross income: every platform, plus sponsors and merch. The creator keeps their business.</span></li>
+    <li><span><b>Holders get payouts every quarter.</b> The creator files a quarterly report. The units' share (${PAYOUT_MIN * 100}% to ${PAYOUT_MAX * 100}% of income) is paid out before any costs.</span></li>
+    <li><span><b>Bid in a raise or trade any time.</b> New creators take bids for a few days. Then their units trade on the order book. In the real version, units can't be resold for 12 months.</span></li>
+    <li><span><b>The dashed line on each chart is the model value:</b> a year of payouts at the model's yield. The price can sit above or below it.</span></li></ol>
+    <p class="next warn">In a real version you could lose money: income can drop and payouts can stop. CX runs on play money for now.</p>`,
   verify: () => `<h2>Checking your details</h2><ol class="todo checks">${CHECKS.map((c, i) => `<li class="${i < ob.checked ? 'done' : ''}"><i>${i < ob.checked ? '✓' : '○'}</i><span>${c}</span></li>`).join('')}</ol>
       <p class="hint" style="margin-top:12px">Simulated in this preview. A real exchange would check a photo ID and a selfie with a verification partner here. CX doesn’t collect either.</p>`,
   // the account summary, why they're here, and what to do first, on one screen
@@ -2623,9 +2561,9 @@ const OB = {
     <p class="hint"><b>${money(meU.account.free)}</b> in play money, so nothing here costs real money. Crowdfunding limit: ${limitText(meU.kyc)} (shown, not enforced).</p>
     ${chips('role', 'What brings you here?', [['investor', 'Invest in creators'], ['creator', 'List my channel'], ['browsing', 'Just looking']])}
     ${creator ? `<ol class="howto">
-      <li><span><b>File Form CX-1</b> with 12+ months of revenue and costs, and choose how much of your company to sell, say 25%.</span></li>
+      <li><span><b>File Form CX-1</b> with 12+ months of income, and choose how much of it to sell, say 5%.</span></li>
       <li><span><b>Prove it's you</b> with a short code in your bio and your payout statements.</span></li>
-      <li><span><b>Roadshow, then IPO.</b> Fans bid for a few days. All the money goes into your business, and your shares start trading.</span></li></ol>
+      <li><span><b>Take bids, then the raise.</b> Fans bid for a few days. The money raised goes to you, and your units start trading.</span></li></ol>
       ${research && research.creators.length ? `<div class="fld"><label for="ob-claim">Already in CX Research? Start from your profile (optional)</label><select id="ob-claim"><option value="">No, I'll fill it in myself</option>${[...research.creators].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.id)}"${ob.claim === c.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>` : ''}
       <div class="obnav"><button class="ghost" type="button" data-ob-end="">Look around first</button><button class="go" type="button" data-ob-end="apply">Start my listing</button></div>`
     : `<p class="chips-l">Star creators to watch <span>(optional)</span></p>
@@ -2741,8 +2679,8 @@ const TOUR = [
   ['#chartwrap', 'The chart', 'Scroll to zoom, drag to pan, drag the price scale to stretch it, right-click for more. The dashed line is the model value; Sell and Buy show the best prices right now.'],
   ['#tv-tools', 'Drawing tools', 'Trend lines, Fibonacci, shapes, long and short positions, and measuring. Alt+T draws a trend line, Alt+H a horizontal line.'],
   ['#rbar', 'Panels', 'Your watchlist with the creator’s key numbers, alerts, the object tree and data window, the order book, and the order panel.'],
-  ['#bottom', 'Trading Panel', 'Your balance, positions, open orders and history. Filings hold the creator’s quarterly earnings reports, the ones behind every dividend.'],
-  ['#menu-btn', 'Everything else', 'IPOs, financials, your account statement, the leaderboard, the rules and fees, and your settings.'],
+  ['#bottom', 'Trading Panel', 'Your balance, positions, open orders and history. Filings hold the creator’s quarterly reports, the ones behind every payout.'],
+  ['#menu-btn', 'Everything else', 'Raises, financials, your account statement, the leaderboard, the rules and fees, and your settings.'],
 ].filter(([q]) => document.querySelector(q)); // a stop whose area isn't on this screen size is skipped below
 let tourAt = -1;
 function startTour() { setView('trade'); tourAt = 0; $('#tour').hidden = false; showTour(); }
@@ -2852,24 +2790,21 @@ $('#rs-form').addEventListener('submit', async e => {
 
 /* ---------- forms ---------- */
 const APPLY_DEFAULTS = { sponsors: 100000, youtube: 60000, tiktok: 15000, instagram: 10000, twitch: 0, merch: 40000, other: 5000 };
-const COST_DEFAULTS = { production: 60000, pay: 50000, other: 20000 };
-$('#a-costs').innerHTML = COSTS.map(([k, l, d]) => `<div class="fld"><label for="a-c-${k}" title="${d}">${l} ($)</label><input id="a-c-${k}" class="a-cost" data-k="${k}" type="number" min="0" step="1000" value="${COST_DEFAULTS[k]}"></div>`).join('');
 $('#a-srcs').innerHTML = SOURCES.map(([k, , l]) => `<div class="fld"><label for="a-${k}">${l} ($)</label><input id="a-${k}" class="a-src" data-k="${k}" type="number" min="0" step="1000" value="${APPLY_DEFAULTS[k]}"></div>`).join('');
 $('#r-srcs').innerHTML = SOURCES.map(([k, , l]) => `<div class="fld"><label for="r-${k}">${l} ($)</label><input id="r-${k}" class="r-src" data-k="${k}" type="number" min="0" step="1" inputmode="numeric"></div>`).join('');
-$('#r-costs').innerHTML = COSTS.map(([k, l, d]) => `<div class="fld"><label for="r-c-${k}" title="${d}">${l} ($)</label><input id="r-c-${k}" class="r-cost" data-k="${k}" type="number" min="0" step="1" inputmode="numeric"></div>`).join('');
-$$('.r-src, .r-cost').forEach(el => el.addEventListener('input', updateReport));
+$$('.r-src').forEach(el => el.addEventListener('input', updateReport));
 function applyForm() {
   return { name: $('#a-name').value.trim(), handle: $('#a-handle').value.trim().replace(/^@/, ''), platform: $('#a-platform').value, niche: $('#a-niche').value.trim(),
-    ticker: $('#a-ticker').value.trim().toUpperCase(), sources: readSources('.a-src'), costs: readSources('.a-cost'), months: Number($('#a-months').value),
-    shares: Number($('#a-shares').value), float: Number($('#a-float').value), payout: Number($('#a-payout').value) / 100 };
+    ticker: $('#a-ticker').value.trim().toUpperCase(), sources: readSources('.a-src'), months: Number($('#a-months').value),
+    shares: Number($('#a-shares').value), payout: Number($('#a-payout').value) / 100 };
 }
 function applyPreview() {
   const f = applyForm(), p = listingProblems(f);
-  if (!(total(f.sources) > 0 && f.shares > 0 && f.float > 0)) { $('#a-preview').textContent = ''; return; }
+  if (!(total(f.sources) > 0 && f.shares > 0 && f.payout > 0)) { $('#a-preview').textContent = ''; return; }
   const d = newListing({ ...f, ticker: 'NEW' }, 'x', 0), lo = modelValue(d);
   d.verified = SOURCES.map(([k]) => k);
   const hi = modelValue(d);
-  $('#a-preview').innerHTML = `Profit ${money(total(f.sources) - total(f.costs))} a year. Expected price range: about <b>${money(lo * 0.9)}–${money(hi * 1.1)}</b> a share, so the IPO would raise about <b>${big(f.float * (lo + hi) / 2)}</b> for your business. You keep ${pct(1 - f.float / f.shares, false)} of the company. ` + (p.length ? `<span class="down">${p.join(' ')}</span>` : '<span class="up">Meets the listing standards.</span>');
+  $('#a-preview').innerHTML = `At this income, holders would get about ${money(total(f.sources) * f.payout / 4)} a quarter. Expected price range: about <b>${money(lo * 0.9)}–${money(hi * 1.1)}</b> a unit, so the raise would bring in about <b>${big(f.shares * (lo + hi) / 2)}</b>. ` + (p.length ? `<span class="down">${p.join(' ')}</span>` : '<span class="up">Meets the listing standards.</span>');
 }
 $('#apply').addEventListener('input', applyPreview);
 applyPreview();
@@ -2904,15 +2839,15 @@ document.addEventListener('click', async e => {
     cancel: async () => { // it may have filled since the table was drawn: check first, so "cancelled" is never said about a fill
       await refresh().catch(() => {});
       if (!(bySym(t) || { orders: [] }).orders.some(o => o.id === b.dataset.id)) return toast('Nothing to cancel: that order already filled or is gone. See History.');
-      return run(() => api('/api/cancel', { ticker: t, id: b.dataset.id, rid: rid() }), 'Cancelled. The unfilled shares are off the book.');
+      return run(() => api('/api/cancel', { ticker: t, id: b.dataset.id, rid: rid() }), 'Cancelled. The unfilled units are off the book.');
     },
     'cancel-ioi': () => run(() => api('/api/cancel-ioi', { ticker: t, id: b.dataset.id, rid: rid() }), 'Bid cancelled.'),
     modify: () => openModify(t, b.dataset.id),
     verify: () => run(() => api('/api/verify', { ticker: t, q: Number(b.dataset.q), key: b.dataset.k }), `${label(b.dataset.k)} verified for ${t}.`),
     'confirm-id': () => run(() => api('/api/confirm-id', { ticker: t }), `${t}: identity confirmed.`),
-    approve: () => run(() => api('/api/approve', { ticker: t, days: Number($('#desk-days').value) || 3 }), `${t} approved. Its roadshow is taking bids.`).then(() => { ipoSel = t; }),
+    approve: () => run(() => api('/api/approve', { ticker: t, days: Number($('#desk-days').value) || 3 }), `${t} approved. Its raise is taking bids.`).then(() => { ipoSel = t; }),
     reject: () => run(() => api('/api/reject', { ticker: t, reason: $('#desk-reason').value.trim() }), `${t} rejected.`),
-    price: () => run(() => api('/api/price', { ticker: t }), r => r && r.price ? `${t} priced at ${money(r.price)}. ${num(r.sold)} shares allocated.` : `${t} withdrawn: not enough demand.`),
+    price: () => run(() => api('/api/price', { ticker: t }), r => r && r.price ? `${t} priced at ${money(r.price)} a unit. ${num(r.sold)} units allocated.` : `${t} raise called off: not enough demand.`),
     'open-trading': () => run(() => api('/api/open', { ticker: t }), `${t} is trading.`).then(() => select(t)),
   };
   await calls[act]?.();
@@ -2963,7 +2898,7 @@ $('#report').addEventListener('submit', async e => {
   e.preventDefault();
   if (!$$('.r-src').some(el => el.value !== '')) return toast('Enter this quarter’s revenue by source.', true);
   $('#r-go').disabled = true;
-  const r = await run(() => api('/api/report', { ticker: sel, sources: readSources('.r-src'), costs: readSources('.r-cost'), note: $('#r-note').value.trim(), rid: rid() }), paid => `Earnings filed. ${money(paid)} in dividends paid to ${sel} shareholders.`);
+  const r = await run(() => api('/api/report', { ticker: sel, sources: readSources('.r-src'), note: $('#r-note').value.trim(), rid: rid() }), paid => `Report filed. ${money(paid)} paid to ${sel} unit holders.`);
   if (r !== undefined) { $('#r-note').value = ''; prefillReport(); }
   $('#r-go').disabled = false;
 });
@@ -2975,9 +2910,9 @@ $('#event').addEventListener('submit', async e => {
 $('#close').addEventListener('submit', async e => {
   e.preventDefault();
   const reason = $('#c-reason').value.trim();
-  if (reason.length < 3) return toast('Say why the company is closing.', true);
-  if (!$('#c-ok').checked) return toast('Tick the box to confirm. Closing can’t be undone.', true);
-  const r = await run(() => api('/api/close', { ticker: sel, reason, rid: rid() }), paid => `${sel} closed. ${money(paid)} paid out to shareholders.`);
+  if (reason.length < 3) return toast('Say why you’re stopping.', true);
+  if (!$('#c-ok').checked) return toast('Tick the box to confirm. This can’t be undone.', true);
+  const r = await run(() => api('/api/close', { ticker: sel, reason, rid: rid() }), paid => `${sel} bought back. ${money(paid)} paid to unit holders. Trading has ended.`);
   if (r !== undefined) { $('#c-reason').value = ''; $('#c-ok').checked = false; }
 });
 $('#buyback').addEventListener('submit', async e => {
@@ -2986,11 +2921,11 @@ $('#buyback').addEventListener('submit', async e => {
   const p = E.buybackPrice(s, Date.now()), n = s.shares - s.creatorShares, all = r2(p * n), cash = Math.min(Math.max(0, s.cash || 0), all);
   const kv = (k, v) => `<div><span class="muted">${k}</span><span>${v}</span></div>`;
   $('#cf-skip').parentElement.hidden = true; // no "don't ask again" for this one
-  const ok = await ask(`Buy back every ${s.ticker} share?`, kv('Price a share', `<b>${money(p)}</b>`) + kv('Shares held by others', num(n)) + kv('Total', `<b>${money(all)}</b>`)
-    + kv('From the business’s cash', money(cash)) + kv('From the creator’s account', money(all - cash))
-    + `<p class="hint">The ${E.BUYBACK_DAYS}-day average trade price plus ${E.BUYBACK_PREMIUM * 100}%. Holders must sell. Trading ends for good. Demo: if the creator’s free play money doesn’t cover their part, the demo adds the rest as play money.</p>`, 'Buy back all shares', true);
+  const ok = await ask(`Buy back every ${s.ticker} unit?`, kv('Price a unit', `<b>${money(p)}</b>`) + kv('Units held by others', num(n)) + kv('Total', `<b>${money(all)}</b>`)
+    + kv('From the money raised', money(cash)) + kv('From the creator’s account', money(all - cash))
+    + `<p class="hint">The ${E.BUYBACK_DAYS}-day average trade price plus ${E.BUYBACK_PREMIUM * 100}%, never below the raise price. Holders must sell. Trading ends for good. Demo: if the creator’s free play money doesn’t cover their part, the demo adds the rest as play money.</p>`, 'Buy back all units', true);
   $('#cf-skip').parentElement.hidden = false;
-  if (ok) await run(() => api('/api/buyback', { ticker: s.ticker, rid: rid() }), paid => `${s.ticker} bought back. ${money(paid)} paid to shareholders.`);
+  if (ok) await run(() => api('/api/buyback', { ticker: s.ticker, rid: rid() }), paid => `${s.ticker} bought back. ${money(paid)} paid to unit holders.`);
 });
 $('#halt').addEventListener('submit', async e => {
   e.preventDefault();

@@ -3,7 +3,7 @@
 // server.js and every exchange action runs through engine.js, one at a time. Everything is kept in this browser's
 // localStorage; nothing is sent anywhere, except waitlist sign-ups, which also go to CX HQ. Copied into the demo by tools/build-demo.mjs.
 (() => {
-  const KEY = 'cx-demo-v2', BASE = new URL('.', document.currentScript.src);
+  const KEY = 'cx-demo-v3', BASE = new URL('.', document.currentScript.src);
   const realFetch = window.fetch.bind(window), RealES = window.EventSource;
   let E, db, version = 1, resetting = false;
   const streams = new Set();
@@ -60,7 +60,7 @@
       catch (e) { console.warn('CX demo: could not file for ' + t, e); }
     }
   }
-  function haltLateFilers() { // and two missed reports in a row: the creator must buy back every share
+  function haltLateFilers() { // and two missed reports in a row: the creator must buy back every unit
     fileForExamples();
     for (const t in db.stocks) {
       const f = E.filingStatus(db.stocks[t], Date.now()) || {};
@@ -97,7 +97,7 @@
   }
   const simLoop = () => setTimeout(() => { try { simTrade(); } catch (e) { console.warn('CX demo: simulated trade skipped.', e); } simLoop(); }, 5000 + Math.random() * 10000);
 
-  // An approved IPO gets simulated outside demand, as in the seed (the house takes 20%, investors bid the rest), so it can price
+  // An approved raise gets simulated outside demand, as in the seed (the house takes 20%, investors bid the rest), so it can price
   // instead of being withdrawn for lack of bids: the demo has one visitor with $10,000.
   function outsideBids(s, now) {
     const [lo, hi] = s.range, f = s.float;
@@ -168,8 +168,8 @@
       problems: isOwner ? E.integrity(s) : undefined,
     };
   }
-  // The demo has one person, so the leaderboard adds four bots, each holding example creators bought at their IPO prices.
-  const BOTS = { bot_index: { MARA: 1500, THEO: 1500, JUNI: 1500, COOK: 1500, KENJ: 1500, ROSA: 1500 }, bot_dividends: { COOK: 4500, ROSA: 3500 }, bot_momentum: { JUNI: 6000, MARA: 3000 }, bot_contrarian: { KENJ: 5000, THEO: 4000 } };
+  // The demo has one person, so the leaderboard adds four bots, each holding example creators bought at their raise prices.
+  const BOTS = { bot_index: { MARA: 1500, THEO: 1500, JUNI: 1500, COOK: 1500, KENJ: 1500, ROSA: 1500 }, bot_payouts: { COOK: 4500, ROSA: 3500 }, bot_momentum: { JUNI: 6000, MARA: 3000 }, bot_contrarian: { KENJ: 5000, THEO: 4000 } };
   const botWorth = plan => E.r2(Object.entries(plan).reduce((w, [t, usd]) => { const s = db.stocks[t]; return s && s.ipoPrice && s.status === 'open' ? w + Math.floor(usd / s.ipoPrice) * (s.last - s.ipoPrice) : w; }, E.START_CASH));
   function state(u) {
     const all = Object.values(db.stocks), me = u ? u.id : null;
@@ -198,7 +198,7 @@
     for (const [k] of keys) { const n = Number((v || {})[k] || 0); if (!(n >= 0) || n > 1e10) fail(400, 'Enter each amount in dollars, 0 or more.'); out[k] = Math.round(n); }
     return out;
   }
-  const sourcesOf = v => amounts(v, E.SOURCES), costsOf = v => amounts(v, E.COSTS);
+  const sourcesOf = v => amounts(v, E.SOURCES);
   const newId = p => p + Date.now().toString(36) + hex(3);
   function idemOf(u, body, route, fields) {
     if (body.rid === undefined) return null;
@@ -206,6 +206,14 @@
     return { key: u.id + ':' + body.rid, h: JSON.stringify([route, ...fields.map(k => body[k])]) };
   }
   const NO_SERVER = 'That needs the CX server, so it isn’t part of this demo.';
+  // After a buyback, a creator's play money that went below zero is topped up: the server refuses a voluntary buyback the
+  // creator can't pay for, but a demo visitor's $10,000 can't cover a real-size one, so the demo adds what's short and says so.
+  function topUp(x, now) {
+    const free = x.creatorId ? E.account(Object.values(db.stocks).map(y => y.ticker === x.ticker ? x : y), x.creatorId).free : 0;
+    if (free >= -0.005) return;
+    x.flows[x.creatorId] = E.r2((x.flows[x.creatorId] || 0) - free);
+    (x.pending ||= []).push({ ticker: x.ticker, uid: x.creatorId, kind: 'topup', qty: 0, price: 0, amount: E.r2(-free), t: now });
+  }
 
   /* ---------- API (same routes as server.js) ---------- */
   const routes = {
@@ -368,9 +376,9 @@
       const all = Object.values(db.stocks), { salt, hash, code, reset, ...profile } = u;
       return {
         exported: new Date().toISOString(), profile, account: E.account(all, u.id),
-        positions: all.filter(s => s.holders[u.id]).map(s => ({ ticker: s.ticker, shares: s.holders[u.id], cost: s.basis[u.id] || 0, payouts: (s.divs || {})[u.id] || 0 })),
+        positions: all.filter(s => s.holders[u.id]).map(s => ({ ticker: s.ticker, units: s.holders[u.id], cost: s.basis[u.id] || 0, payouts: (s.divs || {})[u.id] || 0 })),
         openOrders: all.flatMap(s => s.orders.filter(o => o.uid === u.id).map(o => ({ ticker: s.ticker, ...o }))),
-        ipoBids: all.flatMap(s => (s.iois || []).filter(b => b.uid === u.id).map(b => ({ ticker: s.ticker, ...b }))),
+        raiseBids: all.flatMap(s => (s.iois || []).filter(b => b.uid === u.id).map(b => ({ ticker: s.ticker, ...b }))),
         activity: db.ledger.filter(e => e.uid === u.id),
         alerts: db.alerts.filter(a => a.uid === u.id),
       };
@@ -379,10 +387,10 @@
       signedIn(u);
       if (!(await pwOk(u, body.password))) fail(400, 'Your password isn’t right.');
       const all = Object.values(db.stocks);
-      if (all.some(s => s.holders[u.id])) fail(400, 'Sell your shares first. Accounts holding shares can’t be deleted.');
-      if (all.some(s => s.orders.some(o => o.uid === u.id) || (s.iois || []).some(b => b.uid === u.id))) fail(400, 'Cancel your open orders and IPO bids first.');
+      if (all.some(s => s.holders[u.id])) fail(400, 'Sell your units first. Accounts holding units can’t be deleted.');
+      if (all.some(s => s.orders.some(o => o.uid === u.id) || (s.iois || []).some(b => b.uid === u.id))) fail(400, 'Cancel your open orders and raise bids first.');
       const mine = all.filter(s => s.creatorId === u.id); // demo: no exchange to withdraw a filing, so it goes with the account
-      if (mine.some(s => s.status === 'open')) fail(400, 'Close your listed company first, from Creator tools under its chart.');
+      if (mine.some(s => s.status === 'open')) fail(400, 'End your listing first, from Creator tools under its chart.');
       mine.forEach(s => { delete db.stocks[s.ticker]; delete db.execs[s.ticker]; });
       delete db.users[u.id]; db.uid = null;
       db.alerts = db.alerts.filter(a => a.uid !== u.id);
@@ -399,7 +407,7 @@
       const idem = idemOf(u, body, 'order', ['ticker', 'side', 'qty', 'price', 'market']);
       try {
         return act(t, s => {
-          const o = { id: newId('o'), uid: u.id, side, qty: int(body.qty, 'shares'), price: body.market ? E.marketLimit(s, side) : price(body.price), t: Date.now() };
+          const o = { id: newId('o'), uid: u.id, side, qty: int(body.qty, 'units'), price: body.market ? E.marketLimit(s, side) : price(body.price), t: Date.now() };
           if (body.market) o.ioc = true;
           E.checkOrder(Object.values(db.stocks), s, o);
           return E.placeOrder(s, o);
@@ -414,7 +422,7 @@
       return act(tickerOf(body.ticker), s => {
         const o = s.orders.find(x => x.id === body.id && x.uid === u.id);
         if (!o) fail(404, 'That order is no longer open.');
-        const p = body.price === undefined ? o.price : price(body.price), q = body.qty === undefined ? o.qty : int(body.qty, 'shares'), done = (o.q0 || o.qty) - o.qty;
+        const p = body.price === undefined ? o.price : price(body.price), q = body.qty === undefined ? o.qty : int(body.qty, 'units'), done = (o.q0 || o.qty) - o.qty;
         if (p === o.price && q === o.qty) fail(400, 'Nothing changed: that’s already the order’s price and size.');
         if (p === o.price && q < o.qty) { E.reduceOrder(s, o, q, Date.now()); return { filled: 0, cost: 0, resting: q, cancelled: 0 }; }
         E.cancelOrder(s, u.id, o.id, 'modified', Date.now());
@@ -429,7 +437,7 @@
     'POST /api/ioi': ({ u, body }) => {
       ready(u);
       return act(tickerOf(body.ticker), s => {
-        const b = { id: newId('b'), uid: u.id, qty: int(body.qty, 'shares'), price: price(body.price), t: Date.now() };
+        const b = { id: newId('b'), uid: u.id, qty: int(body.qty, 'units'), price: price(body.price), t: Date.now() };
         E.checkIOI(Object.values(db.stocks), s, b);
         s.iois.push(b);
       }, idemOf(u, body, 'ioi', ['ticker', 'qty', 'price']));
@@ -473,14 +481,14 @@
       if (!/^[A-Za-z0-9._]{2,30}$/.test(handle)) fail(400, 'Enter a handle using letters, numbers, dots or underscores.');
       if (!body.permission) fail(400, 'Confirm you are the creator or have their permission.');
       const f = { ticker: t, name: text(body.name, 40, 'the creator’s name'), handle, platform: String(body.platform || 'Other').slice(0, 20), niche: String(body.niche || '').slice(0, 30),
-        sources: sourcesOf(body.sources), costs: costsOf(body.costs), months: Number(body.months), shares: Number(body.shares), float: Number(body.float),
+        sources: sourcesOf(body.sources), months: Number(body.months), shares: Number(body.shares), // shares = the number of units, all sold in the raise
         payout: Math.round(Number(body.payout) * 100) / 100, idCode: 'CX-' + hex(3).toUpperCase() };
       const p = E.listingProblems(f);
       if (p.length) fail(400, p[0]);
       db.stocks[t] = E.newListing(f, u.id, Date.now());
       return act(t, () => ({ ticker: t, idCode: f.idCode }));
     },
-    // demo only: with no operator here, the visitor stands in for the exchange and moves an IPO one stage on
+    // demo only: with no operator here, the visitor stands in for the exchange and moves a raise one stage on
     'POST /api/demo/advance': ({ body }) => act(tickerOf(body.ticker), s => {
       const now = Date.now(), t = s.ticker;
       if (s.status === 'review') {
@@ -490,25 +498,25 @@
         return { msg: `${t} approved. Bids are open from ${E.money(s.range[0])} to ${E.money(s.range[1])}.` };
       }
       if (s.status === 'roadshow') {
-        if (!s.iois.some(b => b.uid === E.HOUSE)) s.iois.push({ id: 'dh', uid: E.HOUSE, qty: Math.round(s.float * 0.2), price: s.range[1], t: now }); // the market maker needs shares to sell once trading opens
-        const r = E.priceIPO(s, now); return { msg: r ? `${t} priced at ${E.money(r.price)}. ${r.sold.toLocaleString('en-US')} shares allocated.` : `${t} withdrawn: not enough demand.` }; }
+        if (!s.iois.some(b => b.uid === E.HOUSE)) s.iois.push({ id: 'dh', uid: E.HOUSE, qty: Math.round(s.float * 0.2), price: s.range[1], t: now }); // the market maker needs units to sell once trading opens
+        const r = E.priceIPO(s, now); return { msg: r ? `${t} priced at ${E.money(r.price)} a unit. ${r.sold.toLocaleString('en-US')} units allocated.` : `${t} raise called off: not enough demand.` }; }
       if (s.status === 'preopen') { E.openTrading(s, now); s.sim = true; return { msg: `${t} is trading.`, open: true }; }
-      if (s.status === 'open' && !s.creatorId) { E.fileAsBefore(s, now); const q = s.quarters[s.quarters.length - 1]; return { msg: `${t} filed Q${s.quarters.length}: ${E.money(q.profit)} profit, a ${E.money(q.per)} dividend a share.` }; }
-      if (s.status === 'open') { // a creator's own listing: months pass with no report (its last report, or the open, moves back), and the charter's rules apply
+      if (s.status === 'open' && !s.creatorId) { E.fileAsBefore(s, now); const q = s.quarters[s.quarters.length - 1]; return { msg: `${t} filed Q${s.quarters.length}: ${E.money(q.revenue)} income, a ${E.money(q.per)} payout a unit.` }; }
+      if (s.status === 'open') { // a creator's own listing: months pass with no report (its last report, or the open, moves back), and the filing rules apply
         const late = E.filingStatus(s, now).delinquent, days = late ? E.MISSED_REPORTS * E.FILING_DAYS + 1 : E.FILING_DAYS + E.GRACE_DAYS + 1, q = s.quarters[s.quarters.length - 1];
         if (q) q.t = now - days * E.DAY; else s.opened = now - days * E.DAY;
         if (!late) { E.haltIfLate(s, now); return { msg: `${t}: ${days} days with no report. The CX-Q is ${days - E.FILING_DAYS} days late, so trading is halted until it’s filed.` }; }
-        E.buyBackIfMissed(s, now); return { msg: `${t}: a second report missed, so the creator had to buy back every share at ${E.money(s.closePer)}. Shareholders were paid.` };
+        E.buyBackIfMissed(s, now); return { msg: `${t}: a second report missed, so the creator had to buy back every unit at ${E.money(s.closePer)}. Holders were paid.` };
       }
-      fail(400, `${t} has no IPO step left to skip.`);
+      fail(400, `${t} has no raise step left to skip.`);
     }),
     'POST /api/report': ({ u, body }) => {
       signedIn(u);
       return act(tickerOf(body.ticker), s => {
         if (s.creatorId ? s.creatorId !== u.id : !u.owner) fail(403, 'Only the creator can file reports for this listing.');
         const src = sourcesOf(body.sources);
-        return E.reportQuarter(s, src, costsOf(body.costs), s.creatorId ? [] : E.PLATFORMS.filter(k => src[k] > 0), String(body.note || '').slice(0, 500), Date.now());
-      }, idemOf(u, body, 'report', ['ticker', 'sources', 'costs', 'note']));
+        return E.reportQuarter(s, src, s.creatorId ? [] : E.PLATFORMS.filter(k => src[k] > 0), String(body.note || '').slice(0, 500), Date.now());
+      }, idemOf(u, body, 'report', ['ticker', 'sources', 'note']));
     },
     'POST /api/event': ({ u, body }) => {
       signedIn(u);
@@ -531,26 +539,18 @@
     'POST /api/reject': ({ u, body }) => { owner(u); return act(tickerOf(body.ticker), s => E.reject(s, String(body.reason || 'Does not meet the listing standards').slice(0, 120), Date.now())); },
     'POST /api/price': ({ u, body }) => { owner(u); return act(tickerOf(body.ticker), s => E.priceIPO(s, Date.now())); },
     'POST /api/open': ({ u, body }) => { owner(u); return act(tickerOf(body.ticker), s => E.openTrading(s, Date.now())); },
-    'POST /api/close': ({ u, body }) => {
+    'POST /api/close': ({ u, body }) => { // the creator quits: that forces the buyback, blackout or not
       signedIn(u);
       const t = tickerOf(body.ticker), s = db.stocks[t];
-      if (s && !(u.owner || s.creatorId === u.id)) fail(403, 'Only the creator or the exchange can close a company.');
-      const reason = text(body.reason, 120, 'why the company is closing');
-      return act(t, x => E.closeCompany(x, reason, Date.now()), idemOf(u, body, 'close', ['ticker', 'reason']));
+      if (s && !(u.owner || s.creatorId === u.id)) fail(403, 'Only the creator or the exchange can end a listing.');
+      const reason = text(body.reason, 120, 'why the creator is stopping');
+      return act(t, x => { const paid = E.buyBack(x, x.creatorId, 'the creator quit (' + reason + ')', Date.now(), true); topUp(x, Date.now()); return paid; }, idemOf(u, body, 'close', ['ticker', 'reason']));
     },
     'POST /api/buyback': ({ u, body }) => {
       signedIn(u);
       const t = tickerOf(body.ticker), s = db.stocks[t];
-      if (s && !(u.owner || s.creatorId === u.id)) fail(403, 'Only the creator or the exchange can buy back a company’s shares.');
-      return act(t, x => {
-        const now = Date.now(), paid = E.buyBack(x, x.creatorId, 'the creator used the charter’s buyback right', now);
-        const free = x.creatorId ? E.account(Object.values(db.stocks).map(y => y.ticker === t ? x : y), x.creatorId).free : 0;
-        if (free < -0.005) { // the server refuses here; a demo visitor's $10,000 can't cover a real-size buyback, so the demo adds the play money that's short
-          x.flows[x.creatorId] = E.r2((x.flows[x.creatorId] || 0) - free);
-          (x.pending ||= []).push({ ticker: t, uid: x.creatorId, kind: 'topup', qty: 0, price: 0, amount: E.r2(-free), t: now });
-        }
-        return paid;
-      }, idemOf(u, body, 'buyback', ['ticker']));
+      if (s && !(u.owner || s.creatorId === u.id)) fail(403, 'Only the creator or the exchange can buy back a listing’s units.');
+      return act(t, x => { const paid = E.buyBack(x, x.creatorId, 'the creator used the buyback right', Date.now()); topUp(x, Date.now()); return paid; }, idemOf(u, body, 'buyback', ['ticker']));
     },
     'POST /api/halt': ({ u, body }) => { owner(u); return act(tickerOf(body.ticker), s => E.setHalt(s, body.reason ? String(body.reason).slice(0, 120) : null, Date.now())); },
   };
@@ -558,7 +558,7 @@
   /* ---------- start: load this browser's market, or make the example one ---------- */
   const started = (async () => {
     E = await import(new URL('engine.js', BASE));
-    try { localStorage.removeItem('cx-demo-v1'); db = load(localStorage.getItem(KEY)); } catch { db = null; } // v1 was saved with the old fees: start fresh
+    try { localStorage.removeItem('cx-demo-v1'); localStorage.removeItem('cx-demo-v2'); db = load(localStorage.getItem(KEY)); } catch { db = null; } // v1 had the old fees, v2 the old company model: start fresh
     if (!db) {
       const m = (await import(new URL('demo-seed.js', BASE))).makeMarket();
       db = { v: 1, stocks: m.stocks, execs: m.execs, users: {}, uid: null, ledger: [], alerts: [], waitlist: [] };
@@ -566,7 +566,7 @@
     }
     for (const [t, s] of Object.entries(db.stocks)) if (!s.daily) for (const x of db.execs[t] || []) E.tally(s, x.t, x.q, E.r2(x.q * x.p)); // trading by day for the buyback price, as on the server
     fileForExamples(); catchUp(); // a returning visitor: reports filed on time, then the trading since the last visit
-    haltLateFilers(); setInterval(haltLateFilers, 3600e3); // the charter's late-filing rule, as on the server
+    haltLateFilers(); setInterval(haltLateFilers, 3600e3); // the late-filing rule, as on the server
     simLoop();
   })();
 

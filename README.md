@@ -1,6 +1,6 @@
 # CX demo
 
-A demo of Creator Exchange (CX), a play-money stock exchange where every creator is a company. Fans buy shares at the IPO, trade them on an order book and get part of the profit every quarter.
+A play-money demo of Creator Exchange (CX) and CX Creator Units. A creator sells fans a small, set share of their income. Fans bid for units in a raise, trade them on an order book and get their share of the creator's income every quarter.
 
 Try it: https://creatorexchange.trade/
 
