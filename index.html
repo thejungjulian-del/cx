@@ -520,6 +520,14 @@ html.intro-lock .front *{animation-play-state:paused}
 .rows .st{color:var(--muted);font-size:13.5px} .rows .st.on{color:var(--ink)}
 
 
+/* Dec 10 c: cleaner lines. One hairline above each item, no vertical dividers, no doubled lines */
+.cards3{gap:0 48px;border-block:0}
+.cards3 .card:nth-child(n){border:0;border-top:1px solid var(--line-2);padding:28px 0 36px}
+.stats{gap:0 40px}
+.stats>div:nth-child(n){border:0;padding:34px 0}
+.live{border-top:0;padding-top:0}
+@media (max-width:1023px){.stats{gap:0 28px}.stats>div:nth-child(n){padding:24px 0}}
+
 /* side tracker: a numbered stop per section on a thin line; the section on screen is a gold dot; the line fills gold as you scroll */
 .trk{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;align-items:flex-end}
 .trk::before,.trk::after{content:"";position:absolute;right:5px;top:15px;bottom:15px;width:1px;background:var(--line-2)}
@@ -563,6 +571,37 @@ html.intro-lock .front *{animation-play-state:paused}
   .ticker a{padding:12px 20px}
   .front .eyebrow{letter-spacing:.08em}
   .ticker .tk-btn{padding:0 16px} .tk-btn .lg{display:none}
+}
+
+/* Dec 10 d: ONE LAYOUT SYSTEM for the whole page.
+   Frame: 1240px wide, 12 columns, one gutter (32px; 24px under 1024px). Spacing scale: 8 16 24 32 48 64 96 128.
+   Every section has the same space above and below (128 / 96 / 72px); a section heading sits 56px above its content.
+   Two-part sections (hero, index, for creators, FAQ, waitlist): words on columns 1-6 (hero) or 1-5, content always starts on column 7.
+   Rows of three (how it works, rules): 4 columns each. The numbers row: 3 columns each. Footer: logo on 1-6, link columns from 7. */
+:root{--gut:32px;--sec:128px}
+@media (max-width:1023px){:root{--gut:24px;--sec:96px}}
+@media (max-width:640px){:root{--sec:72px}}
+#index>.wrap,#creators>.wrap,#faq>.wrap,#join>.wrap{max-width:1240px}
+#how>.wrap,#index>.wrap,#creators>.wrap,#rules>.wrap,#faq>.wrap,#join>.wrap{padding-block:var(--sec)}
+#how .pl,#rules .pl{margin-bottom:56px}
+.cta-row{margin-top:56px}
+.cards3{column-gap:var(--gut)}
+.statsec>.wrap{padding-block:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0} /* the seed field's edge above and the section line below close the cells */
+.stats>div:nth-child(n){padding:48px 32px;border:0;border-left:1px solid var(--line);grid-column:auto}
+.stats>div:nth-child(4n+1){border-left:0;padding-left:0}
+.live{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding:0}
+.live .upd{color:var(--faint)} .live .upd b{font-weight:500;color:var(--muted)}
+@media (max-width:1023px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div:nth-child(n){padding:22px 20px 20px}.stats>div:nth-child(odd){border-left:0;padding-left:0}.stats>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (min-width:1024px){
+  .front>.wrap{padding-block:clamp(64px,12svh,128px);row-gap:16px}
+  .stats dd{margin-bottom:16px}
+  #index>.wrap,#creators>.wrap,#faq>.wrap,#join>.wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+  #index>.wrap>.pl,#creators>.wrap>.pl,#faq>.wrap>.pl,#join>.wrap>.pl{grid-column:1/span 5}
+  #index>.wrap>.pc,#creators>.wrap>.pc,#faq>.wrap>.pc,#join>.wrap>.pc{grid-column:7/-1}
+  footer .cols{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+  footer .cols>div:nth-child(1){grid-column:1/span 6} footer .cols>div:nth-child(2){grid-column:7/span 2}
+  footer .cols>div:nth-child(3){grid-column:9/span 2} footer .cols>div:nth-child(4){grid-column:11/span 2}
 }
 </style>
 </head>
@@ -786,13 +825,11 @@ html.intro-lock .front *{animation-play-state:paused}
 <div class="band" aria-hidden="true"><canvas id="field"></canvas></div>
 <section class="statsec" aria-label="The market right now"><div class="wrap">
   <dl class="stats">
-    <div><dt>Creators listed<small>From 2M to 771.3M followers</small></dt><dd id="st-n">85</dd></div>
-    <div><dt>Platforms<small>YouTube, TikTok, Twitch, Instagram</small></dt><dd>4</dd></div>
-    <div><dt>Total real index<small>Every creator's index, added up</small></dt><dd id="st-total">CX$37,595</dd></div>
-    <div><dt>Next hype fee<small id="st-fee-in">On the hour, every hour</small></dt><dd id="st-fee">Hourly</dd></div>
-    <div><dt>Data updated<small id="st-upd-t">12:08 UTC · collected nightly</small></dt><dd id="st-upd">Dec 10</dd></div>
+    <div><dt>Creators listed</dt><dd id="st-n">85</dd></div>
+    <div><dt>Platforms</dt><dd>4</dd></div>
+    <div><dt>Total real index</dt><dd id="st-total">CX$37,595</dd></div>
+    <div><dt>Next hype fee</dt><dd id="st-fee">Hourly</dd></div>
   </dl>
-  <p class="live" id="live"><i aria-hidden="true"></i><span>Market snapshot · Dec 10, 2026</span></p>
 </div></section>
 
 <section class="plate stack" id="how"><div class="wrap">
@@ -941,21 +978,18 @@ const fmt = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, 
 const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 let feeAt = 0;
 const feeTick = () => { const now = Date.now(), t = feeAt > now ? feeAt : Math.ceil(now / 36e5) * 36e5; // the fee runs on the hour
-  $('#st-fee').textContent = clock(t); $('#st-fee-in').textContent = `In ${Math.max(1, Math.round((t - now) / 6e4))} min · every hour`; };
+  $('#st-fee').textContent = clock(t); };
 feeTick(); setInterval(feeTick, 30e3);
 fetch('https://app.creatorexchange.trade/api/state').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(s => {
   const cs = s.creators || []; if (!cs.length) return;
   feeAt = s.nextFee || 0; feeTick();
   $('#st-n').textContent = cs.length;
   $('#st-total').textContent = 'CX$' + fmt(cs.reduce((a, c) => a + c.index, 0));
-  const at = new Date(s.asOf);
-  if (!isNaN(at)) { $('#st-upd').textContent = at.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); $('#st-upd-t').textContent = clock(at) + ' your time · collected nightly'; }
   for (const c of cs) for (const el of document.querySelectorAll(`.ticker [data-id="${CSS.escape(c.id)}"]`)) {
     const k = c.open ? c.price / c.open - 1 : 0, ch = el.querySelector('.ch'), flat = Math.abs(k) < 5e-5;
     el.querySelector('.ix').textContent = 'CX$' + fmt(c.index, 2);
     ch.className = 'ch' + (flat ? '' : k > 0 ? ' up' : ' down'); ch.textContent = flat ? '—' : (k > 0 ? '+' : '−') + fmt(Math.abs(k) * 100, 2) + '%';
   }
-  $('#live').classList.add('on'); $('#live span').textContent = 'Live from the CX market';
 }).catch(() => {});
 
 /* the ticker drifts at about 30px a second, whatever its length */
