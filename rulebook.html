@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index rulebook · CX</title>
+<meta name="description" content="How CX builds each creator's real index: the four parts, the weights, where every number comes from and how the index is allowed to change.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%221.01%200.45%2022.46%2022.46%22%3E%3Cstyle%3Epath%7Bfill%3A%23262624%7D%40media%20%28prefers-color-scheme%3Adark%29%7Bpath%7Bfill%3A%23FAF9F5%7D%7D%3C/style%3E%3Cpath%20d%3D%22M10.95%2011.34a0.33%200.33%200%201%200%200.66%200a0.33%200.33%200%201%200%20-0.66%200M11.81%2013.68a0.34%200.34%200%201%200%200.68%200a0.34%200.34%200%201%200%20-0.68%200M12.97%2010.27a0.35%200.35%200%201%200%200.70%200a0.35%200.35%200%201%200%20-0.70%200M9.10%2012.45a0.36%200.36%200%201%200%200.72%200a0.36%200.36%200%201%200%20-0.72%200M14.09%2013.57a0.37%200.37%200%201%200%200.75%200a0.37%200.37%200%201%200%20-0.75%200M10.78%208.89a0.38%200.38%200%201%200%200.77%200a0.38%200.38%200%201%200%20-0.77%200M9.99%2015.11a0.39%200.39%200%201%200%200.79%200a0.39%200.39%200%201%200%20-0.79%200M15.13%2010.71a0.40%200.40%200%201%200%200.81%200a0.40%200.40%200%201%200%20-0.81%200M7.88%2010.47a0.41%200.41%200%201%200%200.83%200a0.41%200.41%200%201%200%20-0.83%200M13.37%2015.84a0.43%200.43%200%201%200%200.85%200a0.43%200.43%200%201%200%20-0.85%200M12.90%207.75a0.44%200.44%200%201%200%200.87%200a0.44%200.44%200%201%200%20-0.87%200M7.52%2014.34a0.45%200.45%200%201%200%200.89%200a0.45%200.45%200%201%200%20-0.89%200M16.29%2013.04a0.46%200.46%200%201%200%200.91%200a0.46%200.46%200%201%200%20-0.91%200M8.63%207.87a0.47%200.47%200%201%200%200.94%200a0.47%200.47%200%201%200%20-0.94%200M10.85%2017.19a0.48%200.48%200%201%200%200.96%200a0.48%200.48%200%201%200%20-0.96%200M15.65%208.51a0.49%200.49%200%201%200%200.98%200a0.49%200.49%200%201%200%20-0.98%200M5.92%2011.77a0.50%200.50%200%201%200%201.00%200a0.50%200.50%200%201%200%20-1.00%200M15.57%2016.06a0.51%200.51%200%201%200%201.02%200a0.51%200.51%200%201%200%20-1.02%200M11.21%206.09a0.52%200.52%200%201%200%201.04%200a0.52%200.52%200%201%200%20-1.04%200M7.58%2016.66a0.53%200.53%200%201%200%201.06%200a0.53%200.53%200%201%200%20-1.06%200M17.63%2011.17a0.54%200.54%200%201%200%201.08%200a0.54%200.54%200%201%200%20-1.08%200M6.21%208.36a0.55%200.55%200%201%200%201.10%200a0.55%200.55%200%201%200%20-1.10%200M12.87%2018.36a0.56%200.56%200%201%200%201.13%200a0.56%200.56%200%201%200%20-1.13%200M14.74%206.22a0.57%200.57%200%201%200%201.15%200a0.57%200.57%200%201%200%20-1.15%200M4.93%2014.07a0.58%200.58%200%201%200%201.17%200a0.58%200.58%200%201%200%20-1.17%200M17.71%2014.91a0.59%200.59%200%201%200%201.19%200a0.59%200.59%200%201%200%20-1.19%200M8.66%205.47a0.60%200.60%200%201%200%201.21%200a0.60%200.60%200%201%200%20-1.21%200M8.94%2018.79a0.62%200.62%200%201%200%201.23%200a0.62%200.62%200%201%200%20-1.23%200M17.87%208.58a0.63%200.63%200%201%200%201.25%200a0.63%200.63%200%201%200%20-1.25%200M4.14%2010.10a0.64%200.64%200%201%200%201.27%200a0.64%200.64%200%201%200%20-1.27%200M15.46%2018.39a0.65%200.65%200%201%200%201.29%200a0.65%200.65%200%201%200%20-1.29%200M12.65%204.39a0.66%200.66%200%201%200%201.31%200a0.66%200.66%200%201%200%20-1.31%200M5.13%2016.80a0.67%200.67%200%201%200%201.34%200a0.67%200.67%200%201%200%20-1.34%200M19.25%2012.66a0.68%200.68%200%201%200%201.36%200a0.68%200.68%200%201%200%20-1.36%200M5.83%206.07a0.69%200.69%200%201%200%201.38%200a0.69%200.69%200%201%200%20-1.38%200M11.34%2020.19a0.70%200.70%200%201%200%201.40%200a0.70%200.70%200%201%200%20-1.40%200M16.87%205.85a0.71%200.71%200%201%200%201.42%200a0.71%200.71%200%201%200%20-1.42%200M2.89%2012.78a0.72%200.72%200%201%200%201.44%200a0.72%200.72%200%201%200%20-1.44%200M18.07%2017.16a0.73%200.73%200%201%200%201.46%200a0.73%200.73%200%201%200%20-1.46%200M9.71%203.50a0.74%200.74%200%201%200%201.48%200a0.74%200.74%200%201%200%20-1.48%200M6.58%2019.41a0.75%200.75%200%201%200%201.50%200a0.75%200.75%200%201%200%20-1.50%200M19.78%209.66a0.76%200.76%200%201%200%201.53%200a0.76%200.76%200%201%200%20-1.53%200M3.25%207.91a0.77%200.77%200%201%200%201.55%200a0.77%200.77%200%201%200%20-1.55%200M14.37%2020.51a0.78%200.78%200%201%200%201.57%200a0.78%200.78%200%201%200%20-1.57%200M14.67%203.50a0.79%200.79%200%201%200%201.59%200a0.79%200.79%200%201%200%20-1.59%200M2.81%2015.97a0.81%200.81%200%201%200%201.61%200a0.81%200.81%200%201%200%20-1.61%200M20.15%2014.76a0.82%200.82%200%201%200%201.63%200a0.82%200.82%200%201%200%20-1.63%200M6.38%203.82a0.83%200.83%200%201%200%201.65%200a0.83%200.83%200%201%200%20-1.65%200M9.15%2021.36a0.84%200.84%200%201%200%201.67%200a0.84%200.84%200%201%200%20-1.67%200M19.04%206.40a0.85%200.85%200%201%200%201.69%200a0.85%200.85%200%201%200%20-1.69%200M1.44%2010.79a0.86%200.86%200%201%200%201.72%200a0.86%200.86%200%201%200%20-1.72%200M17.53%2019.52a0.87%200.87%200%201%200%201.74%200a0.87%200.87%200%201%200%20-1.74%200M11.49%202.04a0.88%200.88%200%201%200%201.76%200a0.88%200.88%200%201%200%20-1.76%200M4.05%2019.16a0.89%200.89%200%201%200%201.78%200a0.89%200.89%200%201%200%20-1.78%200M21.24%2011.48a0.90%200.90%200%201%200%201.80%200a0.90%200.90%200%201%200%20-1.80%200%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--page:#262624;--line:#3A3936;--line-2:#4A4945;--ink:#FAF9F5;--ink-2:#C2C0B6;--muted:#9C9A92;--serif:"Libre Caslon Text",Georgia,serif;--sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+@media (max-width:1023px){.wrap{padding:0 24px}}
+main .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;padding-block:72px 96px}
+nav.toc{position:sticky;top:112px;align-self:start;display:flex;flex-direction:column;gap:10px;font-size:14px}
+nav.toc a{color:var(--ink-2);text-decoration:none}
+.eyebrow{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 52px/1.06 "Libre Caslon Display",var(--serif);letter-spacing:-.005em;margin:16px 0 10px}
+.upd{color:var(--muted);font-size:14px;margin:0 0 40px}
+section{border-top:1px solid var(--line);padding:36px 0 12px}
+h2{font:400 32px/1.15 "Libre Caslon Display",var(--serif);margin:0 0 16px}
+p,li{color:var(--ink-2);max-width:42em}
+ul{padding-left:20px} li{margin:8px 0}
+@media (max-width:820px){main .wrap{grid-template-columns:1fr;gap:24px}nav.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:16px}h1{font-size:38px}}
+
+.cxh{background:rgba(38,38,36,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #3A3936;position:sticky;top:0;z-index:3}
+.cxw{max-width:1240px;margin:0 auto;padding:0 40px}
+.cxh .cxw{display:flex;align-items:center;gap:10px 30px;padding-block:16px}
+.cxbrand{display:flex;align-items:center;gap:12px;color:#FAF9F5;text-decoration:none}
+.cxbrand svg{width:30px;height:30px;flex:none}
+.cxwm{display:block;font:700 22px/1 "Libre Caslon Text",Georgia,serif;color:#FAF9F5}
+.cxtag{display:block;font:400 9.5px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:.32em;color:#C2C0B6;margin-top:6px;white-space:nowrap}
+.cxnav{display:flex;gap:4px 26px;margin-left:auto;font:400 13.5px/1.7 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cxnav a{color:#C2C0B6;text-decoration:none;white-space:nowrap}
+.cxnav a:hover{color:#FAF9F5}
+.cxbtn{display:inline-flex;align-items:center;min-height:38px;padding:8px 16px;background:#F2C14E;border:1px solid #F2C14E;border-radius:0;color:#1C1403;font:500 14px/1.2 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;white-space:nowrap}
+.cxbtn:hover{filter:brightness(1.06)}
+.cxf{border-top:1px solid #3A3936;padding:56px 0 64px;font:400 12px/1.7 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:#85837C}
+.cxf .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px;margin-bottom:40px}
+.cxf h4{font:500 10.5px/1 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9C9A92;margin:6px 0 16px}
+.cxf .cols a:not(.cxbrand){display:block;color:#C2C0B6;text-decoration:none;font-size:13px;padding:5px 0}
+.cxf .cols a:not(.cxbrand):hover{color:#FAF9F5}
+.cxf p{max-width:72em;margin:0 0 16px;color:#85837C}
+@media (max-width:1023px){.cxnav{display:none}.cxbtn{margin-left:auto}.cxw{padding:0 24px}}
+@media (max-width:640px){.cxf .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cxf .cols>div:first-child{grid-column:1/-1}.cxtag{letter-spacing:.24em}}
+
+table.rb{width:100%;max-width:46em;border-collapse:collapse;margin:8px 0 20px;font-size:14.5px}
+table.rb th{font:500 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line-2)}
+table.rb td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+table.rb td:first-child{color:var(--ink);white-space:nowrap}
+table.rb td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.steps{padding-left:20px} ol.steps li{margin:10px 0}
+@media (max-width:640px){table.rb{font-size:13.5px} table.rb td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="cxh"><div class="cxw">
+  <a class="cxbrand" href="/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.95 11.34a0.33 0.33 0 1 0 0.66 0a0.33 0.33 0 1 0 -0.66 0M11.81 13.68a0.34 0.34 0 1 0 0.68 0a0.34 0.34 0 1 0 -0.68 0M12.97 10.27a0.35 0.35 0 1 0 0.70 0a0.35 0.35 0 1 0 -0.70 0M9.10 12.45a0.36 0.36 0 1 0 0.72 0a0.36 0.36 0 1 0 -0.72 0M14.09 13.57a0.37 0.37 0 1 0 0.75 0a0.37 0.37 0 1 0 -0.75 0M10.78 8.89a0.38 0.38 0 1 0 0.77 0a0.38 0.38 0 1 0 -0.77 0M9.99 15.11a0.39 0.39 0 1 0 0.79 0a0.39 0.39 0 1 0 -0.79 0M15.13 10.71a0.40 0.40 0 1 0 0.81 0a0.40 0.40 0 1 0 -0.81 0M7.88 10.47a0.41 0.41 0 1 0 0.83 0a0.41 0.41 0 1 0 -0.83 0M13.37 15.84a0.43 0.43 0 1 0 0.85 0a0.43 0.43 0 1 0 -0.85 0M12.90 7.75a0.44 0.44 0 1 0 0.87 0a0.44 0.44 0 1 0 -0.87 0M7.52 14.34a0.45 0.45 0 1 0 0.89 0a0.45 0.45 0 1 0 -0.89 0M16.29 13.04a0.46 0.46 0 1 0 0.91 0a0.46 0.46 0 1 0 -0.91 0M8.63 7.87a0.47 0.47 0 1 0 0.94 0a0.47 0.47 0 1 0 -0.94 0M10.85 17.19a0.48 0.48 0 1 0 0.96 0a0.48 0.48 0 1 0 -0.96 0M15.65 8.51a0.49 0.49 0 1 0 0.98 0a0.49 0.49 0 1 0 -0.98 0M5.92 11.77a0.50 0.50 0 1 0 1.00 0a0.50 0.50 0 1 0 -1.00 0M15.57 16.06a0.51 0.51 0 1 0 1.02 0a0.51 0.51 0 1 0 -1.02 0M11.21 6.09a0.52 0.52 0 1 0 1.04 0a0.52 0.52 0 1 0 -1.04 0M7.58 16.66a0.53 0.53 0 1 0 1.06 0a0.53 0.53 0 1 0 -1.06 0M17.63 11.17a0.54 0.54 0 1 0 1.08 0a0.54 0.54 0 1 0 -1.08 0M6.21 8.36a0.55 0.55 0 1 0 1.10 0a0.55 0.55 0 1 0 -1.10 0M12.87 18.36a0.56 0.56 0 1 0 1.13 0a0.56 0.56 0 1 0 -1.13 0M14.74 6.22a0.57 0.57 0 1 0 1.15 0a0.57 0.57 0 1 0 -1.15 0M4.93 14.07a0.58 0.58 0 1 0 1.17 0a0.58 0.58 0 1 0 -1.17 0M17.71 14.91a0.59 0.59 0 1 0 1.19 0a0.59 0.59 0 1 0 -1.19 0M8.66 5.47a0.60 0.60 0 1 0 1.21 0a0.60 0.60 0 1 0 -1.21 0M8.94 18.79a0.62 0.62 0 1 0 1.23 0a0.62 0.62 0 1 0 -1.23 0M17.87 8.58a0.63 0.63 0 1 0 1.25 0a0.63 0.63 0 1 0 -1.25 0M4.14 10.10a0.64 0.64 0 1 0 1.27 0a0.64 0.64 0 1 0 -1.27 0M15.46 18.39a0.65 0.65 0 1 0 1.29 0a0.65 0.65 0 1 0 -1.29 0M12.65 4.39a0.66 0.66 0 1 0 1.31 0a0.66 0.66 0 1 0 -1.31 0M5.13 16.80a0.67 0.67 0 1 0 1.34 0a0.67 0.67 0 1 0 -1.34 0M19.25 12.66a0.68 0.68 0 1 0 1.36 0a0.68 0.68 0 1 0 -1.36 0M5.83 6.07a0.69 0.69 0 1 0 1.38 0a0.69 0.69 0 1 0 -1.38 0M11.34 20.19a0.70 0.70 0 1 0 1.40 0a0.70 0.70 0 1 0 -1.40 0M16.87 5.85a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0M2.89 12.78a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M18.07 17.16a0.73 0.73 0 1 0 1.46 0a0.73 0.73 0 1 0 -1.46 0M9.71 3.50a0.74 0.74 0 1 0 1.48 0a0.74 0.74 0 1 0 -1.48 0M6.58 19.41a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M19.78 9.66a0.76 0.76 0 1 0 1.53 0a0.76 0.76 0 1 0 -1.53 0M3.25 7.91a0.77 0.77 0 1 0 1.55 0a0.77 0.77 0 1 0 -1.55 0M14.37 20.51a0.78 0.78 0 1 0 1.57 0a0.78 0.78 0 1 0 -1.57 0M14.67 3.50a0.79 0.79 0 1 0 1.59 0a0.79 0.79 0 1 0 -1.59 0M2.81 15.97a0.81 0.81 0 1 0 1.61 0a0.81 0.81 0 1 0 -1.61 0M20.15 14.76a0.82 0.82 0 1 0 1.63 0a0.82 0.82 0 1 0 -1.63 0M6.38 3.82a0.83 0.83 0 1 0 1.65 0a0.83 0.83 0 1 0 -1.65 0M9.15 21.36a0.84 0.84 0 1 0 1.67 0a0.84 0.84 0 1 0 -1.67 0M19.04 6.40a0.85 0.85 0 1 0 1.69 0a0.85 0.85 0 1 0 -1.69 0M1.44 10.79a0.86 0.86 0 1 0 1.72 0a0.86 0.86 0 1 0 -1.72 0M17.53 19.52a0.87 0.87 0 1 0 1.74 0a0.87 0.87 0 1 0 -1.74 0M11.49 2.04a0.88 0.88 0 1 0 1.76 0a0.88 0.88 0 1 0 -1.76 0M4.05 19.16a0.89 0.89 0 1 0 1.78 0a0.89 0.89 0 1 0 -1.78 0M21.24 11.48a0.90 0.90 0 1 0 1.80 0a0.90 0.90 0 1 0 -1.80 0"/></svg><span><span class="cxwm">CX</span><span class="cxtag">CREATOR EXCHANGE</span></span></a>
+  <nav class="cxnav" aria-label="Site"><a href="/#how">How it works</a><a href="/#index">The real index</a><a href="/#rules">Rules</a><a href="/#faq">FAQ</a><a href="https://app.creatorexchange.trade">Markets <span aria-hidden="true">↗</span></a></nav>
+  <a class="cxbtn" href="/#join">Join the waitlist</a>
+</div></header>
+<main><div class="wrap">
+  <nav class="toc" aria-label="On this page"><a href="#parts">The four parts</a><a href="#build">How it's built</a><a href="#sources">Where numbers come from</a><a href="#connected">Connected accounts</a><a href="#changes">How the index changes</a><a href="#why">Why these weights</a><a href="#history">Versions</a></nav>
+  <div>
+    <div class="eyebrow">Index rulebook</div>
+    <h1>How a creator's real index is built</h1>
+    <p class="upd">Rulebook v2, in effect since December 10, 2026. Every creator is scored by the same written rules.</p>
+    <p>Each creator on CX has a real index in CX$. It's built only from official platform numbers, and it moves only when the creator's own numbers move. Prices on CX move only when people trade; the real index is the reference shown next to every price.</p>
+
+    <section id="parts">
+      <h2>The four parts</h2>
+      <table class="rb"><thead><tr><th>Part</th><th>What it measures</th><th>Weight</th></tr></thead><tbody>
+        <tr><td>Attention</td><td>Views a month</td><td class="n">50%</td></tr>
+        <tr><td>Audience</td><td>Followers</td><td class="n">20%</td></tr>
+        <tr><td>Engagement</td><td>Likes and comments a month</td><td class="n">20%</td></tr>
+        <tr><td>Momentum</td><td>New followers in the last 28 days</td><td class="n">10%</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="build">
+      <h2>How a creator's index is built</h2>
+      <ol class="steps">
+        <li><b>Each platform is scored on its own.</b> Every part turns into CX$ at a fixed rate set against that platform's own creators, so TikTok likes are compared with TikTok and YouTube likes with YouTube. A platform with views is worth about CX$1 per 100,000 followers on average.</li>
+        <li><b>A part a platform doesn't report doesn't count against it.</b> Its other parts count for more instead.</li>
+        <li><b>A platform that doesn't report views counts at half.</b> Today that's TikTok and Instagram, and Twitch until its hours watched start counting in mid-December. Without views, follower counts would carry the whole score, and follower counts tracked what creators earn the least well.</li>
+        <li><b>No part except audience can add more than four times its fair share.</b> This limits one-off spikes and bought likes.</li>
+        <li><b>The creator's index is their platforms added up.</b></li>
+      </ol>
+      <p>Rates are fixed once and change only with a new rulebook, so a creator's index never moves because someone else's numbers moved.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Where the numbers come from</h2>
+      <table class="rb"><thead><tr><th>Platform</th><th>Source</th><th>What's read</th><th>How often</th></tr></thead><tbody>
+        <tr><td>YouTube</td><td>YouTube Data API</td><td>Subscribers (YouTube rounds them), views, likes and comments on recent videos</td><td>Every hour; videos once a day</td></tr>
+        <tr><td>Instagram</td><td>Meta's Instagram tools (Business Discovery)</td><td>Followers, likes and comments on recent posts</td><td>Every hour</td></tr>
+        <tr><td>Twitch</td><td>Twitch API</td><td>Followers; who is live and how many are watching</td><td>Every hour; live viewers every 3 minutes</td></tr>
+        <tr><td>TikTok</td><td>Public profile page, until creators connect</td><td>Followers, total likes, number of videos</td><td>Once a day</td></tr>
+      </tbody></table>
+      <ul>
+        <li>Views and likes a month are estimated from recent uploads and posts that are at least 3 days old, until 28 days of exact counts are in.</li>
+        <li>TikTok likes a month come from the growth of the profile's total likes.</li>
+        <li>Twitch hours watched are the hours streamed (from Twitch's past broadcasts) times the average number of people watching while live.</li>
+        <li>Once a week the numbers are checked against Wikidata. CX doesn't buy data from anyone.</li>
+        <li>Every number shows when it was read. It's marked stale after 3 hours on hourly platforms and after 30 hours on TikTok.</li>
+      </ul>
+    </section>
+
+    <section id="connected">
+      <h2>Connected accounts</h2>
+      <p>Creators can connect their own accounts at <a href="https://connect.creatorexchange.trade/">connect.creatorexchange.trade</a>. When they do, exact versions of the same numbers replace the public ones and their page gets a verified mark.</p>
+      <p>Numbers only a creator can see, like watch time, reach, shares, saves and TikTok video views, are shown on their page but don't count yet. They'll count when a new rulebook counts them for every creator, so connecting can't put one creator ahead of another.</p>
+    </section>
+
+    <section id="changes">
+      <h2>How the index is allowed to change</h2>
+      <ul>
+        <li><b>Every hour</b> the index updates from fresh numbers, before the hourly hype fee. The last index of each day (UTC) is kept for good as that day's close.</li>
+        <li><b>New sources phase in over 7 days.</b> When a creator connects an account, a new number starts counting, or the rulebook changes, the difference blends in over a week. Real growth still shows up at once.</li>
+        <li><b>Suspicious reads are held.</b> If a creator's index moves more than 10% and their follower count moves more than 20% in one hour, the new read is held until two more reads confirm it.</li>
+        <li><b>Changes are announced.</b> Rulebook changes are listed in the market's Index changes tab. Once trading is open, they're announced at least 48 hours ahead.</li>
+        <li><b>No price resets once trading is open.</b> A new rulebook phases in; prices stay where traders put them.</li>
+        <li><b>Everything is on record.</b> Each hour's inputs and results are kept, so any number can be traced back. Raw follower counts are kept up to 30 days, and Twitch's for 24 hours, as the platforms require.</li>
+      </ul>
+    </section>
+
+    <section id="why">
+      <h2>Why these weights</h2>
+      <p>We tested every mix of weights against what creators actually earn, using Forbes' Top Creators earnings for 2025 and 2026. Views ranked creators by earnings far better than follower counts did, in both years:</p>
+      <table class="rb"><thead><tr><th>Ranking by</th><th>2026 list</th><th>2025 list</th></tr></thead><tbody>
+        <tr><td>YouTube views only</td><td class="n">0.46</td><td class="n">0.49</td></tr>
+        <tr><td>Rulebook v1 (40/30/15/15)</td><td class="n">0.12</td><td class="n">0.22</td></tr>
+        <tr><td>Followers only</td><td class="n">0.06</td><td class="n">0.21</td></tr>
+      </tbody></table>
+      <p>The score is a rank correlation: 1 means the same order as earnings, 0 means no relation. Only 18 and 24 of our creators are on those lists, so we read these as a direction, not exact numbers. We'll test again every quarter, and again once enough creators connect to measure watch time and reach.</p>
+    </section>
+
+    <section id="history">
+      <h2>Versions</h2>
+      <table class="rb"><thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead><tbody>
+        <tr><td>v2</td><td class="n">Dec 10, 2026</td><td>Weights 50/20/20/10 (views first). Platforms without views count at half. TikTok likes a month and Twitch hours watched added.</td></tr>
+        <tr><td>v1</td><td class="n">Dec 10, 2026</td><td>Weights 40/30/15/15. Rates set per platform. The four-times cap.</td></tr>
+      </tbody></table>
+      <p>CX is a play-money preview. Nothing here is investment advice.</p>
+    </section>
+  </div>
+</div></main>
+<footer class="cxf"><div class="cxw">
+  <div class="cols">
+    <div><a class="cxbrand" href="/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.95 11.34a0.33 0.33 0 1 0 0.66 0a0.33 0.33 0 1 0 -0.66 0M11.81 13.68a0.34 0.34 0 1 0 0.68 0a0.34 0.34 0 1 0 -0.68 0M12.97 10.27a0.35 0.35 0 1 0 0.70 0a0.35 0.35 0 1 0 -0.70 0M9.10 12.45a0.36 0.36 0 1 0 0.72 0a0.36 0.36 0 1 0 -0.72 0M14.09 13.57a0.37 0.37 0 1 0 0.75 0a0.37 0.37 0 1 0 -0.75 0M10.78 8.89a0.38 0.38 0 1 0 0.77 0a0.38 0.38 0 1 0 -0.77 0M9.99 15.11a0.39 0.39 0 1 0 0.79 0a0.39 0.39 0 1 0 -0.79 0M15.13 10.71a0.40 0.40 0 1 0 0.81 0a0.40 0.40 0 1 0 -0.81 0M7.88 10.47a0.41 0.41 0 1 0 0.83 0a0.41 0.41 0 1 0 -0.83 0M13.37 15.84a0.43 0.43 0 1 0 0.85 0a0.43 0.43 0 1 0 -0.85 0M12.90 7.75a0.44 0.44 0 1 0 0.87 0a0.44 0.44 0 1 0 -0.87 0M7.52 14.34a0.45 0.45 0 1 0 0.89 0a0.45 0.45 0 1 0 -0.89 0M16.29 13.04a0.46 0.46 0 1 0 0.91 0a0.46 0.46 0 1 0 -0.91 0M8.63 7.87a0.47 0.47 0 1 0 0.94 0a0.47 0.47 0 1 0 -0.94 0M10.85 17.19a0.48 0.48 0 1 0 0.96 0a0.48 0.48 0 1 0 -0.96 0M15.65 8.51a0.49 0.49 0 1 0 0.98 0a0.49 0.49 0 1 0 -0.98 0M5.92 11.77a0.50 0.50 0 1 0 1.00 0a0.50 0.50 0 1 0 -1.00 0M15.57 16.06a0.51 0.51 0 1 0 1.02 0a0.51 0.51 0 1 0 -1.02 0M11.21 6.09a0.52 0.52 0 1 0 1.04 0a0.52 0.52 0 1 0 -1.04 0M7.58 16.66a0.53 0.53 0 1 0 1.06 0a0.53 0.53 0 1 0 -1.06 0M17.63 11.17a0.54 0.54 0 1 0 1.08 0a0.54 0.54 0 1 0 -1.08 0M6.21 8.36a0.55 0.55 0 1 0 1.10 0a0.55 0.55 0 1 0 -1.10 0M12.87 18.36a0.56 0.56 0 1 0 1.13 0a0.56 0.56 0 1 0 -1.13 0M14.74 6.22a0.57 0.57 0 1 0 1.15 0a0.57 0.57 0 1 0 -1.15 0M4.93 14.07a0.58 0.58 0 1 0 1.17 0a0.58 0.58 0 1 0 -1.17 0M17.71 14.91a0.59 0.59 0 1 0 1.19 0a0.59 0.59 0 1 0 -1.19 0M8.66 5.47a0.60 0.60 0 1 0 1.21 0a0.60 0.60 0 1 0 -1.21 0M8.94 18.79a0.62 0.62 0 1 0 1.23 0a0.62 0.62 0 1 0 -1.23 0M17.87 8.58a0.63 0.63 0 1 0 1.25 0a0.63 0.63 0 1 0 -1.25 0M4.14 10.10a0.64 0.64 0 1 0 1.27 0a0.64 0.64 0 1 0 -1.27 0M15.46 18.39a0.65 0.65 0 1 0 1.29 0a0.65 0.65 0 1 0 -1.29 0M12.65 4.39a0.66 0.66 0 1 0 1.31 0a0.66 0.66 0 1 0 -1.31 0M5.13 16.80a0.67 0.67 0 1 0 1.34 0a0.67 0.67 0 1 0 -1.34 0M19.25 12.66a0.68 0.68 0 1 0 1.36 0a0.68 0.68 0 1 0 -1.36 0M5.83 6.07a0.69 0.69 0 1 0 1.38 0a0.69 0.69 0 1 0 -1.38 0M11.34 20.19a0.70 0.70 0 1 0 1.40 0a0.70 0.70 0 1 0 -1.40 0M16.87 5.85a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0M2.89 12.78a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M18.07 17.16a0.73 0.73 0 1 0 1.46 0a0.73 0.73 0 1 0 -1.46 0M9.71 3.50a0.74 0.74 0 1 0 1.48 0a0.74 0.74 0 1 0 -1.48 0M6.58 19.41a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M19.78 9.66a0.76 0.76 0 1 0 1.53 0a0.76 0.76 0 1 0 -1.53 0M3.25 7.91a0.77 0.77 0 1 0 1.55 0a0.77 0.77 0 1 0 -1.55 0M14.37 20.51a0.78 0.78 0 1 0 1.57 0a0.78 0.78 0 1 0 -1.57 0M14.67 3.50a0.79 0.79 0 1 0 1.59 0a0.79 0.79 0 1 0 -1.59 0M2.81 15.97a0.81 0.81 0 1 0 1.61 0a0.81 0.81 0 1 0 -1.61 0M20.15 14.76a0.82 0.82 0 1 0 1.63 0a0.82 0.82 0 1 0 -1.63 0M6.38 3.82a0.83 0.83 0 1 0 1.65 0a0.83 0.83 0 1 0 -1.65 0M9.15 21.36a0.84 0.84 0 1 0 1.67 0a0.84 0.84 0 1 0 -1.67 0M19.04 6.40a0.85 0.85 0 1 0 1.69 0a0.85 0.85 0 1 0 -1.69 0M1.44 10.79a0.86 0.86 0 1 0 1.72 0a0.86 0.86 0 1 0 -1.72 0M17.53 19.52a0.87 0.87 0 1 0 1.74 0a0.87 0.87 0 1 0 -1.74 0M11.49 2.04a0.88 0.88 0 1 0 1.76 0a0.88 0.88 0 1 0 -1.76 0M4.05 19.16a0.89 0.89 0 1 0 1.78 0a0.89 0.89 0 1 0 -1.78 0M21.24 11.48a0.90 0.90 0 1 0 1.80 0a0.90 0.90 0 1 0 -1.80 0"/></svg><span><span class="cxwm">CX</span><span class="cxtag">CREATOR EXCHANGE</span></span></a></div>
+    <div><h4>Product</h4><a href="https://app.creatorexchange.trade">Markets</a><a href="/#how">How it works</a><a href="/#index">The real index</a><a href="https://connect.creatorexchange.trade">For creators</a></div>
+    <div><h4>Trust</h4><a href="/#rules">Market rules</a><a href="/rulebook">Index rulebook</a><a href="/#faq">FAQ</a><a href="/#join">Contact</a></div>
+    <div><h4>Legal</h4><a href="/legal#terms">Terms of use</a><a href="/legal#privacy">Privacy</a><a href="/legal#risks">Risks</a></div>
+  </div>
+  <p>CX is a play-money preview. It is not an exchange, broker or investment adviser, and nothing on this site is investment advice or an offer of any financial product. CX is not affiliated with, sponsored by or endorsed by the creators shown, or with YouTube, TikTok, Instagram or Twitch. Real index figures come from official platform data; preview prices are set by play-money trades.</p>
+  <p>© 2026 CX · creatorexchange.trade</p>
+</div></footer>
+</body>
+</html>
