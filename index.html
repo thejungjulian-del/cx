@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CX: The Creator Exchange</title>
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta name="description" content="CX is building the marketplace where fans can own and trade CX Creator Units tied to creators' income, through licensed partners. This site is a play-money preview.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<meta name="description" content="Buy the creators you believe in. Sell short the ones running on hype. Every quarter, prices reset to each creator's real index, built from official platform numbers. A play-money preview.">
 <meta property="og:title" content="CX: The Creator Exchange">
-<meta property="og:description" content="CX is building the marketplace where fans can own and trade CX Creator Units tied to creators' income, through licensed partners. This site is a play-money preview.">
+<meta property="og:description" content="Buy the creators you believe in. Sell short the ones running on hype. Every quarter, prices reset to each creator's real index, built from official platform numbers. A play-money preview.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}} /* a quick cross-fade between CX pages; browsers without it just navigate */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:150ms}
@@ -18,10 +18,10 @@
    small spaced capitals for labels, and colour only where it means something (prices up or down). */
 :root{
   color-scheme:dark;
-  --page:#000; --paper:#000; --ink:#eceef1; --ink-2:#b4b9c2; --muted:#878d97; --faint:#737985; --line:#1b1f26; --line-2:#2a2f37; --soft:#14181d;
-  --link:#eceef1; --bar:#c9cdd4; --track:#1b1f26; --warn:#f0a43a; --up:#1fbf75; --down:#f0475a;
+  --page:#262624; --paper:#262624; --ink:#FAF9F5; --ink-2:#C2C0B6; --muted:#9C9A92; --faint:#85837C; --line:#3A3936; --line-2:#4A4945; --soft:#30302E;
+  --link:#FAF9F5; --bar:#C2C0B6; --track:#3A3936; --warn:#f0a43a; --up:#4CC38A; --down:#E5675C;
   --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif; --sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --navy:#eceef1; --navy-ink:#0a0c0f;
+  --navy:#FAF9F5; --navy-ink:#141413;
   --press:70ms; --fast:150ms; --ui:240ms; --enter:400ms; --ease:cubic-bezier(.2,0,.38,.9); --ease-enter:cubic-bezier(0,0,.38,.9); /* motion tokens */
 }
 *{box-sizing:border-box}
@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .strip b{color:var(--muted);font-weight:500}
 .strip a{color:var(--muted);text-decoration:none} .strip a:hover{color:var(--ink)}
 .strip .r{margin-left:auto;display:flex;gap:18px}
-header{background:rgba(0,0,0,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+header{background:rgba(38,38,36,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
 header .wrap{display:flex;align-items:center;gap:10px 30px;flex-wrap:wrap;padding-block:16px}
 .brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
 .seal{width:30px;height:30px;display:grid;place-items:center;color:var(--ink)}
@@ -56,7 +56,8 @@ nav a:hover,nav a.on{color:var(--ink);background-size:100% 1px} /* .on = the sec
 [id]{scroll-margin-top:90px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--page);font-weight:500;font-size:14px;letter-spacing:.01em;text-decoration:none;cursor:pointer;min-height:44px;border-radius:2px;transition:background-color var(--fast) var(--ease),color var(--fast) var(--ease),border-color var(--fast) var(--ease),transform var(--press) var(--ease)}
 .btn:hover{background:transparent;color:var(--ink)} .btn:active{transform:scale(.98)}
-.btn.alt,header .btn{background:transparent;color:var(--ink);border-color:var(--line-2)} .btn.alt:hover,header .btn:hover{border-color:var(--ink)}
+.btn.alt,header .btn{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn:not(.alt){background:#F2C14E;color:#1C1403;border-color:#F2C14E} /* Dec 9 draft: gold main buttons */ .btn.alt:hover,header .btn:hover{border-color:var(--ink)}
 header .btn{min-height:38px;padding:8px 16px}
 .btn:disabled{opacity:.6;cursor:progress}
 .more{color:var(--ink);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid transparent;transition:border-color var(--fast) var(--ease)} .more:hover{border-bottom-color:var(--ink)}
@@ -67,7 +68,7 @@ header .btn{min-height:38px;padding:8px 16px}
 .hero{display:flex;flex-direction:column;min-height:clamp(560px,calc(100svh - 108px),960px)}
 .hero .wrap{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(36px,7svh,72px) clamp(32px,6svh,64px)} /* short screens keep the tape in view */
 .hero .eyebrow{margin-bottom:34px}
-.hero h1{font:400 clamp(48px,9.2vw,140px)/1.02 var(--serif);letter-spacing:-.035em;max-width:9.4em}
+.hero h1{font:400 clamp(46px,8vw,120px)/1.06 var(--serif);letter-spacing:-.012em;max-width:9em}
 .hero h1 em{font-style:italic}
 .hero .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .14em;margin:0 -.08em -.14em} /* each word rises out of its own slot */
 .hero .w>span{display:inline-block}
@@ -92,7 +93,7 @@ header .btn{min-height:38px;padding:8px 16px}
 .plate{border-top:1px solid var(--line)}
 .plate>.wrap{padding-block:96px}
 .pl .no{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted)} .pl .no i{font-style:normal;color:var(--faint)}
-.pl h2{font:400 42px/1.05 var(--serif);letter-spacing:-.015em;margin:18px 0 16px}
+.pl h2{font:400 40px/1.12 var(--serif);letter-spacing:-.004em;margin:0 0 16px}
 .pl p{font-size:14px;line-height:1.65;color:var(--muted);max-width:34em}
 .pl a{color:var(--ink-2)}
 .pc{min-width:0}
@@ -122,7 +123,7 @@ header .btn{min-height:38px;padding:8px 16px}
 #how .pl{margin-bottom:48px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
 .steps li{border-top:1px solid var(--line-2);padding-top:20px}
-.steps .k{display:block;font:400 44px/1 var(--serif);letter-spacing:-.01em;color:var(--faint)}
+.steps .k{display:block;font:400 40px/1 var(--serif);letter-spacing:0;color:var(--faint)}
 .steps h3{font:400 24px/1.15 var(--serif);margin:22px 0 10px}
 .steps p{font-size:14px;line-height:1.65;color:var(--muted)}
 .ex{margin-top:56px;border-top:1px solid var(--line-2)}
@@ -195,7 +196,7 @@ form.f .btn{align-self:flex-start;margin-top:8px}
 #research .pc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px 56px;align-items:start}
 .figs{display:grid;gap:40px;margin:0;grid-row:1/span 2}
 .figs dt{font:500 10.5px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.figs dd{margin:14px 0 0;font:400 48px/1 var(--serif);letter-spacing:-.02em}
+.figs dd{margin:14px 0 0;font:400 46px/1.05 var(--serif);letter-spacing:-.005em}
 #k-creators{font-size:112px;letter-spacing:-.04em}
 #research .xscroll,#research .below{grid-column:2}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
@@ -308,8 +309,8 @@ footer .asof{margin-top:16px}
 @keyframes draw{from{transform:scaleX(0)}}
 @keyframes dash{from{stroke-dashoffset:1}}
 @keyframes settle{from{opacity:0;transform:translateY(8px)}}
-@keyframes flu{from{background-color:rgba(31,191,117,.24)}}
-@keyframes fld{from{background-color:rgba(240,71,90,.24)}}
+@keyframes flu{from{background-color:rgba(76,195,138,.24)}}
+@keyframes fld{from{background-color:rgba(229,103,92,.24)}}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
 .hero .w>span{animation:rise 640ms cubic-bezier(.16,.8,.2,1) both;animation-delay:calc(var(--i,0)*40ms)}
 .hero .rule{animation:draw 800ms 200ms var(--ease) both}
@@ -338,17 +339,33 @@ html.intro-lock .hero *{animation-play-state:paused}
 .intro-wm small{display:block;margin-top:14px;font:400 11px/1 var(--serif);letter-spacing:.42em;color:var(--ink-2);white-space:pre}
 .intro-status{position:absolute;left:0;right:0;bottom:36px;width:max-content;max-width:calc(100% - 32px);margin:auto;padding:5px 12px;background:var(--page);text-align:center;font:500 10px/1 var(--mono);letter-spacing:.32em;color:var(--faint);text-transform:uppercase;pointer-events:none}
 html.intro-lock{overflow:hidden}
+
+/* Dec 9 draft: current model */
+#index .pl,#trade .pl,#rules .pl{margin-bottom:48px}
+.pl .k2{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:18px}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.idxcard{border:1px solid var(--line-2);border-radius:4px}
+.idxcard .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.idxcard .hd b{font:400 40px/1 var(--serif);font-variant-numeric:tabular-nums}
+.idxcard .tbl td,.idxcard .tbl th{padding-left:24px;padding-right:24px}
+.idxcard .tbl th{padding-top:16px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.gold{color:#F2C14E}
+.shots{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr);gap:28px;align-items:end}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line-2);border-radius:4px;background:var(--soft)}
+.shots img.phone{border:0;background:none}
+.shots figcaption{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.shots figcaption b{display:block;font:400 22px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
+.rules div{border-top:1px solid var(--line-2);padding:20px 0 26px}
+.rules dt{font:400 22px/1.2 var(--serif);margin-bottom:8px}
+.rules dd{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+@media (max-width:900px){.steps.three,.shots,.rules{grid-template-columns:1fr}}
 </style>
-<style>
-.cxd-bar{position:relative;z-index:5;box-sizing:border-box;height:24px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;background:#000;color:#878d97;border-bottom:1px solid #1b1f26;font:500 11px/1 "Inter",-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
-.cxd-bar button{all:unset;cursor:pointer;color:#b4b9c2;text-decoration:underline;text-decoration-color:#2a2f37;text-underline-offset:3px}
-.cxd-bar button:hover{color:#eceef1} .cxd-bar button:focus-visible{outline:1px solid #eceef1;outline-offset:2px}
-@media print{.cxd-bar{display:none}}
-</style>
-<script src="demo-api.js"></script>
 </head>
 <body>
-<div class="cxd-bar" role="note"><span>Demo · runs in your browser · play money</span><span aria-hidden="true">·</span><button type="button" data-demo-reset>Reset demo</button></div>
 <a class="skip" href="#main">Skip to content</a>
 <div id="intro" aria-hidden="true">
   <div class="ibg"></div>
@@ -451,7 +468,9 @@ html.intro-lock{overflow:hidden}
   const drifters = Array.from({ length: wide ? 7 : 4 }, () => ({ x: rnd() * W, y: rnd() * H, vx: -(8 + rnd() * 18), vy: -(6 + rnd() * 12), a: rnd() * 6.283, z: .4 + rnd() * .6 })); // stray seeds in the air
   let rz; const onResize = () => { clearTimeout(rz); rz = setTimeout(() => { if (!over) { layout(); placeWm(); } }, 120); };
   addEventListener('resize', onResize);
-  const LEVELS = 9, STY = Array.from({ length: LEVELS }, (_, k) => `rgba(238,240,243,${((k + 1) / LEVELS).toFixed(3)})`), bucket = Array.from({ length: LEVELS }, () => []);
+  const LEVELS = 9, STY = Array.from({ length: LEVELS }, (_, k) => `rgba(250,249,245,${((k + 1) / LEVELS).toFixed(3)})`), bucket = Array.from({ length: LEVELS }, () => []);
+  const GSTY = Array.from({ length: LEVELS }, (_, k) => `rgba(242,193,78,${(.35 + .65 * (k + 1) / LEVELS).toFixed(3)})`), gbucket = Array.from({ length: LEVELS }, () => []);
+  const GOLD = new URLSearchParams(location.search).get('gold') || 'pollen'; // where gold lives: seeds | one | stem | rim | pollen | core (draft switch)
 
   // An AI reading the flower: one box on the head (taraxacum, then creator, then creator · 148 units), and small ones that follow single seeds from unit to holder.
   const boxes = new Map(); let lastDet = -1;
@@ -470,7 +489,7 @@ html.intro-lock{overflow:hidden}
       if (t - b.seen > .15) { boxes.delete(k); continue; }
       for (const [p, q] of [['x', 'tx'], ['y', 'ty'], ['w', 'tw'], ['h', 'th']]) b[p] += (b[q] - b[p]) * .4;
       const age = t - b.born, a = (k === 'head' ? .65 : .8) * (age < .2 && (age * 40 | 0) % 2 ? .15 : 1) * Math.min(1, (t - DET0) / .3);
-      g.strokeStyle = g.fillStyle = `rgba(236,240,243,${a})`;
+      g.strokeStyle = g.fillStyle = `rgba(250,249,245,${a})`;
       const X = Math.round(b.x) + .5, Y = Math.round(b.y) + .5;
       g.strokeRect(X, Y, Math.round(b.w), Math.round(b.h)); g.fillText(age < .25 ? scramble(b.label, (age / .25 * b.label.length) | 0) : b.label, X + 1, Y - 2);
       if (b.dot) g.fillRect(Math.round(b.x + b.w / 2) - 1, Math.round(b.y + b.h / 2) - 1, 2, 2);
@@ -487,7 +506,11 @@ html.intro-lock{overflow:hidden}
     const t = (now - T0) / 1000, span = FORM1 - FORM0 - .8;
     g.clearRect(0, 0, W, H);
     step(t); paint(t);
-    for (const b of bucket) b.length = 0;
+    for (const b of bucket) b.length = 0; for (const b of gbucket) b.length = 0;
+    const HP = pose(t), HL = R * HP.k, G = []; // gold targets this frame: [x, y, radius]
+    if (GOLD === 'seeds' || GOLD === 'one') { for (const f of (GOLD === 'one' ? flyers.slice(0, 1) : flyers)) { const [fx, fy, fa] = flyerAt(f, t); G.push([fx, fy, R * .24], [fx - Math.cos(fa) * R * .22, fy - Math.sin(fa) * R * .22, R * .13]); }
+      if (GOLD === 'seeds') for (const d of drifters) G.push([((d.x + d.vx * t) % W + W) % W, ((d.y + d.vy * t + Math.sin(t * .8 + d.a) * 8) % H + H) % H, R * .07 * d.z + 4]); }
+    if (GOLD === 'stem' && HP.stem > 0) { const ex = HP.cx, ey = HP.cy + R * .12 * Math.max(.3, HP.k); for (let j = 1; j <= 48 * HP.stem; j++) { const u = j / 48; G.push([(1 - u) * (1 - u) * st[0] + 2 * u * (1 - u) * sc[0] + u * u * ex, (1 - u) * (1 - u) * st[1] + 2 * u * (1 - u) * sc[1] + u * u * ey, CELL * 2.4]); } }
     for (let i = 0; i < N; i++) {
       const L = field[i], lit = L > th[i], e = ease(ramp(0, 1, (t - FORM0 - dl[i]) / span));
       let a = lit ? .4 + .6 * L : 0;
@@ -497,12 +520,15 @@ html.intro-lock{overflow:hidden}
       let x = gx[i], y = gy2[i];
       if (e < 1) { const k = Math.sin(e * Math.PI) * .2, dx = gx[i] - sx[i], dy = gy2[i] - sy[i];
         x = sx[i] + dx * e - dy * k + (1 - e) * Math.sin(t * 1.2 + ph[i]) * 6; y = sy[i] + dy * e + dx * k + (1 - e) * Math.cos(t + ph[i]) * 6; }
-      bucket[Math.min(LEVELS - 1, Math.floor(a * LEVELS))].push(x, y);
+      let gold = e < 1 && i % 9 === 0; // gold pollen while the dots gather, in every version
+      for (let q = 0; !gold && e >= 1 && q < G.length; q++) { const dx = x - G[q][0], dy = y - G[q][1]; if (dx * dx + dy * dy < G[q][2] * G[q][2]) gold = true; }
+      if (!gold && GOLD === 'rim' && HL > 0) { const dx = x - HP.cx, dy = HP.cy - y, dd = Math.hypot(dx, dy); if (dd < HL * 1.08 && dd > HL * .78) gold = (dx * LIGHT[0] + dy * LIGHT[1]) / dd > .74; }
+      if (!gold && GOLD === 'core' && (x - HP.cx) ** 2 + (y - HP.cy) ** 2 < (HL * .21) ** 2) gold = true;
+      (gold ? gbucket : bucket)[Math.min(LEVELS - 1, Math.floor(a * LEVELS))].push(x, y);
     }
     for (let k = 0; k < LEVELS; k++) { const b = bucket[k]; if (!b.length) continue; const z = CELL * (.3 + .38 * (k + 1) / LEVELS); g.fillStyle = STY[k]; for (let j = 0; j < b.length; j += 2) g.fillRect(b[j], b[j + 1], z, z); } // brighter = bigger dots
-    if (t > DET0) { if (t - lastDet > .05) { lastDet = t; track(t); } drawBoxes(t); }
-    if (t > 1.6 && rnd() < .05) { const by = hy - R + rnd() * R * 2, bh = 2 + rnd() * 8; g.drawImage(cv, 0, by * dpr, W * dpr, bh * dpr, (rnd() - .5) * 22, by, W, bh); } // a glitch band now and then
-    if (t > NAME) { wm.style.opacity = '1'; const k = Math.min(1, (t - NAME) / .9); parts.forEach(n => { n.textContent = scramble(n.dataset.text, Math.floor(k * n.dataset.text.length)); }); }
+    for (let k = 0; k < LEVELS; k++) { const b = gbucket[k]; if (!b.length) continue; const z = CELL * (.34 + .38 * (k + 1) / LEVELS); g.fillStyle = GSTY[k]; for (let j = 0; j < b.length; j += 2) g.fillRect(b[j], b[j + 1], z, z); }
+    if (t > NAME && wm.style.opacity !== '1') { wm.style.transition = 'opacity 900ms ease'; wm.style.opacity = '1'; } // the name fades in
     status.textContent = t < GUST ? `Opening the market · ${String(Math.min(99, Math.floor(t / GUST * 100))).padStart(2, '0')}%` : matchMedia('(pointer: coarse)').matches ? 'Drag the seeds · tap to enter' : 'Market open · brush the seeds · scroll or click to enter';
     requestAnimationFrame(frame);
   }
@@ -530,12 +556,12 @@ html.intro-lock{overflow:hidden}
 })();
 </script>
 <div class="strip"><div class="wrap">
-  <span><b>Preview</b> · play money only. Nothing on CX is an offer of securities.</span>
-  <span class="r"><a href="markets.html">CX Markets</a></span>
+  <span><b>Preview</b> · play money only. Not investment advice.</span>
+  <span class="r"><span>Not affiliated with the creators shown</span></span>
 </div></div>
 <header><div class="wrap">
-  <a class="brand" href="./"><span class="seal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.95 11.34a0.33 0.33 0 1 0 0.66 0a0.33 0.33 0 1 0 -0.66 0M11.81 13.68a0.34 0.34 0 1 0 0.68 0a0.34 0.34 0 1 0 -0.68 0M12.97 10.27a0.35 0.35 0 1 0 0.70 0a0.35 0.35 0 1 0 -0.70 0M9.10 12.45a0.36 0.36 0 1 0 0.72 0a0.36 0.36 0 1 0 -0.72 0M14.09 13.57a0.37 0.37 0 1 0 0.75 0a0.37 0.37 0 1 0 -0.75 0M10.78 8.89a0.38 0.38 0 1 0 0.77 0a0.38 0.38 0 1 0 -0.77 0M9.99 15.11a0.39 0.39 0 1 0 0.79 0a0.39 0.39 0 1 0 -0.79 0M15.13 10.71a0.40 0.40 0 1 0 0.81 0a0.40 0.40 0 1 0 -0.81 0M7.88 10.47a0.41 0.41 0 1 0 0.83 0a0.41 0.41 0 1 0 -0.83 0M13.37 15.84a0.43 0.43 0 1 0 0.85 0a0.43 0.43 0 1 0 -0.85 0M12.90 7.75a0.44 0.44 0 1 0 0.87 0a0.44 0.44 0 1 0 -0.87 0M7.52 14.34a0.45 0.45 0 1 0 0.89 0a0.45 0.45 0 1 0 -0.89 0M16.29 13.04a0.46 0.46 0 1 0 0.91 0a0.46 0.46 0 1 0 -0.91 0M8.63 7.87a0.47 0.47 0 1 0 0.94 0a0.47 0.47 0 1 0 -0.94 0M10.85 17.19a0.48 0.48 0 1 0 0.96 0a0.48 0.48 0 1 0 -0.96 0M15.65 8.51a0.49 0.49 0 1 0 0.98 0a0.49 0.49 0 1 0 -0.98 0M5.92 11.77a0.50 0.50 0 1 0 1.00 0a0.50 0.50 0 1 0 -1.00 0M15.57 16.06a0.51 0.51 0 1 0 1.02 0a0.51 0.51 0 1 0 -1.02 0M11.21 6.09a0.52 0.52 0 1 0 1.04 0a0.52 0.52 0 1 0 -1.04 0M7.58 16.66a0.53 0.53 0 1 0 1.06 0a0.53 0.53 0 1 0 -1.06 0M17.63 11.17a0.54 0.54 0 1 0 1.08 0a0.54 0.54 0 1 0 -1.08 0M6.21 8.36a0.55 0.55 0 1 0 1.10 0a0.55 0.55 0 1 0 -1.10 0M12.87 18.36a0.56 0.56 0 1 0 1.13 0a0.56 0.56 0 1 0 -1.13 0M14.74 6.22a0.57 0.57 0 1 0 1.15 0a0.57 0.57 0 1 0 -1.15 0M4.93 14.07a0.58 0.58 0 1 0 1.17 0a0.58 0.58 0 1 0 -1.17 0M17.71 14.91a0.59 0.59 0 1 0 1.19 0a0.59 0.59 0 1 0 -1.19 0M8.66 5.47a0.60 0.60 0 1 0 1.21 0a0.60 0.60 0 1 0 -1.21 0M8.94 18.79a0.62 0.62 0 1 0 1.23 0a0.62 0.62 0 1 0 -1.23 0M17.87 8.58a0.63 0.63 0 1 0 1.25 0a0.63 0.63 0 1 0 -1.25 0M4.14 10.10a0.64 0.64 0 1 0 1.27 0a0.64 0.64 0 1 0 -1.27 0M15.46 18.39a0.65 0.65 0 1 0 1.29 0a0.65 0.65 0 1 0 -1.29 0M12.65 4.39a0.66 0.66 0 1 0 1.31 0a0.66 0.66 0 1 0 -1.31 0M5.13 16.80a0.67 0.67 0 1 0 1.34 0a0.67 0.67 0 1 0 -1.34 0M19.25 12.66a0.68 0.68 0 1 0 1.36 0a0.68 0.68 0 1 0 -1.36 0M5.83 6.07a0.69 0.69 0 1 0 1.38 0a0.69 0.69 0 1 0 -1.38 0M11.34 20.19a0.70 0.70 0 1 0 1.40 0a0.70 0.70 0 1 0 -1.40 0M16.87 5.85a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0M2.89 12.78a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M18.07 17.16a0.73 0.73 0 1 0 1.46 0a0.73 0.73 0 1 0 -1.46 0M9.71 3.50a0.74 0.74 0 1 0 1.48 0a0.74 0.74 0 1 0 -1.48 0M6.58 19.41a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M19.78 9.66a0.76 0.76 0 1 0 1.53 0a0.76 0.76 0 1 0 -1.53 0M3.25 7.91a0.77 0.77 0 1 0 1.55 0a0.77 0.77 0 1 0 -1.55 0M14.37 20.51a0.78 0.78 0 1 0 1.57 0a0.78 0.78 0 1 0 -1.57 0M14.67 3.50a0.79 0.79 0 1 0 1.59 0a0.79 0.79 0 1 0 -1.59 0M2.81 15.97a0.81 0.81 0 1 0 1.61 0a0.81 0.81 0 1 0 -1.61 0M20.15 14.76a0.82 0.82 0 1 0 1.63 0a0.82 0.82 0 1 0 -1.63 0M6.38 3.82a0.83 0.83 0 1 0 1.65 0a0.83 0.83 0 1 0 -1.65 0M9.15 21.36a0.84 0.84 0 1 0 1.67 0a0.84 0.84 0 1 0 -1.67 0M19.04 6.40a0.85 0.85 0 1 0 1.69 0a0.85 0.85 0 1 0 -1.69 0M1.44 10.79a0.86 0.86 0 1 0 1.72 0a0.86 0.86 0 1 0 -1.72 0M17.53 19.52a0.87 0.87 0 1 0 1.74 0a0.87 0.87 0 1 0 -1.74 0M11.49 2.04a0.88 0.88 0 1 0 1.76 0a0.88 0.88 0 1 0 -1.76 0M4.05 19.16a0.89 0.89 0 1 0 1.78 0a0.89 0.89 0 1 0 -1.78 0M21.24 11.48a0.90 0.90 0 1 0 1.80 0a0.90 0.90 0 1 0 -1.80 0"/></svg></span><span><span class="wm">CX</span><span class="tagline">CREATOR EXCHANGE</span></span></a>
-  <nav aria-label="Sections" id="nav"><a href="#market">Market</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="m-only" href="markets.html">CX Markets</a></nav>
+  <a class="brand" href="/"><span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="43.56" cy="55.90" r="2.23" fill="currentColor"/><circle cx="51.08" cy="37.70" r="2.37" fill="currentColor"/><circle cx="59.20" cy="62.00" r="2.50" fill="currentColor"/><circle cx="32.81" cy="46.96" r="2.63" fill="currentColor"/><circle cx="66.47" cy="39.52" r="2.77" fill="currentColor"/><circle cx="44.45" cy="70.65" r="2.90" fill="currentColor"/><circle cx="39.36" cy="29.51" r="3.03" fill="currentColor"/><circle cx="73.19" cy="58.47" r="3.17" fill="currentColor"/><circle cx="25.79" cy="59.99" r="3.30" fill="currentColor"/><circle cx="61.70" cy="25.00" r="3.43" fill="currentColor"/><circle cx="58.66" cy="77.62" r="3.57" fill="currentColor"/><circle cx="23.84" cy="34.84" r="3.70" fill="currentColor"/><circle cx="80.74" cy="43.24" r="3.83" fill="currentColor"/><circle cx="31.22" cy="76.72" r="3.97" fill="currentColor"/><circle cx="45.66" cy="16.47" r="4.10" fill="currentColor"/><circle cx="76.70" cy="72.50" r="4.23" fill="currentColor"/><circle cx="14.04" cy="51.49" r="4.37" fill="currentColor"/><circle cx="76.25" cy="23.88" r="4.50" fill="currentColor"/><circle cx="48.24" cy="88.01" r="4.63" fill="currentColor"/><circle cx="24.99" cy="20.03" r="4.77" fill="currentColor"/><circle cx="89.64" cy="55.33" r="4.90" fill="currentColor"/></svg></span><span><span class="wm">CX</span><span class="tagline">CREATOR EXCHANGE</span></span></a>
+  <nav aria-label="Sections" id="nav"><a href="#how">How it works</a><a href="#index">The real index</a><a href="#trade">Simple and Pro</a><a href="#rules">Rules</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="#join"><span class="long">Join the waitlist</span><span class="short">Waitlist</span></a>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span class="mt">Menu</span></button>
 </div><i class="prog" id="prog" aria-hidden="true"></i></header>
@@ -544,186 +570,127 @@ html.intro-lock{overflow:hidden}
 <section class="hero" id="top">
   <div class="wrap">
     <div class="eyebrow">The Creator Exchange · Play-money preview</div>
-    <h1><span class="w"><span style="--i:0">The</span></span> <span class="w"><span style="--i:1">stock</span></span> <span class="w"><span style="--i:2">market</span></span> <span class="w"><span style="--i:3">for</span></span> <em><span class="w"><span style="--i:4">creators.</span></span></em></h1>
+    <h1>Every creator <em>has a price.</em></h1>
     <div class="rule"></div>
     <div class="row">
-      <p class="lede">CX is building the marketplace where fans can own and trade CX Creator Units tied to creators' income, through licensed partners. The market on this site is a play-money preview.</p>
-      <div class="ctas"><a class="btn" href="markets.html">Try CX Markets</a><a class="more" href="#watch" id="watch-btn"><span aria-hidden="true">▶</span> Watch the film</a></div>
+      <p class="lede">Buy the creators you believe in. Sell short the ones running on hype. At the end of every quarter, each price resets to the creator's real index, built from official platform numbers.</p>
+      <div class="ctas"><a class="btn" href="#join">Join the waitlist</a><a class="more" href="#watch" id="watch-btn"><span aria-hidden="true">▶</span> Watch the film</a></div>
     </div>
-    <p class="fine">18+ · No real money · Not an offer of securities</p>
+    <p class="fine">Play money only · 18+ · Not investment advice</p>
   </div>
-  <div class="ticker" hidden><div class="tk-vp"><div class="ticker-in" id="ticker"></div></div><button class="lnk tk-btn" type="button" id="tk-pause" aria-pressed="false">Pause updates</button></div>
 </section>
 
-<section class="film" id="watch" aria-label="CX in 27 seconds"><div class="wrap">
-  <video id="film" src="film.mp4" poster="film.jpg" muted loop playsinline preload="metadata" aria-label="A 27-second film showing how CX works: listing a channel, the raise, the quick risk check, trading and the quarterly payout"></video>
-  <p class="film-cap"><span>CX in 27 seconds</span><button class="lnk" type="button" id="film-btn" aria-pressed="false">Pause</button></p>
-</div></section>
-
-<section class="plate" id="market"><div class="wrap">
-  <div class="pl"><span class="no">01 <i>/ 04</i></span><h2>The market</h2><p>Every listing trading on CX Markets right now. Example creators with simulated prices, in play money.</p></div>
-  <div class="pc">
-    <div class="idx" id="idx"><span class="label">CXC index</span><b id="idx-v">—</b><span class="ch n" id="idx-ch"></span></div>
-    <table class="mk"><caption hidden>Listings on CX Markets</caption><colgroup><col class="c-sym"><col class="c-spark"><col class="c-px"><col class="c-ch"></colgroup><tbody id="tape"><tr><td class="muted">Loading the market…</td></tr></tbody></table>
-    <div class="mft"><span id="upd">Loading…</span><button class="lnk" type="button" id="pause" aria-pressed="false">Pause updates</button><span class="chip">Simulated prices</span><a class="r" href="markets.html">Open CX Markets →</a></div>
-    <details class="about"><summary>About the CXC index</summary><p>The CXC index adds up the market value (last trade × units) of every listing that's trading and compares it with what the same listings were worth at their raise prices. It is based at 1,000, so 1,100 means trading listings are worth 10% more together than at their raises. Bigger listings move it more. Listings still taking bids aren't counted, and when a new listing opens it joins at its raise value. Change shown is since each listing's raise.</p></details>
-  </div>
+<section class="film" id="watch" aria-label="CX in 30 seconds"><div class="wrap">
+  <video id="film" src="/film.mp4" poster="/film.jpg" muted loop playsinline preload="metadata" aria-label="A 30-second film: pick a creator, buy or sell short, the real index, Pro, and the quarterly reset"></video>
+  <p class="film-cap"><span>CX in 30 seconds</span><button class="lnk" type="button" id="film-btn" aria-pressed="false">Pause</button></p>
 </div></section>
 
 <section class="plate" id="how"><div class="wrap">
-  <div class="pl"><span class="no">02 <i>/ 04</i></span><h2>How CX Creator Units work</h2><p>Creators keep their business exactly as it is. They sell fans a small, set share of their income.</p></div>
+  <div class="pl"><span class="k2">How it works</span><h2>How a creator's price works.</h2><p>Prices move freely with every trade. Once a quarter they meet the real numbers.</p></div>
   <div class="pc">
-    <ol class="steps">
-      <li><span class="k">I</span><h3>Sign</h3><p>The creator signs one contract that sells a small, set share of their income, say 2% to 10%, for money now. Income means platform payouts, sponsors and merch. The money goes to the creator.</p></li>
-      <li><span class="k">II</span><h3>Raise</h3><p>CX sets up and manages a small entity for each creator. It sells the units to fans on an SEC-registered crowdfunding portal. If the raise misses its goal, everyone gets their money back.</p></li>
-      <li><span class="k">III</span><h3>Get paid</h3><p>The creator's income goes through an outside payment agent. Every quarter fans' share is paid out, everyone sees the numbers at once, and an accountant checks them.</p></li>
-      <li><span class="k">IV</span><h3>Trade</h3><p>After the 12-month legal hold, fans can sell units to other fans, only through a licensed partner's trading system. The creator can buy all the units back at the 90-day average price plus 20%, never below what fans paid.</p></li>
+    <ol class="steps three">
+      <li><span class="k">I</span><h3>Pick a creator</h3><p>Every creator we track has a price, set by the size of their audience, how much they're watched and how fast they're growing.</p></li>
+      <li><span class="k">II</span><h3>Buy or sell short</h3><p>Buy if you think they'll grow. Sell short if you think the price has run ahead of the numbers. Each trade moves the price, and there are no caps.</p></li>
+      <li><span class="k">III</span><h3>The quarterly reset</h3><p>On the last day of each quarter, every price resets to the creator's real index. The gap between price and index is what you gain or lose.</p></li>
     </ol>
-    <details class="disc ex" id="example"><summary>Worked example: one made-up channel, from the raise to a year of payouts</summary><div class="calc" id="calc"></div><p class="callout" id="payout-note"></p></details>
-    <p class="more-info" style="margin-top:18px"><a href="info.html">More information</a> →</p>
+  </div>
+</div></section>
+
+<section class="plate" id="index"><div class="wrap">
+  <div class="pl"><span class="k2">The real index</span><h2>Built from numbers anyone can check.</h2><p>Each creator's real index blends four parts of their official platform data. Every part converts to CX$ at a fixed rate, so an index only moves when the creator's own numbers move. Each platform is scored only on what it reports.</p></div>
+  <div class="pc">
+    <div class="idxcard">
+      <div class="hd"><span class="label">MrBeast · real index</span><b class="n">CX$8,929.58</b></div>
+      <table class="tbl"><thead><tr><th>Part</th><th class="n">Weight</th><th class="n">Adds</th></tr></thead><tbody><tr><td><span class="dot" style="background:#F2C14E"></span>Audience<small>Followers on every platform · 679.7M followers</small></td><td class="n">40%</td><td class="n">+CX$3,583</td></tr><tr><td><span class="dot" style="background:#B8933B"></span>Attention<small>Views a month · 1.4B views</small></td><td class="n">30%</td><td class="n">+CX$2,366</td></tr><tr><td><span class="dot" style="background:#F6DFA4"></span>Momentum<small>New followers, last 28 days · +7.6M</small></td><td class="n">15%</td><td class="n">+CX$2,981</td></tr><tr><td><span class="dot" style="background:#4A4945"></span>Engagement<small>Likes and comments · from January</small></td><td class="n">15%</td><td class="n">–</td></tr></tbody></table>
+    </div>
+    <p class="note">Official YouTube, TikTok and Twitch data as of Dec 9, 2026. Views are estimated from recent uploads until 28 days of exact counts are in, and engagement starts in January.</p>
+    <table class="tbl" style="margin-top:48px"><caption hidden>Top creators by real index</caption><thead><tr><th class="rk">#</th><th>Creator</th><th class="n">Real index</th><th class="n hide-s">Followers</th><th class="n hide-s">Last 28 days</th></tr></thead><tbody><tr><td class="rk">1</td><td>MrBeast<small>Entertainment</small></td><td class="n">8,929.58</td><td class="n hide-s">679.7M</td><td class="n hide-s">+7.6M</td></tr><tr><td class="rk">2</td><td>Khaby Lame<small>Comedy</small></td><td class="n">1,390.99</td><td class="n hide-s">176.1M</td><td class="n hide-s">+213K</td></tr><tr><td class="rk">3</td><td>Charli D'Amelio<small>Lifestyle</small></td><td class="n">1,371.71</td><td class="n hide-s">169.6M</td><td class="n hide-s">+327K</td></tr><tr><td class="rk">4</td><td>Mark Rober<small>Science & Education</small></td><td class="n">1,307.08</td><td class="n hide-s">92.2M</td><td class="n hide-s">+2.1M</td></tr><tr><td class="rk">5</td><td>IShowSpeed<small>Streaming</small></td><td class="n">1,171.16</td><td class="n hide-s">63.7M</td><td class="n hide-s">+1.4M</td></tr><tr><td class="rk">6</td><td>Nick DiGiovanni<small>Food</small></td><td class="n">1,160.73</td><td class="n hide-s">63.2M</td><td class="n hide-s">+810K</td></tr><tr><td class="rk">7</td><td>Alan Chikin Chow<small>Comedy</small></td><td class="n">1,042.50</td><td class="n hide-s">122.2M</td><td class="n hide-s">+1M</td></tr><tr><td class="rk">8</td><td>Zach King<small>Entertainment</small></td><td class="n">1,001.90</td><td class="n hide-s">130.4M</td><td class="n hide-s">+62K</td></tr></tbody></table>
+    <p class="note">85 creators across YouTube, TikTok and Twitch. Listed from public data; creators can claim their page or ask to be removed.</p>
+  </div>
+</div></section>
+
+<section class="plate" id="trade"><div class="wrap">
+  <div class="pl"><span class="k2">Simple and Pro</span><h2>One account, two ways to trade.</h2><p>Start on your phone with Simple, or open Pro on a laptop for the full picture. Both use the same prices and the same account.</p></div>
+  <div class="pc shots">
+    <figure><img class="phone" src="img/app-creator.png" alt="The CX app showing MrBeast's price, chart and hype meter" width="440" height="900"><figcaption><b>Simple</b>One price, one chart, the hype meter, and a review step before every trade.</figcaption></figure>
+    <figure><img src="img/pro.png" alt="CX Pro with a screener, candle chart, order ticket and positions" width="1440" height="900"><figcaption><b>Pro</b>Screener, candles with the real-index line, slippage and liquidity, positions, and data access for funds.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="plate" id="rules"><div class="wrap">
+  <div class="pl"><span class="k2">Market rules</span><h2>The rules of the market.</h2><p>People only trade where they trust the rules. These are ours, in writing.</p></div>
+  <div class="pc">
+    <dl class="rules">
+      <div><dt>No insiders</dt><dd>Creators, their teams and CX staff can't trade creators they're connected to. We watch for unusual wins.</dd></div>
+      <div><dt>Official numbers</dt><dd>The index uses each platform's own data. We screen for bought followers and views, and keep a record of every number we use.</dd></div>
+      <div><dt>The same price for everyone</dt><dd>No early access and no special deals. Every trade moves the price the same way for everyone.</dd></div>
+      <div><dt>No caps or floors</dt><dd>Prices move freely between resets. The quarterly reset is what ties them back to reality.</dd></div>
+      <div><dt>Creators choose</dt><dd>Creators don't sign anything to be listed. They can claim their page or ask to be removed, and they can never trade their own.</dd></div>
+      <div><dt>Play money first</dt><dd>Everyone starts with CX$10,000. Your positions together can't be larger than your account, and nothing real goes in or out.</dd></div>
+    </dl>
   </div>
 </div></section>
 
 <section class="plate" id="join"><div class="wrap">
-  <div class="pl"><span class="no">03 <i>/ 04</i></span><h2>Join the waitlist</h2><p>CX runs on play money for now. Join to be one of the first creators to list, or one of the first investors to trade, when real offerings open.</p></div>
+  <div class="pl"><span class="k2">Waitlist</span><h2>Be first in the preview.</h2><p>The play-money market opens to the waitlist first. We'll only email you about CX.</p></div>
   <div class="pc">
     <form class="f" id="wform" novalidate>
       <fieldset class="roles"><legend>I'm a…</legend>
-        <label><input type="radio" name="role" value="creator" checked> Creator</label>
-        <label><input type="radio" name="role" value="investor"> Fan or investor</label>
-        <label><input type="radio" name="role" value="partner"> VC or partner</label>
+        <label><input type="radio" name="role" value="investor" checked> Fan</label>
+        <label><input type="radio" name="role" value="trader"> Trader or fund</label>
+        <label><input type="radio" name="role" value="creator"> Creator</label>
+        <label><input type="radio" name="role" value="partner"> Partner</label>
       </fieldset>
       <div class="row2">
         <div class="fld"><label for="w-name">Name</label><input id="w-name" maxlength="60" autocomplete="name"></div>
         <div class="fld"><label for="w-email">Email</label><input id="w-email" type="email" maxlength="120" autocomplete="email" required aria-describedby="w-email-err"><p class="err ferr" id="w-email-err" hidden></p></div>
       </div>
-      <div class="fld" id="w-handle-f"><label for="w-handle">Your main channel</label><input id="w-handle" maxlength="120" placeholder="youtube.com/@you"></div>
+      <div class="fld" id="w-handle-f" hidden><label for="w-handle">Your main channel</label><input id="w-handle" maxlength="120" placeholder="youtube.com/@you"></div>
       <div class="fld"><label for="w-note">Anything we should know? (optional)</label><textarea id="w-note" rows="3" maxlength="500"></textarea></div>
-      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="w-website">Leave this empty</label><input id="w-website" tabindex="-1" autocomplete="off"></div><!-- honeypot: only bots fill it -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="w-website">Leave this empty</label><input id="w-website" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="w-err" hidden></p>
       <button class="btn" id="w-go" type="submit">Join the waitlist</button>
-      <p class="hint">We'll only email you about CX. No spam, and you can ask us to delete your email anytime. See <a href="legal.html#privacy">privacy</a>.</p>
+      <p class="hint">No spam, and you can ask us to delete your email at any time. See <a href="/legal#privacy">privacy</a>.</p>
     </form>
-    <div class="ok" id="wdone" hidden><svg class="tick" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><path d="M11 18.5l4.6 4.6L25.5 13" pathLength="1"/></svg><b>You're on the list.</b> <span class="muted">We'll reach out before anything opens. In the meantime you can <a href="markets.html">try CX Markets</a> with play money.</span></div>
+    <div class="ok" id="wdone" hidden><svg class="tick" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17"/><path d="M11 18.5l4.6 4.6L25.5 13" pathLength="1"/></svg><b>You're on the list.</b> <span class="muted">We'll email you when the preview opens.</span></div>
   </div>
 </div></section>
 
 <section class="plate" id="faq"><div class="wrap">
-  <div class="pl"><span class="no">04 <i>/ 04</i></span><h2>Questions</h2><p>The rest is in the <a href="legal.html">terms, risks and the path to real money</a>.</p></div>
+  <div class="pl"><span class="k2">Questions</span><h2>What people ask.</h2><p>Something missing? Ask on the waitlist form and we'll answer.</p></div>
   <div class="pc qa">
-  <details class="disc" id="faq-real-money"><summary>Is this real money?</summary><p>Not yet. CX is a preview that runs on play money. Selling CX Creator Units to the public is a securities offering, so real offerings need an SEC exemption (Regulation Crowdfunding or Regulation A) and a registered funding portal or broker-dealer. No real money moves until that's in place.</p></details>
-  <details class="disc" id="faq-real-trading"><summary>How would real trading work?</summary><p>Today it's all play money. With real money, a creator's units would be sold through a registered crowdfunding portal. After the 12-month legal hold, fans could sell units to other fans inside the CX app, only through a licensed partner's trading system. Prices would move with each creator's quarterly income.</p></details>
-  <details class="disc" id="faq-what-you-own"><summary>What does a unit holder actually get?</summary><p>A small, set share of the creator's income, paid every quarter. Income means platform payouts, sponsors and merch. A unit is not a share in the creator. Holders don't own the creator's business or run their content. The income goes through an outside payment agent, and an accountant checks each quarter's numbers. A lawyer finalizes all the terms.</p></details>
-  <details class="disc" id="faq-creator-gives-up"><summary>What does a creator give up?</summary><p>A small, set share of their income, for example 2% to 10%, until they buy the units back. They don't form or change a company. They keep their business, their channel, their content rights and full creative control. They can buy all the units back at the 90-day average price plus 20%, never below what fans paid, and fans have to sell. Two missed quarterly reports force the buyback, and so does quitting. There's no buyback while the creator knows numbers fans don't.</p></details>
-  <details class="disc" id="faq-stay-listed"><summary>Why would a creator stay listed?</summary><p>There's no lock-in: the creator can buy all the units back. Instead, CX is building benefits for staying listed. The creator could raise again from the same fans at the market price, and the units' price would put a public value on their income. CX's flat fee would drop the longer they stay. Long-listed creators would be featured in the CX app and get verified numbers from their quarterly reports to show sponsors. They'd pick perks for unit holders. CX would run the reports and payouts, so staying would be less work than leaving.</p></details>
-  <details class="disc" id="faq-fees"><summary>What are the fees?</summary><p>None in this demo. It all runs on play money. With real money, CX would charge creators a flat software fee for setting up the raise, the holder page and the quarterly reports. The amount isn't set yet. CX doesn't take a cut of the money raised or of trades, takes nothing from fans' payouts, and never holds anyone's money. The portal that runs the raise charges its own fee.</p></details>
-  <details class="disc" id="faq-valuation"><summary>How are units priced in the preview?</summary><p>The preview uses a model. It takes what a unit would pay over a year at the creator's current income and divides it by a model yield. The yield is a risk rate minus 5% for growth. The risk rate is 15% a year, plus up to 10% for sponsor-heavy income and up to 10% for income that hasn't been verified. Sponsor money is less certain than platform payouts, so it counts for a little less. With real money, the price would come from fans trading units, and it would move with each creator's quarterly income.</p></details>
-  <details class="disc" id="faq-gigastar"><summary>How is this different from GigaStar?</summary><p>GigaStar lets fans invest in a share of a YouTube channel's ad revenue. CX Creator Units pay a share of all the creator's income, from every platform plus sponsors and merch. For the median YouTube creator in our research, about 70% of estimated revenue comes from outside YouTube ads. CX also gives every creator a public valuation before they list.</p></details>
-  <details class="disc more-q"><summary>Six more questions</summary>
-  <details class="disc" id="faq-revenue-drops"><summary>What if a creator stops posting or their revenue drops?</summary><p>Fans' share drops with it. It comes off the top of income, so a bad quarter means a smaller payout, and no income means no payout. That's the main risk, and it's why prices move. Creators have to file a quarterly report. Late filers are flagged, and trading can be halted. Two missed reports force the buyback, and so does quitting.</p></details>
-  <details class="disc" id="faq-who"><summary>Who can join?</summary><p>Anyone can browse CX Markets without an account. To trade you open an account, like at any broker: confirm your email, give your legal name and date of birth (you need to be 18 or older), answer a few questions about your finances and pass a short risk check. A creator can only list themselves, or list with the creator's written permission, and proves it with a code in their bio before anything goes live.</p></details>
-  <details class="disc" id="faq-numbers"><summary>Where do the numbers come from?</summary><p>Listings on CX Markets use what the creator files, and each revenue source shows whether the exchange could check it against a payout statement. The example listings are simulated.</p></details>
-  <details class="disc" id="faq-late-filing"><summary>What happens if a creator stops filing?</summary><p>A quarterly report is due 91 days after the last one. After that the listing is marked overdue, and 30 days later it's flagged as a late filer. Trading can be halted. Two missed reports in a row force a buyback of all the units at the 90-day average price plus 20%, never below what fans paid.</p></details>
-  <details class="disc" id="faq-payouts"><summary>How are payouts made in the preview?</summary><p>When a creator files a CX-Q, the units' share of that quarter's gross income (2% to 10%, picked when they list) is split across every unit. It lands in each holder's play-money cash straight away, before any costs come out. A quarter with no income pays nothing. That percentage is a share of the creator's income, not a return on what you paid.</p></details>
-  <details class="disc" id="faq-data"><summary>What data does CX keep?</summary><p>Your email, username and a scrambled (hashed) password, what you give when opening your account (legal name, date of birth, state and your answers about your finances), one sign-in cookie, your settings, and your trades, bids and payouts. No ads, no tracking or analytics scripts, and nothing is sold. You can download or delete your data in Settings on CX Markets. <a href="legal.html#privacy">Read the privacy section</a>.</p></details>
-  </details>
+  <details class="disc" id="faq-real-money"><summary>Is this real money?</summary><p>No. CX is a play-money preview: everyone starts with CX$10,000, and nothing real goes in or out. A real-money version would only run through a licensed exchange, and nothing like that is live.</p></details>
+  <details class="disc" id="faq-creators"><summary>Do creators sign anything?</summary><p>No. Every creator we track is listed from public numbers. They can claim their page or ask to be removed at any time, and they can never trade their own contract.</p></details>
+  <details class="disc" id="faq-numbers"><summary>Where do the numbers come from?</summary><p>From each platform's official data: followers, views and growth, updated daily. Each part of the index converts to CX$ at a fixed rate, and we keep a record of every number used.</p></details>
+  <details class="disc" id="faq-reset"><summary>What happens on reset day?</summary><p>On the last day of each quarter, every price goes back to the creator's real index. If you bought below it you gain the difference; if you bought above it you lose it. Your positions carry on into the next quarter.</p></details>
+  <details class="disc" id="faq-short"><summary>What does selling short mean?</summary><p>You sell contracts you don't hold and buy them back later. If the price falls you keep the difference, and if it rises you pay it. It's how you bet that a creator's price has run ahead of the numbers.</p></details>
+  <details class="disc" id="faq-affiliated"><summary>Is CX connected to the creators shown?</summary><p>No. CX is not affiliated with, sponsored by or endorsed by any creator shown.</p></details>
+  <details class="disc" id="faq-who"><summary>Who is building CX?</summary><p>CX is being built by students at UC Berkeley's Haas School of Business.</p></details>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="./"><span class="seal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.95 11.34a0.33 0.33 0 1 0 0.66 0a0.33 0.33 0 1 0 -0.66 0M11.81 13.68a0.34 0.34 0 1 0 0.68 0a0.34 0.34 0 1 0 -0.68 0M12.97 10.27a0.35 0.35 0 1 0 0.70 0a0.35 0.35 0 1 0 -0.70 0M9.10 12.45a0.36 0.36 0 1 0 0.72 0a0.36 0.36 0 1 0 -0.72 0M14.09 13.57a0.37 0.37 0 1 0 0.75 0a0.37 0.37 0 1 0 -0.75 0M10.78 8.89a0.38 0.38 0 1 0 0.77 0a0.38 0.38 0 1 0 -0.77 0M9.99 15.11a0.39 0.39 0 1 0 0.79 0a0.39 0.39 0 1 0 -0.79 0M15.13 10.71a0.40 0.40 0 1 0 0.81 0a0.40 0.40 0 1 0 -0.81 0M7.88 10.47a0.41 0.41 0 1 0 0.83 0a0.41 0.41 0 1 0 -0.83 0M13.37 15.84a0.43 0.43 0 1 0 0.85 0a0.43 0.43 0 1 0 -0.85 0M12.90 7.75a0.44 0.44 0 1 0 0.87 0a0.44 0.44 0 1 0 -0.87 0M7.52 14.34a0.45 0.45 0 1 0 0.89 0a0.45 0.45 0 1 0 -0.89 0M16.29 13.04a0.46 0.46 0 1 0 0.91 0a0.46 0.46 0 1 0 -0.91 0M8.63 7.87a0.47 0.47 0 1 0 0.94 0a0.47 0.47 0 1 0 -0.94 0M10.85 17.19a0.48 0.48 0 1 0 0.96 0a0.48 0.48 0 1 0 -0.96 0M15.65 8.51a0.49 0.49 0 1 0 0.98 0a0.49 0.49 0 1 0 -0.98 0M5.92 11.77a0.50 0.50 0 1 0 1.00 0a0.50 0.50 0 1 0 -1.00 0M15.57 16.06a0.51 0.51 0 1 0 1.02 0a0.51 0.51 0 1 0 -1.02 0M11.21 6.09a0.52 0.52 0 1 0 1.04 0a0.52 0.52 0 1 0 -1.04 0M7.58 16.66a0.53 0.53 0 1 0 1.06 0a0.53 0.53 0 1 0 -1.06 0M17.63 11.17a0.54 0.54 0 1 0 1.08 0a0.54 0.54 0 1 0 -1.08 0M6.21 8.36a0.55 0.55 0 1 0 1.10 0a0.55 0.55 0 1 0 -1.10 0M12.87 18.36a0.56 0.56 0 1 0 1.13 0a0.56 0.56 0 1 0 -1.13 0M14.74 6.22a0.57 0.57 0 1 0 1.15 0a0.57 0.57 0 1 0 -1.15 0M4.93 14.07a0.58 0.58 0 1 0 1.17 0a0.58 0.58 0 1 0 -1.17 0M17.71 14.91a0.59 0.59 0 1 0 1.19 0a0.59 0.59 0 1 0 -1.19 0M8.66 5.47a0.60 0.60 0 1 0 1.21 0a0.60 0.60 0 1 0 -1.21 0M8.94 18.79a0.62 0.62 0 1 0 1.23 0a0.62 0.62 0 1 0 -1.23 0M17.87 8.58a0.63 0.63 0 1 0 1.25 0a0.63 0.63 0 1 0 -1.25 0M4.14 10.10a0.64 0.64 0 1 0 1.27 0a0.64 0.64 0 1 0 -1.27 0M15.46 18.39a0.65 0.65 0 1 0 1.29 0a0.65 0.65 0 1 0 -1.29 0M12.65 4.39a0.66 0.66 0 1 0 1.31 0a0.66 0.66 0 1 0 -1.31 0M5.13 16.80a0.67 0.67 0 1 0 1.34 0a0.67 0.67 0 1 0 -1.34 0M19.25 12.66a0.68 0.68 0 1 0 1.36 0a0.68 0.68 0 1 0 -1.36 0M5.83 6.07a0.69 0.69 0 1 0 1.38 0a0.69 0.69 0 1 0 -1.38 0M11.34 20.19a0.70 0.70 0 1 0 1.40 0a0.70 0.70 0 1 0 -1.40 0M16.87 5.85a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0M2.89 12.78a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M18.07 17.16a0.73 0.73 0 1 0 1.46 0a0.73 0.73 0 1 0 -1.46 0M9.71 3.50a0.74 0.74 0 1 0 1.48 0a0.74 0.74 0 1 0 -1.48 0M6.58 19.41a0.75 0.75 0 1 0 1.50 0a0.75 0.75 0 1 0 -1.50 0M19.78 9.66a0.76 0.76 0 1 0 1.53 0a0.76 0.76 0 1 0 -1.53 0M3.25 7.91a0.77 0.77 0 1 0 1.55 0a0.77 0.77 0 1 0 -1.55 0M14.37 20.51a0.78 0.78 0 1 0 1.57 0a0.78 0.78 0 1 0 -1.57 0M14.67 3.50a0.79 0.79 0 1 0 1.59 0a0.79 0.79 0 1 0 -1.59 0M2.81 15.97a0.81 0.81 0 1 0 1.61 0a0.81 0.81 0 1 0 -1.61 0M20.15 14.76a0.82 0.82 0 1 0 1.63 0a0.82 0.82 0 1 0 -1.63 0M6.38 3.82a0.83 0.83 0 1 0 1.65 0a0.83 0.83 0 1 0 -1.65 0M9.15 21.36a0.84 0.84 0 1 0 1.67 0a0.84 0.84 0 1 0 -1.67 0M19.04 6.40a0.85 0.85 0 1 0 1.69 0a0.85 0.85 0 1 0 -1.69 0M1.44 10.79a0.86 0.86 0 1 0 1.72 0a0.86 0.86 0 1 0 -1.72 0M17.53 19.52a0.87 0.87 0 1 0 1.74 0a0.87 0.87 0 1 0 -1.74 0M11.49 2.04a0.88 0.88 0 1 0 1.76 0a0.88 0.88 0 1 0 -1.76 0M4.05 19.16a0.89 0.89 0 1 0 1.78 0a0.89 0.89 0 1 0 -1.78 0M21.24 11.48a0.90 0.90 0 1 0 1.80 0a0.90 0.90 0 1 0 -1.80 0"/></svg></span><span><span class="wm">CX</span><span class="tagline">CREATOR EXCHANGE</span></span></a><p class="asof" id="f-asof"></p></div>
-    <div><h4>Product</h4><a href="markets.html">CX Markets</a></div>
-    <div><h4>Learn</h4><a href="#market">The market</a><a href="#how">How it works</a><a href="#example">Worked example</a><a href="#faq">FAQ</a></div>
-    <div><h4>Legal</h4><a href="legal.html#terms">Terms of use</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#risks">Risks</a><a href="legal.html#path">The path to real money</a></div>
+    <div><a class="brand" href="/"><span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="43.56" cy="55.90" r="2.23" fill="currentColor"/><circle cx="51.08" cy="37.70" r="2.37" fill="currentColor"/><circle cx="59.20" cy="62.00" r="2.50" fill="currentColor"/><circle cx="32.81" cy="46.96" r="2.63" fill="currentColor"/><circle cx="66.47" cy="39.52" r="2.77" fill="currentColor"/><circle cx="44.45" cy="70.65" r="2.90" fill="currentColor"/><circle cx="39.36" cy="29.51" r="3.03" fill="currentColor"/><circle cx="73.19" cy="58.47" r="3.17" fill="currentColor"/><circle cx="25.79" cy="59.99" r="3.30" fill="currentColor"/><circle cx="61.70" cy="25.00" r="3.43" fill="currentColor"/><circle cx="58.66" cy="77.62" r="3.57" fill="currentColor"/><circle cx="23.84" cy="34.84" r="3.70" fill="currentColor"/><circle cx="80.74" cy="43.24" r="3.83" fill="currentColor"/><circle cx="31.22" cy="76.72" r="3.97" fill="currentColor"/><circle cx="45.66" cy="16.47" r="4.10" fill="currentColor"/><circle cx="76.70" cy="72.50" r="4.23" fill="currentColor"/><circle cx="14.04" cy="51.49" r="4.37" fill="currentColor"/><circle cx="76.25" cy="23.88" r="4.50" fill="currentColor"/><circle cx="48.24" cy="88.01" r="4.63" fill="currentColor"/><circle cx="24.99" cy="20.03" r="4.77" fill="currentColor"/><circle cx="89.64" cy="55.33" r="4.90" fill="currentColor"/></svg></span><span><span class="wm">CX</span><span class="tagline">CREATOR EXCHANGE</span></span></a></div>
+    <div><h4>Product</h4><a href="#how">How it works</a><a href="#index">The real index</a><a href="#trade">Simple and Pro</a></div>
+    <div><h4>Trust</h4><a href="#rules">Market rules</a><a href="#faq">FAQ</a><a href="#join">Contact</a></div>
+    <div><h4>Legal</h4><a href="/legal#terms">Terms of use</a><a href="/legal#privacy">Privacy</a><a href="/legal#risks">Risks</a></div>
   </div>
-  <p>CX is a preview using play money. It is not a registered exchange, broker-dealer or funding portal, and nothing on this site is an offer to sell or a solicitation to buy securities. Example listings and their price histories are simulated.</p>
+  <p>CX is a play-money preview. It is not an exchange, broker or investment adviser, and nothing on this site is investment advice or an offer of any financial product. CX is not affiliated with, sponsored by or endorsed by the creators shown. Real index figures come from official platform data; preview prices are set by play-money trades.</p>
 </div></footer>
-
 <script type="module">
-import { indexLevel, money, GROWTH, YIELD_MIN, YIELD_MAX } from './engine.js';
 const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// $1.2M, $850K, $2M: one decimal at most, no trailing .0, and 999,950 rounds up to $1M rather than $1000K
-const big = x => { const a = Math.abs(x), [d, u] = a >= 999.95e6 ? [1e9, 'B'] : a >= 999.95e3 ? [1e6, 'M'] : a >= 999.5 ? [1e3, 'K'] : [1, ''];
-  return (x < 0 ? '−' : '') + '$' + (a / d).toFixed(u ? 1 : 0).replace(/\.0$/, '') + u; };
-const pct = (x, d = 1) => { const v = Math.abs(x * 100).toFixed(d); return (+v ? (x > 0 ? '+' : '−') : '') + v + '%'; }; // real minus sign; no −0.0%
-const date = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-const hhmmss = t => new Date(t).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZoneName: 'short' });
+// The waitlist form posts straight to CX HQ, where the team sees sign-ups. HQ checks the email again.
 async function api(path, body) {
-  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CX': '1' }, body: JSON.stringify(body) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(j.error || 'Something went wrong. Try again.'), { status: r.status }); // status tells "not found" from "broken"
-  return j;
+  const trader = body.role === 'trader';
+  const r = await fetch('https://hq.creatorexchange.trade/public/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...body, role: trader ? 'investor' : body.role, note: (trader ? '[trader or fund] ' : '') + (body.note || '') }) }).catch(() => null);
+  if (r && r.status === 429) throw Object.assign(new Error('Too many sign-ups from your network. Try again in an hour.'), { status: 429 });
+  if (r && r.status === 400) throw Object.assign(new Error('Enter a valid email address.'), { status: 400 });
+  if (!r || !r.ok) throw Object.assign(new Error("Couldn't reach CX right now. Please try again in a minute."), { status: r ? r.status : 0 });
+  return { ok: true };
 }
-
-/* the live board: refreshes every 20 seconds unless paused, and keeps the last good numbers if an update fails */
-let owner = false, lastOk = 0, paused = false, timer = 0;
-const prevPx = new Map(); // last price shown per ticker, so a move can flash
-function spark(pts, up) { // whole history since the raise, thinned to ~90 points by the server, colored like the change column
-  if (pts.length < 2) return '';
-  const lo = Math.min(...pts), hi = Math.max(...pts), w = 120, ht = 28;
-  const d = pts.map((p, i) => `${(i / (pts.length - 1) * w).toFixed(1)},${(ht - 2 - (p - lo) / ((hi - lo) || 1) * (ht - 4)).toFixed(1)}`).join(' ');
-  return `<svg class="spark" width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}" aria-hidden="true"><polyline points="${d}" fill="none" stroke="var(${up ? '--up' : '--down'})" stroke-width="1.6"/></svg>`;
-}
-function board(st) {
-  owner = !!(st.me && st.me.owner);
-  const live = st.stocks.filter(s => s.status === 'open'), lvl = indexLevel(st.stocks);
-  $('#idx-v').textContent = lvl ? lvl.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—';
-  $('#idx-ch').className = `ch n ${lvl >= 1000 ? 'up' : 'down'}`; $('#idx-ch').textContent = lvl ? pct(lvl / 1000 - 1) + ' since the raises' : '';
-  const roadshow = st.stocks.filter(s => s.status === 'roadshow');
-  $('#tape').innerHTML = live.map(s => { const c = s.last / s.ipoPrice - 1, was = prevPx.get(s.ticker), fl = was == null || was === s.last ? '' : s.last > was ? ' fl-up' : ' fl-dn'; prevPx.set(s.ticker, s.last);
-    return `<tr data-href="markets.html?t=${esc(s.ticker)}"><td><a href="markets.html?t=${esc(s.ticker)}"><span class="sym">${esc(s.ticker)}</span> <span class="muted hide-s">${esc(s.name)}</span></a></td><td>${spark(s.spark, c >= 0)}</td><td class="n${fl}" style="text-align:right">${money(s.last)}</td><td class="n ${c >= 0 ? 'up' : 'down'}" style="text-align:right">${pct(c)}</td></tr>`; }).join('')
-    + roadshow.map(s => `<tr data-href="markets.html?t=${esc(s.ticker)}"><td><a href="markets.html?t=${esc(s.ticker)}"><span class="sym">${esc(s.ticker)}</span> <span class="muted hide-s">${esc(s.name)}</span></a></td><td colspan="3" style="text-align:right"><a href="markets.html?t=${esc(s.ticker)}" style="color:var(--link)">Raise taking bids →</a></td></tr>`).join('')
-    || '<tr><td class="muted">No listings yet.</td></tr>';
-  // the hero tape: one real set of prices, then visual copies (hidden from screen readers and Tab) so it loops seamlessly
-  const items = (tab = '') => live.map(s => { const c = s.last / s.ipoPrice - 1; return `<a href="markets.html?t=${esc(s.ticker)}"${tab}><b>${esc(s.ticker)}</b><span class="n">${money(s.last)}</span><span class="n ${c >= 0 ? 'up' : 'down'}">${pct(c)}</span></a>`; }).join('')
-    + roadshow.map(s => `<a href="markets.html?t=${esc(s.ticker)}"${tab}><b>${esc(s.ticker)}</b><span>Raise taking bids</span></a>`).join('');
-  const n = live.length + roadshow.length, reps = Math.max(1, Math.ceil(10 / Math.max(1, n)));
-  $('.ticker').hidden = !n;
-  $('#ticker').style.setProperty('--dur', Math.max(30, n * reps * 5) + 's');
-  const copy = `<span class="tape-copy" aria-hidden="true">${items(' tabindex="-1"')}</span>`;
-  $('#ticker').innerHTML = `<span class="half">${items()}${copy.repeat(reps - 1)}</span><span class="half tape-copy" aria-hidden="true">${copy.repeat(reps)}</span>`;
-}
-async function tick() {
-  try {
-    const st = await api('/api/state'); if (paused && lastOk) return; // paused while the request was out
-    board(st);
-    lastOk = Date.now(); $('#upd').textContent = (paused ? 'Paused · updated ' : 'Updated ') + hhmmss(lastOk);
-  } catch {
-    $('#upd').innerHTML = `Updates unavailable${lastOk ? ' · last ' + hhmmss(lastOk) : ''} · <button class="lnk" type="button" data-retry>Retry</button>`;
-    if (!lastOk) { $('#tape').innerHTML = '<tr><td class="muted">The market is offline right now.</td></tr>'; }
-  }
-}
-const schedule = () => { clearInterval(timer); timer = paused ? 0 : setInterval(() => { if (!document.hidden) tick(); }, 20000); };
-function setPaused(v) { // the board's button and the tape's button share one state: no new prices and a still tape
-  paused = v; document.documentElement.classList.toggle('prices-paused', v);
-  for (const b of [$('#pause'), $('#tk-pause')]) { b.textContent = v ? 'Resume updates' : 'Pause updates'; b.setAttribute('aria-pressed', String(v)); }
-  if (v) { if (lastOk) $('#upd').textContent = 'Paused · updated ' + hhmmss(lastOk); } else tick();
-  schedule();
-}
-$('#pause').addEventListener('click', () => setPaused(!paused)); $('#tk-pause').addEventListener('click', () => setPaused(!paused));
-document.addEventListener('click', e => { if (e.target.closest('[data-retry]')) tick(); });
-tick(); schedule();
-
-document.addEventListener('click', e => { const tr = e.target.closest('tr[data-href]'); if (tr && !e.target.closest('a')) location.href = tr.dataset.href; });
-
-/* worked example: the one example in docs/CX-FACTS.md, made-up numbers */
-{
-  const col = (k, h, rows, note) => `<div><span class="k">${k}</span><h3>${h}</h3><table><tbody>${rows.map(([a, b, t]) => `<tr${t ? ' class="t"' : ''}><td>${a}</td><td class="n">${b}</td></tr>`).join('')}</tbody></table><p>${note}</p></div>`;
-  $('#calc').innerHTML =
-    col('I', 'The raise', [['Sells 2% of its income', '$100,000'], ['Portal fee, 7.9%', '−$7,900'], ['The creator keeps', '$92,100', 1]],
-      'The portal that runs the raise charges its own fee. CX takes no cut of the money raised.')
-    + col('II', 'A month', [['Channel income', '$40,000'], ['Fans’ 2%', '$800', 1]],
-      'Fans’ share comes off the top of income, so a bad month means a smaller payout, never a fixed bill.')
-    + col('III', 'A quarter', [['Fans’ 2%, three months', '$2,400', 1]],
-      'Paid out every quarter. Everyone sees the numbers at once, and an accountant checks them.')
-    + col('IV', 'A year', [['Paid to fans', '$9,600'], ['On the $100,000 they paid', '9.6%', 1]],
-      'Before taxes. If income doubles, fans get about $19,200. If it halves, about $4,800.');
-  $('#payout-note').innerHTML = '<b>Example only, not a promised return.</b> Fans’ 2% moves with the channel’s income every quarter, and you can lose money.';
-}
-
 /* film: plays only while on screen, never for reduced motion (a still frame and native controls instead) */
 { const v = $('#film'), b = $('#film-btn'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused = calm;
@@ -731,10 +698,8 @@ document.addEventListener('click', e => { const tr = e.target.closest('tr[data-h
   if (calm) v.controls = true;
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !paused) v.play().catch(() => {}); else v.pause(); }, { threshold: .25 }).observe(v);
   b.addEventListener('click', () => { paused = !paused; paused ? v.pause() : v.play().catch(() => {}); sync(); });
-  // the hero's "Watch the film" jumps down to it and plays it from the start
   $('#watch-btn').addEventListener('click', e => { e.preventDefault(); v.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); paused = false; v.currentTime = 0; v.play().catch(() => {}); sync(); });
   sync(); }
-
 /* waitlist */
 const roleChanged = () => { const r = document.querySelector('input[name=role]:checked').value; $('#w-handle-f').hidden = r !== 'creator'; };
 document.querySelectorAll('input[name=role]').forEach(r => r.addEventListener('change', roleChanged));
