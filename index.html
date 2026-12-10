@@ -525,7 +525,7 @@ footer .copy{margin-top:18px;color:var(--muted)}
       let x = gx[i], y = gy2[i];
       if (e < 1) { const k = Math.sin(e * Math.PI) * .2, dx = gx[i] - sx[i], dy = gy2[i] - sy[i];
         x = sx[i] + dx * e - dy * k + (1 - e) * Math.sin(t * 1.2 + ph[i]) * 6; y = sy[i] + dy * e + dx * k + (1 - e) * Math.cos(t + ph[i]) * 6; }
-      let gold = e < 1 && i % 9 === 0; // gold pollen while the dots gather, in every version
+      let gold = i % 9 === 0; // gold pollen specks: while the dots gather and after they land (Julian, Dec 10: keep the specks)
       for (let q = 0; !gold && e >= 1 && q < G.length; q++) { const dx = x - G[q][0], dy = y - G[q][1]; if (dx * dx + dy * dy < G[q][2] * G[q][2]) gold = true; }
       if (!gold && GOLD === 'rim' && HL > 0) { const dx = x - HP.cx, dy = HP.cy - y, dd = Math.hypot(dx, dy); if (dd < HL * 1.08 && dd > HL * .78) gold = (dx * LIGHT[0] + dy * LIGHT[1]) / dd > .74; }
       if (!gold && GOLD === 'core' && (x - HP.cx) ** 2 + (y - HP.cy) ** 2 < (HL * .21) ** 2) gold = true;
