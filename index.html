@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CX: The Creator Exchange</title>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
-<meta name="description" content="Buy the creators you believe in. Sell short the ones running on hype. Every quarter, prices reset to each creator's real index, built from official platform numbers. A play-money preview.">
+<meta name="description" content="Buy the creators you believe in. Sell short the ones running on hype. Every price moves with trading, next to the creator's real index from official platform numbers. A play-money preview.">
 <meta property="og:image" content="https://creatorexchange.trade/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://creatorexchange.trade/img/og.png">
 <meta property="og:title" content="CX: The Creator Exchange">
-<meta property="og:description" content="Buy the creators you believe in. Sell short the ones running on hype. Every quarter, prices reset to each creator's real index, built from official platform numbers. A play-money preview.">
+<meta property="og:description" content="Buy the creators you believe in. Sell short the ones running on hype. Every price moves with trading, next to the creator's real index from official platform numbers. A play-money preview.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
@@ -368,6 +368,69 @@ footer .copy{margin-top:18px;color:var(--muted)}
 .rules dt{font:400 22px/1.2 var(--serif);margin-bottom:8px}
 .rules dd{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
 @media (max-width:900px){.steps.three,.rules{grid-template-columns:1fr}}
+
+/* Dec 10 layout */
+.wrap{max-width:1200px}
+.plate>.wrap{padding-block:112px}
+.pl .k2{margin-bottom:20px}
+.pl h2{font:400 44px/1.1 var(--serif);letter-spacing:-.005em;margin:0 0 18px}
+.pl p{font-size:16px;line-height:1.7;color:var(--ink-2);max-width:34em;margin:0}
+.pl .note{font-size:13px;color:var(--muted);margin-top:20px;max-width:34em}
+.stack .pl{max-width:720px;margin-bottom:56px}
+#index>.wrap,#faq>.wrap,#join>.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start;max-width:1200px;padding-block:112px}
+#index .pl,#faq .pl,#join .pl{position:sticky;top:112px;text-align:left;margin:0}
+#join .pl p{margin-inline:0}
+.card,.idxcard,.topcard,.formcard{background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.cards3 .card{padding:32px 30px 34px}
+.cards3 .num{display:block;font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:40px}
+.cards3 h3,.cards3 dt{font:400 23px/1.2 var(--serif);margin:0 0 12px;color:var(--ink)}
+.cards3 p,.cards3 dd{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2)}
+#index .pc{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.idxcard .hd{padding:26px 28px}
+.idxcard .tbl td,.idxcard .tbl th,.topcard .tbl td,.topcard .tbl th{padding-left:28px;padding-right:28px}
+.idxcard .tbl th,.topcard .tbl th{padding-top:20px}
+.idxcard .tbl tr:last-child td,.topcard .tbl tr:last-child td{border-bottom:0}
+#index .pc>.note{margin:4px 0 0}
+.topcard .tbl td:nth-child(2){white-space:nowrap}
+.topcard,.idxcard{overflow-x:auto}
+#faq .qa{max-width:none}
+.formcard{padding:36px}
+#join .roles{justify-content:flex-start;margin:0 0 8px}
+#join .roles legend{margin-inline:0}
+.roles label{border-radius:999px;padding:9px 18px;min-height:42px}
+form.f{gap:22px}
+.fld input,.fld textarea{border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;background:var(--page)}
+.fld input:focus,.fld textarea:focus{border-color:var(--ink)}
+.ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.ticks li{position:relative;padding-left:26px;font-size:15px;color:var(--ink-2)}
+.ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:rotate(-45deg)}
+.hero .wrap:not(.facts-wrap){align-items:center;text-align:center}
+.hero h1{max-width:none;margin:0 auto}
+.hero .lede{margin:32px auto 0;max-width:34em}
+.hero .ctas{justify-content:center;margin-top:36px}
+.hero .fine{margin-top:22px}
+.hero .facts-wrap{flex:none;display:block;width:100%;padding-block:0 64px}
+.facts{margin:0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.facts div{padding:26px 28px 24px}
+.facts div:first-child{padding-left:0}
+@media (max-width:900px){
+  .plate>.wrap,#index>.wrap,#faq>.wrap,#join>.wrap{padding-block:72px}
+  #index>.wrap,#faq>.wrap,#join>.wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  #index .pl,#faq .pl,#join .pl{position:static}
+  .stack .pl{margin-bottom:36px}
+  .pl h2{font-size:34px}
+  .cards3{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cards3 .num{margin-bottom:24px}
+  .formcard{padding:24px 20px}
+  .idxcard .hd{padding:20px 16px}
+  .idxcard .tbl td,.idxcard .tbl th,.topcard .tbl td,.topcard .tbl th{padding-left:16px;padding-right:16px}
+  .idxcard .hd b{font-size:32px}
+  .facts div{padding:20px 16px 18px 0}
+  .facts div+div{padding-left:16px}
+  .facts div:nth-child(3){padding-left:0}
+  .hero .facts-wrap{padding-bottom:40px}
+}
 </style>
 </head>
 <body>
@@ -576,58 +639,54 @@ footer .copy{margin-top:18px;color:var(--muted)}
   <div class="wrap">
     <div class="eyebrow">The Creator Exchange · Play-money preview</div>
     <h1>Every creator <em>has a price.</em></h1>
-    <div class="rule"></div>
-    <div class="row">
-      <p class="lede">Buy the creators you believe in. Sell short the ones running on hype. At the end of every quarter, each price resets to the creator's real index, built from official platform numbers.</p>
-      <div class="ctas"><a class="btn" href="#join">Join the waitlist</a><a class="more" href="#how">How it works <span aria-hidden="true">→</span></a></div>
-    </div>
+    <p class="lede">Buy the creators you believe in. Sell short the ones running on hype. Every price moves with trading, right next to the creator's real index, built from official platform numbers.</p>
+    <div class="ctas"><a class="btn" href="#join">Join the waitlist</a><a class="more" href="#how">How it works <span aria-hidden="true">→</span></a></div>
     <p class="fine">Play money only · 18+ · Not investment advice</p>
+  </div>
+  <div class="wrap facts-wrap">
     <dl class="facts">
-      <div><dt>Creators listed</dt><dd>85</dd></div>
+      <div><dt>Creators listed</dt><dd>85</dd><span>From 1.6M to 680M followers</span></div>
       <div><dt>Platforms</dt><dd>3</dd><span>YouTube, TikTok, Twitch</span></div>
       <div><dt>Real index</dt><dd>Daily</dd><span>From official platform data</span></div>
-      <div><dt>Next reset</dt><dd>Dec 31</dd><span>Last day of the quarter</span></div>
+      <div><dt>Play money</dt><dd>CX$10K</dd><span>Per account, nothing real in or out</span></div>
     </dl>
   </div>
 </section>
 
-
-<section class="plate" id="how"><div class="wrap">
-  <div class="pl"><span class="k2">How it works</span><h2>How a creator's price works.</h2><p>Prices move freely with every trade. Once a quarter they meet the real numbers.</p></div>
-  <div class="pc">
-    <ol class="steps three">
-      <li><span class="k">I</span><h3>Pick a creator</h3><p>Every creator we track has a price, set by the size of their audience, how much they're watched and how fast they're growing.</p></li>
-      <li><span class="k">II</span><h3>Buy or sell short</h3><p>Buy if you think they'll grow. Sell short if you think the price has run ahead of the numbers. Each trade moves the price, and there are no caps.</p></li>
-      <li><span class="k">III</span><h3>The quarterly reset</h3><p>On the last day of each quarter, every price resets to the creator's real index. The gap between price and index is what you gain or lose.</p></li>
-    </ol>
-  </div>
+<section class="plate stack" id="how"><div class="wrap">
+  <div class="pl"><span class="k2">How it works</span><h2>How a creator's price works.</h2><p>Prices move freely with every trade. The real index shows where the numbers are.</p></div>
+  <ol class="cards3">
+    <li class="card"><span class="num">01</span><h3>Pick a creator</h3><p>Every creator we track has a real index, built from the size of their audience, how much they're watched and how fast they're growing. Their price starts there.</p></li>
+    <li class="card"><span class="num">02</span><h3>Buy or sell short</h3><p>Buy if you think they'll grow. Sell short if you think the price has run ahead of the numbers. Each trade moves the price, and there are no caps.</p></li>
+    <li class="card"><span class="num">03</span><h3>Watch the gap</h3><p>Every price sits next to the creator's real index. When the price runs ahead of the numbers, the gap is hype, and traders decide whether it closes.</p></li>
+  </ol>
 </div></section>
 
 <section class="plate" id="index"><div class="wrap">
-  <div class="pl"><span class="k2">The real index</span><h2>Built from numbers anyone can check.</h2><p>Each creator's real index blends four parts of their official platform data. Every part converts to CX$ at a fixed rate, so an index only moves when the creator's own numbers move. Each platform is scored only on what it reports.</p></div>
+  <div class="pl"><span class="k2">The real index</span><h2>Built from numbers anyone can check.</h2><p>Each creator's real index blends four parts of their official platform data. Every part converts to CX$ at a fixed rate, so an index only moves when the creator's own numbers move. Each platform is scored only on what it reports.</p>
+    <p class="note">Official YouTube, TikTok and Twitch data as of Dec 9, 2026. Views are estimated from recent uploads until 28 days of exact counts are in, and engagement starts in January.</p></div>
   <div class="pc">
     <div class="idxcard">
       <div class="hd"><span class="label">MrBeast · real index</span><b class="n">CX$8,929.58</b></div>
       <table class="tbl"><thead><tr><th>Part</th><th class="n">Weight</th><th class="n">Adds</th></tr></thead><tbody><tr><td><span class="dot" style="background:#F2C14E"></span>Audience<small>Followers on every platform · 679.7M followers</small></td><td class="n">40%</td><td class="n">+CX$3,583</td></tr><tr><td><span class="dot" style="background:#B8933B"></span>Attention<small>Views a month · 1.4B views</small></td><td class="n">30%</td><td class="n">+CX$2,366</td></tr><tr><td><span class="dot" style="background:#F6DFA4"></span>Momentum<small>New followers, last 28 days · +7.6M</small></td><td class="n">15%</td><td class="n">+CX$2,981</td></tr><tr><td><span class="dot" style="background:#4A4945"></span>Engagement<small>Likes and comments · from January</small></td><td class="n">15%</td><td class="n">–</td></tr></tbody></table>
     </div>
-    <p class="note">Official YouTube, TikTok and Twitch data as of Dec 9, 2026. Views are estimated from recent uploads until 28 days of exact counts are in, and engagement starts in January.</p>
-    <table class="tbl" style="margin-top:48px"><caption hidden>Top creators by real index</caption><thead><tr><th class="rk">#</th><th>Creator</th><th class="n">Real index</th><th class="n hide-s">Followers</th><th class="n hide-s">Last 28 days</th></tr></thead><tbody><tr><td class="rk">1</td><td>MrBeast<small>Entertainment</small></td><td class="n">8,929.58</td><td class="n hide-s">679.7M</td><td class="n hide-s">+7.6M</td></tr><tr><td class="rk">2</td><td>Khaby Lame<small>Comedy</small></td><td class="n">1,390.99</td><td class="n hide-s">176.1M</td><td class="n hide-s">+213K</td></tr><tr><td class="rk">3</td><td>Charli D'Amelio<small>Lifestyle</small></td><td class="n">1,371.71</td><td class="n hide-s">169.6M</td><td class="n hide-s">+327K</td></tr><tr><td class="rk">4</td><td>Mark Rober<small>Science & Education</small></td><td class="n">1,307.08</td><td class="n hide-s">92.2M</td><td class="n hide-s">+2.1M</td></tr><tr><td class="rk">5</td><td>IShowSpeed<small>Streaming</small></td><td class="n">1,171.16</td><td class="n hide-s">63.7M</td><td class="n hide-s">+1.4M</td></tr><tr><td class="rk">6</td><td>Nick DiGiovanni<small>Food</small></td><td class="n">1,160.73</td><td class="n hide-s">63.2M</td><td class="n hide-s">+810K</td></tr><tr><td class="rk">7</td><td>Alan Chikin Chow<small>Comedy</small></td><td class="n">1,042.50</td><td class="n hide-s">122.2M</td><td class="n hide-s">+1M</td></tr><tr><td class="rk">8</td><td>Zach King<small>Entertainment</small></td><td class="n">1,001.90</td><td class="n hide-s">130.4M</td><td class="n hide-s">+62K</td></tr></tbody></table>
+    <div class="topcard">
+      <table class="tbl"><caption hidden>Top creators by real index</caption><thead><tr><th class="rk">#</th><th>Creator</th><th class="n">Real index</th><th class="n hide-s">New followers, 28 days</th></tr></thead><tbody><tr><td class="rk">1</td><td>MrBeast<small>Entertainment</small></td><td class="n">8,929.58</td><td class="n hide-s">+7.6M</td></tr><tr><td class="rk">2</td><td>Khaby Lame<small>Comedy</small></td><td class="n">1,390.99</td><td class="n hide-s">+213K</td></tr><tr><td class="rk">3</td><td>Charli D'Amelio<small>Lifestyle</small></td><td class="n">1,371.71</td><td class="n hide-s">+327K</td></tr><tr><td class="rk">4</td><td>Mark Rober<small>Science & Education</small></td><td class="n">1,307.08</td><td class="n hide-s">+2.1M</td></tr><tr><td class="rk">5</td><td>IShowSpeed<small>Streaming</small></td><td class="n">1,171.16</td><td class="n hide-s">+1.4M</td></tr></tbody></table>
+    </div>
     <p class="note">85 creators across YouTube, TikTok and Twitch. Listed from public data; creators can claim their page or ask to be removed.</p>
   </div>
 </div></section>
 
-<section class="plate" id="rules"><div class="wrap">
+<section class="plate stack" id="rules"><div class="wrap">
   <div class="pl"><span class="k2">Market rules</span><h2>The rules of the market.</h2><p>People only trade where they trust the rules. These are ours, in writing.</p></div>
-  <div class="pc">
-    <dl class="rules">
-      <div><dt>No insiders</dt><dd>Creators, their teams and CX staff can't trade creators they're connected to.</dd></div>
-      <div><dt>Official numbers</dt><dd>The index uses each platform's own data. We keep a record of every number we use.</dd></div>
-      <div><dt>The same price for everyone</dt><dd>No early access and no special deals. Every trade moves the price the same way for everyone.</dd></div>
-      <div><dt>No caps or floors</dt><dd>Prices move freely between resets. The quarterly reset is what ties them back to reality.</dd></div>
-      <div><dt>Creators choose</dt><dd>Creators don't sign anything to be listed. They can claim their page or ask to be removed, and they can never trade their own.</dd></div>
-      <div><dt>Play money first</dt><dd>Everyone starts with CX$10,000. Your positions together can't be larger than your account, and nothing real goes in or out.</dd></div>
-    </dl>
-  </div>
+  <dl class="cards3">
+    <div class="card"><dt>No insiders</dt><dd>Creators, their teams and CX staff can't trade creators they're connected to.</dd></div>
+    <div class="card"><dt>Official numbers</dt><dd>The index uses each platform's own data. We keep a record of every number we use.</dd></div>
+    <div class="card"><dt>The same price for everyone</dt><dd>No early access and no special deals. Every trade moves the price the same way for everyone.</dd></div>
+    <div class="card"><dt>No caps or floors</dt><dd>Prices move only when people trade. There are no caps, floors or resets.</dd></div>
+    <div class="card"><dt>Creators choose</dt><dd>Creators don't sign anything to be listed. They can claim their page or ask to be removed, and they can never trade their own.</dd></div>
+    <div class="card"><dt>Play money first</dt><dd>Everyone starts with CX$10,000. Your positions together can't be larger than your account, and nothing real goes in or out.</dd></div>
+  </dl>
 </div></section>
 
 <section class="plate" id="faq"><div class="wrap">
@@ -636,7 +695,7 @@ footer .copy{margin-top:18px;color:var(--muted)}
   <details class="disc" id="faq-real-money"><summary>Is this real money?</summary><p>No. CX is a play-money preview: everyone starts with CX$10,000, and nothing real goes in or out. A real-money version would only run through a licensed exchange, and nothing like that is live.</p></details>
   <details class="disc" id="faq-creators"><summary>Do creators sign anything?</summary><p>No. Every creator we track is listed from public numbers. They can claim their page or ask to be removed at any time, and they can never trade their own contract.</p></details>
   <details class="disc" id="faq-numbers"><summary>Where do the numbers come from?</summary><p>From each platform's official data: followers, views and growth, updated daily. Each part of the index converts to CX$ at a fixed rate, and we keep a record of every number used.</p></details>
-  <details class="disc" id="faq-reset"><summary>What happens on reset day?</summary><p>On the last day of each quarter, every price goes back to the creator's real index. If you bought below it you gain the difference; if you bought above it you lose it. Your positions carry on into the next quarter.</p></details>
+  <details class="disc" id="faq-gap"><summary>Does a price ever snap back to the index?</summary><p>No. Prices move only when people trade. The real index is there so you can see when a price has run ahead of the numbers or fallen behind them.</p></details>
   <details class="disc" id="faq-short"><summary>What does selling short mean?</summary><p>You sell contracts you don't hold and buy them back later. If the price falls you keep the difference, and if it rises you pay it. It's how you say a creator's price has run ahead of the numbers.</p></details>
   <details class="disc" id="faq-affiliated"><summary>Is CX connected to the creators shown?</summary><p>No. CX is not affiliated with, sponsored by or endorsed by any creator shown.</p></details>
   <details class="disc" id="faq-who"><summary>Who is building CX?</summary><p>CX is being built by students at UC Berkeley's Haas School of Business.</p></details>
@@ -644,8 +703,9 @@ footer .copy{margin-top:18px;color:var(--muted)}
 </div></section>
 
 <section class="plate" id="join"><div class="wrap">
-  <div class="pl"><span class="k2">Waitlist</span><h2>Be first in the preview.</h2><p>The play-money market opens to the waitlist first. We'll only email you about CX.</p></div>
-  <div class="pc">
+  <div class="pl"><span class="k2">Waitlist</span><h2>Be first in the preview.</h2><p>The play-money market opens to the waitlist first.</p>
+    <ul class="ticks"><li>Free, and play money only</li><li>We'll only email you about CX</li><li>Ask us to delete your email any time</li></ul></div>
+  <div class="pc formcard">
     <form class="f" id="wform" novalidate>
       <fieldset class="roles"><legend>I'm a…</legend>
         <label><input type="radio" name="role" value="investor" checked> Fan</label>
