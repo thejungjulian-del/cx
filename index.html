@@ -528,20 +528,19 @@ html.intro-lock .front *{animation-play-state:paused}
 .live{border-top:0;padding-top:0}
 @media (max-width:1023px){.stats{gap:0 28px}.stats>div:nth-child(n){padding:24px 0}}
 
-/* side tracker: a numbered stop per section on a thin line; the section on screen is a gold dot; the line fills gold as you scroll */
-.trk{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;align-items:flex-end}
-.trk::before,.trk::after{content:"";position:absolute;right:5px;top:15px;bottom:15px;width:1px;background:var(--line-2)}
-.trk::after{background:#F2C14E;transform-origin:top;transform:scaleY(var(--p,0))}
-.trk a{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:30px;color:var(--faint);text-decoration:none;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.trk a::after{content:"";flex:none;box-sizing:border-box;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--page);border:1px solid var(--muted);transition:all var(--fast) var(--ease)}
+/* side tracker (Dec 20): drawn like the nav's underline, so the page has one "you are here" look. A short 1px tick per section;
+   the section on screen gets a full ink tick that grows the way the nav underline does. Flat and square like the rest: no round
+   dots, glow or gold (gold stays for Start trading). Sits in the margin; labels show on hover (always for the current one on wide screens). */
+.trk{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;align-items:flex-end}
+.trk a{display:flex;align-items:center;gap:12px;height:24px;color:var(--faint);text-decoration:none;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.trk a::after{content:"";flex:none;width:20px;height:1px;background:var(--faint);transform-origin:right;transform:scaleX(.4);transition:transform var(--fast) var(--ease),background-color var(--fast) var(--ease)}
 .trk a span{padding:5px 7px;background:var(--page);opacity:0;transform:translateX(6px);transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease)}
-.trk a span b{font-weight:500;color:var(--muted);margin-right:8px}
-.trk a.on{color:var(--ink)} .trk a.on span b{color:#F2C14E}
-.trk a.on::after{width:11px;height:11px;margin:0;background:#F2C14E;border-color:#F2C14E;box-shadow:0 0 0 4px rgba(242,193,78,.16)}
-.trk a:hover{color:var(--ink)} .trk a:hover::after{border-color:var(--ink)}
+.trk a span b{font-weight:500;color:var(--faint);margin-right:8px}
+.trk a.on,.trk a:hover{color:var(--ink)}
+.trk a.on::after,.trk a:hover::after{background:var(--ink);transform:none}
 .trk:hover a span,.trk a:focus-visible span{opacity:1;transform:none}
 @media (min-width:1100px){.trk{display:flex}}
-@media (min-width:1400px){.trk a.on span{opacity:1;transform:none}}
+@media (min-width:1520px){.trk a.on span{opacity:1;transform:none}}
 
 /* quiet reveals: a 10px rise and a fade, once */
 @media (prefers-reduced-motion:no-preference){
@@ -1035,14 +1034,13 @@ document.fonts.ready.then(() => { const t = $('.ticker-in'); t.style.setProperty
   if (!still) new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); raf = 0; last = 0; if (e.isIntersecting) raf = requestAnimationFrame(tick); }).observe(cv);
 }
 
-/* side tracker: the last section whose top has passed the middle of the screen is gold (the last one at the very bottom); the line fills with the scroll */
+/* side tracker: the last section whose top has passed the middle of the screen is lit (the last one at the very bottom) */
 const side = $('#trk'), sideLinks = [...side.querySelectorAll('a')], sideSecs = sideLinks.map(a => document.querySelector(a.hash));
 const track = () => {
   const end = document.documentElement.scrollHeight - innerHeight;
   let i = 0; sideSecs.forEach((x, k) => { if (x.getBoundingClientRect().top <= innerHeight / 2) i = k; });
   if (scrollY >= end - 2) i = sideSecs.length - 1;
   sideLinks.forEach((a, k) => a.classList.toggle('on', k === i));
-  side.style.setProperty('--p', Math.min(1, scrollY / Math.max(1, end)));
 };
 addEventListener('scroll', track, { passive: true }); addEventListener('resize', track); track();
 
