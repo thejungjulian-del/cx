@@ -1050,14 +1050,7 @@ footer .legal{margin:24px 0 0;max-width:34em}
     removeEventListener('resize', onResize);
   }
   for (const ev of ['keydown', 'wheel']) addEventListener(ev, finish, { capture: true, passive: true });
-  el.addEventListener('click', finish);
-  const go = document.createElement('a'); go.href = 'https://app.creatorexchange.trade/?signup'; go.className = 'btn'; go.hidden = true; el.appendChild(go);
-  go.addEventListener('click', e => e.stopPropagation()); // straight to sign-up, without closing the intro first
-  const placeGo = () => { const hb = document.querySelector('header .btn'); if (!hb) return; const r = hb.getBoundingClientRect(), cs = getComputedStyle(hb);
-    go.textContent = hb.innerText.trim(); go.hidden = false;
-    Object.assign(go.style, { position: 'absolute', zIndex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', margin: 0, padding: 0,
-      left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', font: cs.font, letterSpacing: cs.letterSpacing }); };
-  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', placeGo) : placeGo(); addEventListener('resize', placeGo);                                     // a click or a tap (a drag never clicks, so brushing doesn't end it)
+  el.addEventListener('click', finish);                                     // a click or a tap (a drag never clicks, so brushing doesn't end it)
   // Blowing: seeds near the pointer leave in the direction it moves.
   function blow(x, y, vx, vy, r) {
     const t = (performance.now() - T0) / 1000, P = pose(t); if (P.k < .9) return;
