@@ -64,31 +64,33 @@ ol.steps{padding-left:20px} ol.steps li{margin:10px 0}
   <a class="cxbtn" href="https://app.creatorexchange.trade/?signup">Start trading</a>
 </div></header>
 <main><div class="wrap">
-  <nav class="toc" aria-label="On this page"><a href="#parts">The four parts</a><a href="#build">How it's built</a><a href="#sources">Where numbers come from</a><a href="#connected">Connected accounts</a><a href="#changes">How the index changes</a><a href="#why">Why these weights</a><a href="#history">Versions</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#parts">The three parts</a><a href="#build">How it's built</a><a href="#sources">Where numbers come from</a><a href="#connected">Connected accounts</a><a href="#changes">How the index changes</a><a href="#why">Why it works this way</a><a href="#history">Versions</a></nav>
   <div>
     <div class="eyebrow">Index rulebook</div>
     <h1>How a creator's real index is built</h1>
-    <p class="upd">Rulebook v2, in effect since December 10, 2026. Every creator is scored by the same written rules.</p>
-    <p>Each creator on CX has a real index, counted in play-money dollars. It's built only from official platform numbers, and it moves only when the creator's own numbers move. Prices on CX move only when people trade; the real index is the reference shown next to every price.</p>
+    <p class="upd">Rulebook v9, in effect since December 28, 2026. Every creator is scored by the same written rules.</p>
+    <p>Each creator on CX has a real index, counted in play-money dollars. It's built only from official platform numbers, and it moves only when the creator's own numbers move. Prices on CX move when people trade, and on index day every price moves to its real index.</p>
 
     <section id="parts">
-      <h2>The four parts</h2>
-      <table class="rb"><thead><tr><th>Part</th><th>What it measures</th><th>Weight</th></tr></thead><tbody>
-        <tr><td>Attention</td><td>Views a month</td><td class="n">50%</td></tr>
-        <tr><td>Audience</td><td>Followers</td><td class="n">20%</td></tr>
-        <tr><td>Engagement</td><td>Likes and comments a month</td><td class="n">20%</td></tr>
-        <tr><td>Momentum</td><td>New followers in the last 28 days</td><td class="n">10%</td></tr>
+      <h2>The three parts</h2>
+      <p>On every platform, followers count for 40% of the score. What fans do with the creator's posts counts for the other 60%, split between the activity numbers that platform reports.</p>
+      <table class="rb"><thead><tr><th>Platform</th><th>Followers</th><th>What fans do (60%)</th></tr></thead><tbody>
+        <tr><td>YouTube</td><td class="n">40%</td><td>Views a month 42.9%, likes and comments a month 17.1%, plus YouTube Live hours watched on top</td></tr>
+        <tr><td>TikTok</td><td class="n">40%</td><td>Likes a month 60%</td></tr>
+        <tr><td>Instagram</td><td class="n">40%</td><td>Likes and comments a month 60%</td></tr>
+        <tr><td>Twitch</td><td class="n">40%</td><td>Hours watched a month 60%</td></tr>
       </tbody></table>
+      <p>New followers don't count on their own, since the follower count already includes them. YouTube Live hours watched are added on top of the YouTube score and take nothing away from views or likes, so streaming can only add to an index.</p>
     </section>
 
     <section id="build">
       <h2>How a creator's index is built</h2>
       <ol class="steps">
-        <li><b>Each platform is scored on its own.</b> Every part turns into dollars at a fixed rate set against that platform's own creators, so TikTok likes are compared with TikTok and YouTube likes with YouTube. A platform with views is worth about $1 per 100,000 followers on average.</li>
-        <li><b>A part a platform doesn't report doesn't count against it.</b> Its other parts count for more instead.</li>
-        <li><b>A platform that doesn't report views counts at half.</b> Today that's TikTok and Instagram, and Twitch until its hours watched start counting in mid-December. Without views, follower counts would carry the whole score, and follower counts tracked what creators earn the least well.</li>
-        <li><b>No part except audience can add more than four times its fair share.</b> This limits one-off spikes and bought likes.</li>
-        <li><b>The creator's index is their platforms added up.</b></li>
+        <li><b>Each platform is scored on its own.</b> Every part turns into dollars at a fixed rate set against that platform's own creators, so TikTok likes are compared with TikTok and YouTube likes with YouTube.</li>
+        <li><b>A follower counts for more where it earns more.</b> Each platform's score is scaled by what a follower there is estimated to earn a creator in a year from ads and sponsors: YouTube $0.08, TikTok $0.085, Instagram $0.129. Twitch counts at $0.50, because streamers also earn from subscriptions and donations.</li>
+        <li><b>A missing number is predicted, not counted as zero.</b> If a creator is missing a number that most creators on that platform have, like an account CX started reading only a few days ago, it's predicted from the creator's own other numbers there. The real number replaces it as soon as it's read, and predicted numbers are marked in the market. A number no creator on a platform has, like TikTok and Instagram views, isn't part of that platform's score for anyone.</li>
+        <li><b>No activity number can add more than four times its fair share.</b> This limits one-off spikes and bought likes. YouTube Live hours have the same limit as Twitch hours.</li>
+        <li><b>The creator's index is their platforms added up.</b> Every platform a creator posts on adds to it, and none takes away from another.</li>
       </ol>
       <p>Rates are fixed once and change only with a new rulebook, so a creator's index never moves because someone else's numbers moved.</p>
     </section>
@@ -96,15 +98,17 @@ ol.steps{padding-left:20px} ol.steps li{margin:10px 0}
     <section id="sources">
       <h2>Where the numbers come from</h2>
       <table class="rb"><thead><tr><th>Platform</th><th>Source</th><th>What's read</th><th>How often</th></tr></thead><tbody>
-        <tr><td>YouTube</td><td>YouTube Data API</td><td>Subscribers (YouTube rounds them), views, likes and comments on recent videos</td><td>Every hour; videos once a day</td></tr>
-        <tr><td>Instagram</td><td>Meta's Instagram tools (Business Discovery)</td><td>Followers, likes and comments on recent posts</td><td>Every hour</td></tr>
+        <tr><td>YouTube</td><td>YouTube Data API</td><td>Subscribers (YouTube rounds them), views, likes and comments on recent videos; how many people watch a live stream</td><td>Every hour; videos once a day; live streams every 3 minutes</td></tr>
+        <tr><td>Instagram</td><td>Meta's Instagram tools (Business Discovery)</td><td>Followers, likes and comments on recent posts</td><td>Every 2 hours</td></tr>
         <tr><td>Twitch</td><td>Twitch API</td><td>Followers; who is live and how many are watching</td><td>Every hour; live viewers every 3 minutes</td></tr>
         <tr><td>TikTok</td><td>Public profile page, until creators connect</td><td>Followers, total likes, number of videos</td><td>Once a day</td></tr>
       </tbody></table>
       <ul>
         <li>Views and likes a month are estimated from recent uploads and posts that are at least 3 days old, until 28 days of exact counts are in.</li>
-        <li>TikTok likes a month come from the growth of the profile's total likes.</li>
-        <li>Twitch hours watched are the hours streamed (from Twitch's past broadcasts) times the average number of people watching while live.</li>
+        <li>TikTok likes a month come from the growth of the profile's total likes. A single day when TikTok shows an odd total is ignored.</li>
+        <li>Twitch hours watched are the hours streamed (from Twitch's past broadcasts) times the average number of people watching while live. When past broadcasts are missing or deleted, CX uses its own checks every 3 minutes instead.</li>
+        <li>YouTube Live hours watched come from CX's own checks, every 3 minutes, of how many people are watching a creator's live stream. A channel is checked once it has streamed in the last 28 days, and its hours count after a week of checks.</li>
+        <li>A stream in progress doesn't move the index. While a creator is live on Twitch or YouTube, their hours watched stay at the number from before the stream.</li>
         <li>Once a week the numbers are checked against Wikidata. CX doesn't buy data from anyone.</li>
         <li>Every number shows when it was read. It's marked stale after 3 hours on hourly platforms and after 30 hours on TikTok.</li>
       </ul>
@@ -120,28 +124,32 @@ ol.steps{padding-left:20px} ol.steps li{margin:10px 0}
       <h2>How the index is allowed to change</h2>
       <ul>
         <li><b>Once a month</b> the index is set. Every hour CX reads fresh numbers and works out a live value, and the last value of each day (UTC) is kept for good as that day's close. On index day, the 1st of every month at 00:00 UTC, each creator's index is set to its average over the last 7 days and every price moves to it. The index then stays the same until the next index day.</li>
-        <li><b>New sources phase in over 7 days.</b> When a creator connects an account, a new number starts counting, or the rulebook changes, the difference blends in over a week. Real growth still shows up at once.</li>
+        <li><b>New numbers count at once, for now.</b> While the formula is being settled during this preview, a connected account, a newly counted number or a rulebook change counts as soon as it's read. Once more players join, these changes will blend in over 7 days again.</li>
         <li><b>Suspicious reads are held.</b> If a creator's index moves more than 10% and their follower count moves more than 20% in one hour, the new read is held until two more reads confirm it.</li>
-        <li><b>Changes are announced.</b> Rulebook changes are listed in the market's Index changes tab. Once trading is open, they're announced at least 48 hours ahead.</li>
-        <li><b>A new rulebook never moves prices at once.</b> It phases in; prices stay where traders put them until index day.</li>
+        <li><b>Changes are listed.</b> Rulebook changes are listed in the market's Index changes tab. For now they take effect as soon as they're listed. Once more players join, they'll be announced at least 48 hours ahead.</li>
+        <li><b>A new rulebook never moves prices.</b> Prices stay where traders put them until index day.</li>
         <li><b>Everything is on record.</b> Each hour's inputs and results are kept, so any number can be traced back. Raw follower counts are kept up to 30 days, and Twitch's for 24 hours, as the platforms require.</li>
       </ul>
     </section>
 
     <section id="why">
-      <h2>Why these weights</h2>
-      <p>We tested every mix of weights against what creators actually earn, using Forbes' Top Creators earnings for 2025 and 2026. Views ranked creators by earnings far better than follower counts did, in both years:</p>
-      <table class="rb"><thead><tr><th>Ranking by</th><th>2026 list</th><th>2025 list</th></tr></thead><tbody>
-        <tr><td>YouTube views only</td><td class="n">0.46</td><td class="n">0.49</td></tr>
-        <tr><td>Rulebook v1 (40/30/15/15)</td><td class="n">0.12</td><td class="n">0.22</td></tr>
-        <tr><td>Followers only</td><td class="n">0.06</td><td class="n">0.21</td></tr>
-      </tbody></table>
-      <p>The score is a rank correlation: 1 means the same order as earnings, 0 means no relation. Only 18 and 24 of our creators are on those lists, so we read these as a direction, not exact numbers. We'll test again every quarter, and again once enough creators connect to measure watch time and reach.</p>
+      <h2>Why it works this way</h2>
+      <ul>
+        <li><b>Followers 40%, activity 60%.</b> A big following always counts, so large accounts keep their value. Most of the index comes from what fans actually do, so a creator who posts and gets watched ranks above one with the same following who has gone quiet.</li>
+        <li><b>Every platform adds.</b> Platforms are scored separately and added together, so posting on more of them can only raise an index. Most of a creator's index comes from the platform where they're biggest.</li>
+        <li><b>Only followers, views and likes.</b> Every platform reports these for every creator. Live streams have no likes, so hours watched count as their views.</li>
+        <li><b>A follower's worth depends on the platform.</b> A follower on Instagram or Twitch tends to earn a creator more than one on YouTube or TikTok, so it counts for more.</li>
+      </ul>
     </section>
 
     <section id="history">
       <h2>Versions</h2>
       <table class="rb"><thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead><tbody>
+        <tr><td>v9</td><td class="n">Dec 28, 2026</td><td>YouTube Live hours watched added on top of the YouTube score.</td></tr>
+        <tr><td>v8</td><td class="n">Dec 28, 2026</td><td>A Twitch follower is worth $0.50 a year (was $0.186). No other platform changed.</td></tr>
+        <tr><td>v7</td><td class="n">Dec 28, 2026</td><td>New followers no longer count. Followers stay at 40%; views, likes and hours watched share the 60%.</td></tr>
+        <tr><td>v6</td><td class="n">Dec 28, 2026</td><td>The 40/60 split holds on every platform, whatever numbers it reports.</td></tr>
+        <tr><td>v5</td><td class="n">Dec 27, 2026</td><td>Followers 40%, activity 60%. Each platform weighted by what a follower earns there. Missing numbers predicted. Platforms without views no longer count at half.</td></tr>
         <tr><td>v2</td><td class="n">Dec 10, 2026</td><td>Weights 50/20/20/10 (views first). Platforms without views count at half. TikTok likes a month and Twitch hours watched added.</td></tr>
         <tr><td>v1</td><td class="n">Dec 10, 2026</td><td>Weights 40/30/15/15. Rates set per platform. The four-times cap.</td></tr>
       </tbody></table>
